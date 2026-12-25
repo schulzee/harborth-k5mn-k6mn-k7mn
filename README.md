@@ -1,6 +1,6 @@
 # Exact crossing numbers of complete tripartite graphs with a part of size five, six or seven
 
-**Author:** Thomas Schulze · **Version:** `1.0.0` (`2026-12-25`)  
+**Author:** Thomas Schulze · **Version:** `1.0.0` (`2026-12-25`) · **Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25621296.svg)](https://doi.org/10.5281/zenodo.25621296)  
 [Read the paper (PDF, 38 pp.)](paper/paper_k567mn.pdf) · [LaTeX source](paper/paper_k567mn.tex) · [Research program hub](https://github.com/schulzee/harborth-research)
 
 > [!IMPORTANT]

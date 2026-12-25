@@ -6,6 +6,7 @@ authors:
   - family-names: Schulze
     given-names: Thomas
 version: "1.0.0"
+doi: "10.5281/zenodo.25621296"
 date-released: "2026-12-25"
 license: CC-BY-4.0
 repository-code: "https://github.com/schulzee/harborth-k5mn-k6mn-k7mn"
