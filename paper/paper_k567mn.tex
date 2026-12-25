@@ -27,7 +27,7 @@
 with a part of size five, six or seven\\
 and further families with larger parts}
 \author{Thomas Schulze\thanks{AI-assisted mathematical preprint, not yet refereed by a human mathematician. See ``Provenance and scope'' in Section~\ref{sec:intro}.}}
-\date{Version 1.0.0, December 25, 2026}
+\date{Version 1.1.0, December 25, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -207,7 +207,7 @@ Lemmas~\ref{lem:detector}, \ref{lem:traces}, \ref{lem:inject} and \ref{lem:local
 the translation in \S\ref{sec:translate} and the two interpolation rules in \S\ref{sec:across}\\
 Ten columns, Theorem~\ref{thm:ten} &
 Lemma~\ref{lem:detector}, the trace and descent lemmas, the translation in
-\S\ref{sec:translate}, Lemmas~\ref{lem:local}--\ref{lem:quadratic},
+\S\ref{sec:translate}, Lemmas~\ref{lem:local}, \ref{lem:affine} and \ref{lem:quadratic},
 and the moment rule in \S\ref{sec:boost}\\
 Corollary~\ref{cor:catalog} &
 Lemma~\ref{lem:inc}, grid extraction, the exclusions above, \Bbase,
@@ -1357,18 +1357,129 @@ one exponent in a difference such as $e-f$.
 
 \section{Binary arrays on one and two lists}\label{sec:arrays}
 The path tests for the leading coefficients will have a common form.
-In this section $x_i$ are $N$ independent nodes with weights $w_i$.
-A binary array $M(i,j)$ is defined off the diagonal and may have vector
-values. Call $i$ the source and $j$ the target. We may omit a target
-where indicated, but always keep its source. A \emph{gauge} is the restriction
-of an array $a_i+b_j$. For $\deg Q\le d$ define $T_M(Q)$ by the lists
+This section treats that form by itself.
+It uses no other part of the paper except the interpolation moments of
+\S\ref{sec:orders}.
+The statements that later sections quote are Lemma~\ref{lem:local},
+the two rules of \S\ref{sec:across}, Lemma~\ref{lem:affine} and
+Lemma~\ref{lem:quadratic}.
+Later sections also use Lemma~\ref{lem:ws-moments}, the ratio computation
+of Lemma~\ref{lem:ws-ratio} and, with rule 2, Lemmas~\ref{lem:ws-pairs}
+and~\ref{lem:ws-pdet}.
+The other lemmas of this section are steps of the proofs.
+The last subsection, \S\ref{sec:ws-numbers}, records where each numerical
+hypothesis is used.
+
+\subsection{Nodes, arrays and gauges}\label{sec:ws-defs}
+\paragraph{Nodes and fields.}
+Let $N\ge8$. The \emph{nodes} $x_1,\dots,x_N$ are independent
+indeterminates over $\FF_2$, and $[N]=\{1,\dots,N\}$ is the set of their
+labels. Put $\Bbbk_0=\FF_2(x_1,\dots,x_N)$. Let $\Bbbk$ be any field
+that contains $\Bbbk_0$. Every field in this section has characteristic
+two, so $x+y$ is also the difference of $x$ and $y$. The weights are
+\[
+ w_i=\prod_{k\ne i}(x_i+x_k)^{-1}\in\Bbbk_0,\qquad i\in[N].
+\]
+By \S\ref{sec:orders}, for a polynomial $f$ with coefficients in $\Bbbk$,
+\begin{equation}\label{eq:ws-moment}
+ \sum_{i\in[N]}w_if(x_i)=0\qquad\text{if }\deg f\le N-2 .
+\end{equation}
+We write $\Bbbk[x]_{\le d}$ for the space of polynomials in one variable
+$x$ of degree at most $d$ with coefficients in $\Bbbk$.
+
+\paragraph{Sources and targets.}
+A \emph{position} is an ordered pair $(i,j)$ of labels with $i\ne j$.
+We call $i$ the \emph{source} and $j$ the \emph{target} of the position.
+Each label is both a possible source and a possible target.
+A \emph{binary array} $M$ assigns to each position a value
+$M(i,j)\in\FF_2^{\nu}$, for a fixed $\nu\ge1$. It is \emph{scalar} if
+$\nu=1$. An array has no diagonal entries. For $1\le\kappa\le\nu$ the
+scalar array $M^{(\kappa)}$ is the coordinate $\kappa$ of $M$.
+
+We fix a set $J\subseteq[N]$ of \emph{retained targets} with
+$|J|\ge N-1$. If $|J|=N-1$, the label outside $J$ is the
+\emph{omitted target}. An omitted target stays in use as a source.
+A position $(i,j)$ is \emph{retained} if $j\in J$.
+The \emph{row} of $M$ at the source $i$ is the function
+$j\mapsto M(i,j)$ on $J\setminus\{i\}$. The \emph{column} of $M$ at the
+target $j$ is the function $i\mapsto M(i,j)$ on $[N]\setminus\{j\}$.
+A row or a column is \emph{constant} if it takes one value only, and
+\emph{nonconstant} otherwise. A \emph{nonconstant source} of $M$ is a
+source whose row is nonconstant. For a scalar array the two
+\emph{bit classes} of a column are the sets of sources where it is $0$
+and where it is $1$.
+
+\paragraph{Gauges.}
+A \emph{gauge} is an array of the form
+\[
+ g(i,j)=a_i+b_j,\qquad a_i,b_j\in\FF_2^{\nu}.
+\]
+The term $a_i$ is its \emph{source term} and $b_j$ is its
+\emph{target term}. Two arrays $M,M'$ are \emph{equal modulo a gauge on
+$J$}, written $M\equiv M'$, if there is a gauge $g$ with
+$M(i,j)+M'(i,j)=g(i,j)$ at every retained position. This is an
+equivalence relation, because gauges form a group under addition.
+Only the retained positions matter in it.
+
+\paragraph{Supports.}
+Let $I\subseteq[N]$. An array $M$ has \emph{source support in $I$} if
+$M(i,j)=0$ at every retained position with $i\notin I$. It has
+\emph{target support in $\{j_*\}$}, for a retained target $j_*$, if
+$M(i,j)=0$ at every retained position with $j\ne j_*$. We say that $M$
+\emph{is represented on the sources $I$} if $M\equiv M'$ for an array
+$M'$ with source support in $I$, and that $M$ \emph{is represented on
+the target $j_*$} if $M\equiv M'$ for an array $M'$ with target support
+in $\{j_*\}$. The array $M'$ is called a \emph{representation}.
+The phrase ``$M$ is supported on at most $d$ sources modulo a gauge''
+means that $M$ is represented on some set of at most $d$ sources.
+
+Two remarks follow at once from the definitions. First, a constant row
+of a representation $M'$ can be removed by a source term. Thus a
+representation on the sources $I$ can be chosen so that every source of
+$I$ with nonzero row is a nonconstant source. Second, a constant column
+can be removed by a target term. Thus an array with target support in
+$\{j_*\}$ and constant column at $j_*$ is a gauge on $J$.
+
+\paragraph{Lists.}
+A \emph{list} on $J$ is a function $\ell\colon J\to\Bbbk$. It is
+\emph{affine} if there are $\alpha,\beta\in\Bbbk$ with
+$\ell(j)=\alpha+\beta x_j$ for all $j\in J$. The affine lists form a
+subspace $\mathcal A_J$ of $\Bbbk^J$ of dimension two, since $|J|\ge2$
+and the nodes are distinct. Put
+\[
+ V_J=\Bbbk^J/\mathcal A_J ,
+\]
+and write $[\ell]$ for the class of a list. A list with values in
+$\Bbbk^\nu$ has a class in $V_J^\nu$, taken coordinate by coordinate.
+The \emph{point mass} at $j_*\in J$ is the list that is $1$ at $j_*$ and
+$0$ elsewhere. Its class is nonzero. Indeed an affine list that vanishes
+at two targets is zero, and $|J|\ge3$.
+
+\subsection{The map of an array}\label{sec:ws-map}
+Fix integers $d\ge1$, $R_0\ge1$ and $\delta\ge0$. For
+$Q\in\Bbbk[x]_{\le d}$, an array $M$ and $0\le r<R_0$ consider the list
 \begin{equation}\label{eq:local}
  j\longmapsto\sum_{i\ne j}w_i x_i^{\delta+r}(x_i+x_j)Q(x_i) M(i,j),
        \qquad 0\le r<R_0 ,
 \end{equation}
-each taken modulo evaluations of affine polynomials on the retained targets,
-with a separate interpolant for each coordinate and $r$. We need precisely
-the following parameters.
+on the retained targets $j\in J$. Its values are in $\Bbbk^\nu$. The sum
+is over all sources $i\ne j$, including an omitted target. Define
+\[
+ T_M\colon\Bbbk[x]_{\le d}\longrightarrow V_J^{\,R_0\nu}
+\]
+by taking, for each $r$ and each coordinate $\kappa$, the class of the
+list \eqref{eq:local} of $M^{(\kappa)}$ modulo affine lists on $J$.
+Thus there is a separate interpolant $\alpha+\beta x_j$ for each
+coordinate and each $r$. The map $T_M$ is linear over $\Bbbk$. Its
+\emph{kernel polynomials} are the $Q$ with $T_M(Q)=0$. For a monomial
+$Q=x^t$ the lists \eqref{eq:local} have values in $\Bbbk_0^\nu$. So the
+condition $T_M(Q)=0$ is a system of linear equations with coefficients
+in $\Bbbk_0$, for the coefficients of $Q$ and of the interpolants; see
+\eqref{eq:ws-system} below. Hence the dimension of the kernel does not
+depend on the choice of $\Bbbk\supseteq\Bbbk_0$, and the kernel over
+$\Bbbk$ is spanned by the kernel over $\Bbbk_0$.
+
+We need precisely the following parameters.
 \[
 \begin{array}{cccccl}
 \toprule
@@ -1380,289 +1491,1879 @@ the following parameters.
 \bottomrule
 \end{array}
 \]
-Adding a gauge does not change the map. A source term gives an affine list,
-and a target term multiplies a zero source moment since
-$\delta+R_0+d<N-1$. Without omissions we can take the $N-2$ weighted
-moments starting at power zero as coordinates for this quotient. Their
-independence and the dimension of the affine kernel follow by interpolation.
+We refer to the three lines as the \emph{eight-node case}, the
+\emph{nine-node affine case} and the \emph{nine-node quadratic case}.
+From now on $(N,d,R_0,\delta)$ and the number $N-|J|$ of omitted targets
+are as in one line of the table. The proofs use only the following
+consequences, which hold in every line.
+\begin{equation}\label{eq:ws-params}
+\begin{gathered}
+ \delta+R_0+d\le N-2,\qquad |J|\ge N-1\ge7,\qquad d\le2,\\
+ R_0\in\{d,d+1\},\qquad N-2d\ge5,\qquad N-2(d+1)\ge3 .
+\end{gathered}
+\end{equation}
+The equality $R_0=d+1$ holds in the nine-node affine case only.
 
-\begin{lemma}[Local arrays]\label{lem:local}
-If $T_M$ has a nonzero kernel then, modulo a gauge, the restriction of $M$
-to the retained targets has support on at most $d$ sources or on one target. For the nine-node affine
-case the source conclusion always holds. In a representation by at most
-$R_0$ sources every nonconstant source is a root of every kernel polynomial.
-For eight nodes a nonconstant scalar target alone gives a map of rank one.
+\begin{lemma}[Gauge invariance]\label{lem:ws-gauge}
+If $M\equiv M'$ on $J$, then $T_M=T_{M'}$.
 \end{lemma}
 \begin{proof}
-Join two sources if their difference $\Delta_{ik}(j)=M(i,j)+M(k,j)$ is nonconstant on
-retained targets outside the two labels. On an independent set of at least three sources,
-subtract a gauge to make the entries zero on the set. Indeed the pair constants on each
-triple sum to zero by testing one common outside target. This gives consistent source
-corrections, after which each target is constant there.
+By linearity in the array it suffices to show $T_g=0$ for a scalar
+gauge $g(i,j)=a_i+b_j$. Fix $Q$ and $r$. The factor $x_i+x_j$ vanishes
+at $i=j$. Thus the sum in \eqref{eq:local} may be taken over all
+$i\in[N]$, if we give the absent diagonal entry any value.
 
-Suppose there are $d+1$ disjoint edges. Collapse each pair to
-$z_e,z_e+\epsilon$, with independent centers and independent remaining nodes.
-Use the system equating the lists multiplied by $\epsilon$ to fresh affine
-interpolants. Every full column minor vanishes before the limit by the
-kernel hypothesis, since scaling the polynomial columns preserves these
-identities. Each weight has at most one small denominator. The scaled
-entries are regular and the minors still vanish on reduction. Since at most one target is
-omitted, at least $N-1-(d+1)\ge5$ distinct target values remain, so interpolants alone give
-no kernel. Thus a nonzero polynomial $Q$ of degree at most $d$ solves
-the limiting system. This is a statement about minors, without any
-specialization of the original vector. Cancelling the one small difference
-in each colliding weight gives the limiting lists
-\begin{equation}\label{eq:collapse}
- \sum_e c_e z_e^r Q(z_e)(z_e+\bar x_j)\Delta_e(j),\qquad
- c_e=z_e^\delta\prod_{i\notin e}(z_e+\bar x_i)^{-1}.
+\emph{Source term.} With $\alpha_0=\sum_iw_ix_i^{\delta+r+1}Q(x_i)a_i$ and
+$\beta_0=\sum_iw_ix_i^{\delta+r}Q(x_i)a_i$,
+\[
+ \sum_{i}w_ix_i^{\delta+r}(x_i+x_j)Q(x_i)a_i=\alpha_0+\beta_0x_j .
+\]
+This list is affine.
+
+\emph{Target term.} The polynomial $f(x)=x^{\delta+r}(x+x_j)Q(x)$ has
+degree at most $\delta+(R_0-1)+1+d\le N-2$ by \eqref{eq:ws-params}.
+Hence by \eqref{eq:ws-moment}
+\[
+ \sum_{i}w_ix_i^{\delta+r}(x_i+x_j)Q(x_i)b_j=b_j\sum_iw_if(x_i)=0 .
+\]
+Both terms have class zero in $V_J$.
+\end{proof}
+
+\begin{lemma}[Moment coordinates]\label{lem:ws-moments}
+Let $J=[N]$. The linear map
+\[
+ \Bbbk^{N}\to\Bbbk^{N-2},\qquad
+ \ell\longmapsto\Big(\sum_{j}w_jx_j^{k}\ell(j)\Big)_{0\le k\le N-3}
+\]
+is surjective and its kernel is $\mathcal A_{[N]}$. Thus the $N-2$
+weighted moments starting at power zero are coordinates on $V_{[N]}$.
+\end{lemma}
+\begin{proof}
+Let $\ell(j)=\alpha+\beta x_j$. Then $x^k(\alpha+\beta x)$ has degree at
+most $N-2$ for $k\le N-3$, so all these moments of $\ell$ vanish by
+\eqref{eq:ws-moment}. Hence $\mathcal A_{[N]}$ lies in the kernel.
+Suppose that $\sum_k\lambda_kw_jx_j^k=0$ for all $j$, with
+$\lambda_k\in\Bbbk$. The weights are nonzero. So the polynomial
+$\sum_k\lambda_kx^k$ of degree at most $N-3$ vanishes at $N$ distinct
+nodes, and it is zero. The $N-2$ functionals are therefore independent.
+The map has rank $N-2$ and its kernel has dimension two. The kernel
+equals $\mathcal A_{[N]}$, which has dimension two.
+\end{proof}
+
+With an omitted target we use the quotient $V_J$ directly.
+
+\begin{lemma}[Local arrays]\label{lem:local}
+Let $N,d,R_0,\delta$ and the retained targets be as in one line of the
+table, and let $M$ be a binary array.
+\begin{enumerate}
+\item[(a)] If $T_M$ has a nonzero kernel then, modulo a gauge, the
+restriction of $M$ to the retained targets has support on at most $d$
+sources or on one target.
+\item[(b)] For the nine-node affine case the source conclusion always
+holds.
+\item[(c)] In a representation by at most $R_0$ sources every
+nonconstant source is a root of every kernel polynomial.
+\item[(d)] For eight nodes a nonconstant scalar target alone gives a
+map of rank one.
+\end{enumerate}
+\end{lemma}
+In the terms of \S\ref{sec:ws-defs} the four parts say the following.
+\begin{enumerate}
+\item[(a)] If $T_M$ has a nonzero kernel, then $M$ is represented on a
+set of at most $d$ sources, or $M$ is represented on one retained
+target.
+\item[(b)] In the nine-node affine case, if $T_M$ has a nonzero kernel,
+then $M$ is represented on at most one source.
+\item[(c)] Let $M\equiv M'$ on $J$, where $M'$ has source support in a
+set $I$ with $|I|\le R_0$. If $i\in I$ is a nonconstant source of $M'$,
+then $P(x_i)=0$ for every $P\in\ker T_M$.
+\item[(d)] In the eight-node case let $M$ be scalar and let $M\equiv M'$
+on $J$, where $M'$ has target support in $\{j_*\}$ and a nonconstant
+column at $j_*$. Then $T_M$ has rank exactly one. Its image is the line
+spanned by the class of the point mass at $j_*$.
+\end{enumerate}
+The array may have vector values in (a), (b) and (c). Other sections
+call (c) the \emph{root assertion}. They call
+Lemma~\ref{lem:ws-ratio} below, with its identity \eqref{eq:det}, the
+\emph{ratio computation}.
+
+The proof of Lemma~\ref{lem:local} takes
+\S\S\ref{sec:ws-gaugefacts}--\ref{sec:ws-assembly}. Part (a) has two
+cases. Call two sources \emph{linked} if the difference of their rows is
+nonconstant away from the two labels
+(\S\ref{sec:ws-gaugefacts}). Either there
+are $d+1$ disjoint linked pairs, or there are not. In the first case a
+collision of the two nodes of each pair shows that $R_0=d$ and that $M$
+is represented on one target (Lemmas~\ref{lem:ws-collide}
+to~\ref{lem:ws-target}). In the second case a counting argument shows
+that $M$ is represented on at most $d$ sources
+(Lemma~\ref{lem:ws-sources}).
+
+\subsection{Elementary facts on gauges}\label{sec:ws-gaugefacts}
+The facts of this subsection are about binary arrays only. They use no
+field and no polynomial. In this subsection $J'$ denotes any set of
+targets, $J'\subseteq[N]$. We apply the facts with $J'=J$ and with
+$J'=J$ minus one target.
+
+\paragraph{Linked sources.}
+For two sources $i\ne k$ put
+\[
+ \Delta_{ik}(j)=M(i,j)+M(k,j),\qquad j\in J'\setminus\{i,k\}.
+\]
+The sources $i,k$ are \emph{linked on $J'$} if the function
+$\Delta_{ik}$ is nonconstant on $J'\setminus\{i,k\}$. A gauge $a_i+b_j$
+changes $\Delta_{ik}$ by the constant $a_i+a_k$. Hence the relation
+``linked'' is the same for $M$ and for every array equal to $M$ modulo
+a gauge. A set of sources is \emph{independent on $J'$} if no two of its
+members are linked on $J'$. A \emph{matching} is a set of pairwise
+disjoint linked pairs.
+
+\begin{lemma}[Block lemma]\label{lem:ws-block}
+Let $I_0,J_0\subseteq[N]$ with $|I_0|\ge2$ and $|J_0|\ge3$. Let
+$a_i\in\FF_2^\nu$ for $i\in I_0$ and $b_j\in\FF_2^\nu$ for $j\in J_0$.
+Suppose that
+\[
+ a_i+b_j=0\qquad\text{for all }i\in I_0,\ j\in J_0\text{ with }i\ne j .
+\]
+Then there is one $\gamma\in\FF_2^\nu$ with $a_i=\gamma$ for all
+$i\in I_0$ and $b_j=\gamma$ for all $j\in J_0$.
+\end{lemma}
+\begin{proof}
+Choose $l\ne l'$ in $I_0$ and a target $j_0\in J_0\setminus\{l,l'\}$.
+This is possible because $|J_0|\ge3$. Then $a_l=b_{j_0}=a_{l'}$. Put
+$\gamma=a_l$. Let $j\in J_0$. At least one of $l,l'$ is different from
+$j$, so $b_j=\gamma$. Let $i\in I_0$. Choose $j\in J_0$ with $j\ne i$.
+Then $a_i=b_j=\gamma$.
+\end{proof}
+
+\begin{lemma}[Independent sets]\label{lem:ws-indep}
+Let $|J'|\ge4$ and let $\Sigma$ be a set of sources that is independent on
+$J'$. Then there are $a_i$ for $i\in \Sigma$ and $b_j$ for $j\in J'$ with
+\[
+ M(i,j)=a_i+b_j\qquad\text{for all }i\in \Sigma,\ j\in J',\ i\ne j .
+\]
+\end{lemma}
+\begin{proof}
+If $\Sigma$ has one element $i$, take $a_i=0$, $b_j=M(i,j)$ for $j\ne i$,
+and $b_i=0$. If $\Sigma$ is empty there is nothing to prove.
+Let $|\Sigma|\ge2$. For $i\ne k$ in $\Sigma$ let $c_{ik}$ be the constant value
+of $\Delta_{ik}$ on $J'\setminus\{i,k\}$. This set is not empty.
+
+\emph{The constants add up.} Let $i,k,l\in \Sigma$ be distinct. Choose
+$j\in J'\setminus\{i,k,l\}$, which is possible since $|J'|\ge4$. Then
+\[
+ c_{ik}+c_{kl}+c_{il}
+   =\Delta_{ik}(j)+\Delta_{kl}(j)+\Delta_{il}(j)=0 .
+\]
+
+\emph{Source terms.} Fix $i_0\in \Sigma$. Put $a_{i_0}=0$ and
+$a_i=c_{ii_0}$ for the other $i\in \Sigma$. Then $c_{ik}=a_i+a_k$ for all
+$i\ne k$ in $\Sigma$. This is the definition if $i_0\in\{i,k\}$. Otherwise
+it is the relation above for the triple $i,k,i_0$.
+
+\emph{Target terms.} Put $M'(i,j)=M(i,j)+a_i$ for $i\in \Sigma$. For
+$i\ne k$ in $\Sigma$ and $j\in J'\setminus\{i,k\}$ we get
+$M'(i,j)+M'(k,j)=c_{ik}+a_i+a_k=0$. Fix $j\in J'$. The set
+$\Sigma\setminus\{j\}$ is not empty, and all its members $i$ have the same
+value $M'(i,j)$. Call this value $b_j$. Then $M(i,j)=a_i+b_j$ for all
+$i\in \Sigma$, $j\in J'$, $i\ne j$.
+\end{proof}
+
+\begin{lemma}[Uniqueness of source representations]\label{lem:ws-unique}
+Let $|J'|\ge3$. Let $I\subseteq[N]$ be a set of sources with at least
+two sources outside $I$. Let $X,X'$ be arrays that vanish at all
+positions $(i,j)$ with $i\notin I$ and $j\in J'$. Suppose that $X+X'$
+agrees with a gauge at all positions with target in $J'$. Then for each
+$i\in I$ there is a constant $\gamma_i$ with
+\[
+ X(i,j)+X'(i,j)=\gamma_i\qquad\text{for all }j\in J'\setminus\{i\}.
+\]
+In particular $X$ and $X'$ have the same nonconstant sources on $J'$.
+\end{lemma}
+\begin{proof}
+Let $X(i,j)+X'(i,j)=a_i+b_j$. For $i\notin I$ the left side is zero.
+Apply Lemma~\ref{lem:ws-block} with $I_0=[N]\setminus I$ and $J_0=J'$.
+It gives $b_j=\gamma$ for all $j\in J'$. Then
+$X(i,j)+X'(i,j)=a_i+\gamma$ for $i\in I$, and this does not depend on
+$j$.
+\end{proof}
+
+\subsection{Source lists}\label{sec:ws-lists}
+We need two facts about lists of the form $(a+\xi_j)m(j)$ with binary
+$m$. We state them for values $\xi_j$ that may repeat, because the
+collision in \S\ref{sec:ws-collision} identifies two nodes.
+
+In this subsection $\mathbb E$ is a field of characteristic two, $J'$ is
+a finite set and $\xi\colon J'\to\mathbb E$, $j\mapsto\xi_j$, is a
+function. A list $\ell\colon J'\to\mathbb E$ is \emph{$\xi$-affine} if
+$\ell(j)=\alpha+\beta\xi_j$ for some $\alpha,\beta\in\mathbb E$. For
+$a\in\mathbb E$ put $J'_a=\{j\in J':\xi_j=a\}$. For a function
+$m\colon J'\setminus J'_a\to\FF_2^\nu$ the \emph{source list} of $(a,m)$
+is
+\[
+ \ell_{a,m}(j)=\begin{cases}(a+\xi_j)\,m(j),& j\notin J'_a,\\
+                 0,& j\in J'_a .\end{cases}
+\]
+
+\begin{lemma}[One source list]\label{lem:ws-onelist}
+Suppose that every coordinate of $\ell_{a,m}$ is $\xi$-affine. Suppose
+also that one of the following holds.
+\begin{enumerate}
+\item[(i)] The set $J'_a$ is not empty.
+\item[(ii)] The function $\xi$ is injective and $|J'|\ge3$.
+\end{enumerate}
+Then $m$ is constant.
+\end{lemma}
+\begin{proof}
+It suffices to treat a scalar $m$. Let
+$\ell_{a,m}(j)=\alpha+\beta\xi_j$.
+
+\emph{Case (i).} Choose $j_0\in J'_a$. Then $0=\alpha+\beta a$, so
+$\ell_{a,m}(j)=\beta(a+\xi_j)$ for all $j$. For $j\notin J'_a$ divide by
+$a+\xi_j\ne0$. This gives $m(j)=\beta$.
+
+\emph{Case (ii).} If $J'_a\neq\emptyset$ use case (i). Otherwise $m$ is
+defined on all of $J'$. Among three targets two have the same bit, say
+$m(j)=m(j')=\mu$ with $j\ne j'$. The polynomial
+$\alpha+\beta X+\mu(a+X)$ has degree at most one. It vanishes at the two
+distinct values $\xi_j,\xi_{j'}$. Hence it is zero. Then
+$(a+\xi_t)(m(t)+\mu)=0$ for every $t\in J'$, and $m(t)=\mu$.
+\end{proof}
+
+\begin{lemma}[Two source lists; the ratio computation]\label{lem:ws-ratio}
+Let $a\ne b$ in $\mathbb E$, and suppose that $J'_a$ and $J'_b$ are not
+empty. Let $m_a\colon J'\setminus J'_a\to\FF_2^\nu$ and
+$m_b\colon J'\setminus J'_b\to\FF_2^\nu$, with source lists
+$\ell_a=\ell_{a,m_a}$ and $\ell_b=\ell_{b,m_b}$. Suppose that there is
+$\rho\in\mathbb E$, $\rho\ne0$, such that every coordinate of
+$\ell_a+\rho\,\ell_b$ is $\xi$-affine. Then there are
+$\gamma_a,\gamma_b\in\FF_2^\nu$ with the following properties.
+\begin{enumerate}
+\item[(1)] $m_a(j)=\gamma_a$ for $j\in J'_b$, and $m_b(j)=\gamma_b$ for
+$j\in J'_a$.
+\item[(2)] $m_a(j)+\gamma_a=m_b(j)+\gamma_b$ for all
+$j\in J'\setminus(J'_a\cup J'_b)$.
+\item[(3)] Let $D$ be the set of $j\in J'\setminus(J'_a\cup J'_b)$ with
+$m_a(j)\ne\gamma_a$. Then $\xi$ is constant on $D$.
+\item[(4)] If $j\in D$, then $\rho=(a+\xi_j)/(b+\xi_j)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $\ell_a(j)+\rho\,\ell_b(j)=\alpha+\beta\xi_j$ with
+$\alpha,\beta\in\mathbb E^\nu$.
+
+\emph{Step 1: the constants.} Let $j\in J'_b$. Then $\ell_b(j)=0$ and
+$\xi_j=b$, so $(a+b)m_a(j)=\alpha+\beta b$. The right side does not
+depend on $j$. Hence $m_a$ is constant on $J'_b$. Call its value
+$\gamma_a$. Thus $\alpha+\beta b=(a+b)\gamma_a$. In the same way, for
+$j\in J'_a$ we get $\rho(a+b)m_b(j)=\alpha+\beta a$. Hence $m_b$ is
+constant on $J'_a$, with value $\gamma_b$, and
+$\alpha+\beta a=\rho(a+b)\gamma_b$. This is (1).
+
+\emph{Step 2: subtraction of the constants.} Put $m'_a=m_a+\gamma_a$
+and $m'_b=m_b+\gamma_b$, with source lists $\ell'_a,\ell'_b$. Then
+\[
+ \ell'_a(j)=\ell_a(j)+\gamma_a(a+\xi_j),\qquad
+ \ell'_b(j)=\ell_b(j)+\gamma_b(b+\xi_j)
+\]
+for all $j\in J'$. For $j\notin J'_a$ the first formula is the
+definition. For $j\in J'_a$ both of its sides vanish. The second formula
+is the same with $a$ and $b$ exchanged. So $\ell'_a+\rho\,\ell'_b$ is again $\xi$-affine in each
+coordinate, say equal to $\alpha'+\beta'\xi_j$. By Step 1,
+$m'_a=0$ on $J'_b$ and $m'_b=0$ on $J'_a$. Therefore
+$\ell'_a+\rho\,\ell'_b$ vanishes on $J'_a$ and on $J'_b$. Both sets are
+nonempty. So $\alpha'+\beta'a=0$ and $\alpha'+\beta'b=0$. Since $a\ne b$
+we get $\alpha'=\beta'=0$. Thus
+\begin{equation}\label{eq:ws-prop}
+ (a+\xi_j)\,m'_a(j)=\rho\,(b+\xi_j)\,m'_b(j),\qquad
+ j\in J'\setminus(J'_a\cup J'_b).
 \end{equation}
-Bars denote limiting values and a pair contributes zero on its own labels.
-The class of each list $(z_e+\bar x_j)\Delta_e(j)$ is nonzero. An affine
-interpolant would vanish at its own retained center, forcing constant
-difference even on separate labels identified at another center.
-For $R_0=d+1$ the powers separate all the lists and force $Q$ to have
-$d+1$ roots, impossible. Otherwise $R_0=d$ and the Vandermonde matrix on
-the centers has nullity one, with no zero coordinate in a generator.
-Applying this fact coordinatewise in the quotient shows that all the
-lists are proportional modulo affine lists by nonzero scalars.
-Indeed the vector of classes times $c_eQ(z_e)$ is nonzero by interpolation.
 
-Compare two centers $a,b$, writing $a,b$ also for their values. At either center the other
-difference is constant on its retained labels by proportionality. Subtract these constants
-from the two differences, which changes the lists by interpolants. The rescaled difference
-of the lists vanishes at both centers. It is affine, so it is zero.
+\emph{Step 3: equal supports.} In \eqref{eq:ws-prop} the three factors
+$a+\xi_j$, $b+\xi_j$ and $\rho$ are nonzero. The entries of $m'_a(j)$
+and $m'_b(j)$ are bits. Hence in each coordinate $\kappa$ the bit of
+$m'_a(j)$ is $1$ exactly if the bit of $m'_b(j)$ is $1$. This is (2).
+If the bit is $1$, then $\rho=(a+\xi_j)/(b+\xi_j)$. This is (4).
 
-Consequently the two lists have the same nonempty support outside the centers, confined to
-one node value by the distinct ratios $((x+a)/(x+b))$ in any nonzero coordinate. Explicitly,
-for two candidate values $x,x'$ the relevant determinant is
+\emph{Step 4: one node value.} Let $j,j'\in D$. By (4),
+$(a+\xi_j)(b+\xi_{j'})=(a+\xi_{j'})(b+\xi_j)$. For $x=\xi_j$,
+$x'=\xi_{j'}$ we have the identity
 \begin{equation}
                 (x+a)(x'+b)+(x+b)(x'+a)=(a+b)(x+x'). \label{eq:det}
-\end{equation} For each edge the subtracted constant is the unique majority value on its
-original outside labels, since at most two labels can be exceptional among at least five.
-Compare with \emph{every} other center. The exceptional labels must lie outside all centers,
-so there is just one label $j_*$ common to all the edges.
+\end{equation}
+The left side is zero and $a\ne b$. Hence $\xi_j=\xi_{j'}$. This is (3).
+\end{proof}
 
-Any source pair disjoint from at least $d$ of the chosen edges has constant difference away
-from its own labels and $j_*$, by the same comparison if the pair is an edge. A pair meeting
-two edges can be compared via an additional source outside all the edges. Each of the two
-new pairs meets only one of the chosen edges. Use two different additional sources and a
-common allowed target to identify the constants, thus covering both initially omitted
-entries. There are at least three additional sources, and after excluding the two labels,
-the two additional sources, $j_*$ and one omission there are still at least two common
-targets. After removing $j_*$ all sources are independent, giving the single-target
-conclusion.
+\begin{lemma}[Arrays with source support]\label{lem:ws-srcform}
+Let $M'$ be an array with source support in $I$. For $i\in I$ define the
+list $\ell_i$ on $J$ by $\ell_i(j)=(x_i+x_j)M'(i,j)$ for $j\ne i$, and
+$\ell_i(i)=0$ if $i\in J$. Then for $Q\in\Bbbk[x]_{\le d}$ and
+$0\le r<R_0$ the component $r$ of $T_{M'}(Q)$ is
+\begin{equation}\label{eq:ws-srcform}
+ \sum_{i\in I}x_i^{\,r}\cdot w_ix_i^{\delta}Q(x_i)\,[\ell_i]
+ \ \in V_J^{\nu}.
+\end{equation}
+The class $[\ell_i]$ is nonzero if and only if $i$ is a nonconstant
+source of $M'$.
+\end{lemma}
+\begin{proof}
+Formula \eqref{eq:ws-srcform} is \eqref{eq:local} for $M'$, because the
+rows outside $I$ vanish. If the row at $i$ is constant with value $\mu$,
+then $\ell_i(j)=\mu(x_i+x_j)$ for all $j\in J$, an affine list. Let the
+row at $i$ be nonconstant. Apply Lemma~\ref{lem:ws-onelist} with
+$\mathbb E=\Bbbk$, $J'=J$, $\xi_j=x_j$, $a=x_i$ and $m$ the row at $i$.
+If $i\in J$ then $J'_a=\{i\}$ and (i) holds. If $i$ is the omitted
+target then (ii) holds, since the nodes are distinct and $|J|\ge3$.
+So $\ell_i$ is not affine in some coordinate.
+\end{proof}
 
-If there is no such matching, the unmatched sources of a maximum matching give an
-independent set of size at least $N-2d$. Subtract their gauge. Each remaining nonconstant
-source is adjacent to all but at most one of these sources. The omission of two different
-individual labels cannot separately make its list constant. There are at least five
-unmatched sources, hence at least four available partners for each remaining nonconstant
-source. If $d+1$ such sources remain, choose their partners greedily. At most $d\le2$
-previous choices exclude partners at any step. This would produce the forbidden
-matching, so at most $d$ nonconstant sources remain. A source gauge removes
-the constant ones.
+\subsection{The collision of $d+1$ disjoint pairs}\label{sec:ws-collision}
+In this subsection $e$ runs over $d+1$ pairwise disjoint pairs of
+sources, $e=\{i_e,k_e\}$. For $j\in J\setminus e$ put
+$\Delta_e(j)=M(i_e,j)+M(k_e,j)$.
 
-In a source representation separate up to $R_0$ sources by the
-$r$ powers. The argument for one list in \eqref{eq:collapse} applies at
-the original node. If its target was omitted, two equal bits in a nonconstant
-coordinate force the same affine choice identically. This proves the root
-assertion. For one nonconstant scalar target on eight nodes, collide two
-sources outside that target with different bits. At $Q=1$ the scaled entry
-has nonzero limit by the single-pair calculation. A point mass is not affine,
-so the map has rank one.
+Take new independent indeterminates: one \emph{center} $z_e$ for each
+pair, and one $\bar x_l$ for each label $l$ outside all the pairs. Put
+\[
+ \bar\Bbbk=\FF_2\big((z_e)_e,(\bar x_l)_l\big),\qquad
+ \bar x_l=z_e\quad\text{for a label }l\in e .
+\]
+Thus $\bar x_l$ is defined for every label. It is the \emph{limiting
+value} of the node $x_l$. Two labels have the same limiting value
+exactly if they form one of the pairs. A list $\ell\colon J\to\bar\Bbbk$
+is \emph{$\bar x$-affine} if $\ell(j)=\alpha+\beta\bar x_j$ with
+$\alpha,\beta\in\bar\Bbbk$, as in \S\ref{sec:ws-lists}.
+
+\begin{lemma}[Collision]\label{lem:ws-collide}
+Suppose that $T_M$ has a nonzero kernel. Let $d+1$ pairwise disjoint
+pairs $e$ of sources be given. Then there is a nonzero polynomial
+$Q\in\bar\Bbbk[x]_{\le d}$ such that, for each $0\le r<R_0$ and each
+coordinate, the list
+\begin{equation}\label{eq:collapse}
+ j\longmapsto\sum_e c_e z_e^r Q(z_e)(z_e+\bar x_j)\Delta_e(j),\qquad
+ c_e=z_e^\delta\prod_{i\notin e}(z_e+\bar x_i)^{-1},
+\end{equation}
+on $J$ is $\bar x$-affine. Bars denote limiting values and a pair
+contributes zero on its own labels. That is, for $j\in e$ the summand of
+$e$ is read as $0$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: a matrix.} For $0\le t\le d$ let
+\[
+ A^{\kappa}_{r,j}(t)=\sum_{i\ne j}w_ix_i^{\delta+r+t}(x_i+x_j)
+       M^{(\kappa)}(i,j)\in\Bbbk_0 .
+\]
+A polynomial $Q=\sum_tq_tx^t$ is in the kernel of $T_M$ exactly if there
+are $\alpha_{r\kappa},\beta_{r\kappa}$ with
+\begin{equation}\label{eq:ws-system}
+ \sum_{t=0}^{d}A^{\kappa}_{r,j}(t)\,q_t+\alpha_{r\kappa}
+     +\beta_{r\kappa}x_j=0
+ \qquad\text{for all }r<R_0,\ \kappa\le\nu,\ j\in J .
+\end{equation}
+This is a homogeneous linear system. Let $\mathcal M$ be its matrix.
+It has $n_c=d+1+2R_0\nu$ columns: $d+1$ \emph{polynomial columns} for
+the $q_t$ and $2R_0\nu$ \emph{interpolant columns}. A nonzero kernel
+polynomial gives a nonzero solution. Hence $\mathcal M$ has rank less
+than $n_c$. Equivalently, every minor of $\mathcal M$ of size $n_c$
+vanishes.
+
+\emph{Step 2: the substitution.} The entries of $\mathcal M$ lie in the
+ring $R$ generated over $\FF_2$ by the nodes and by the inverses
+$(x_i+x_k)^{-1}$, $i\ne k$. Let $\epsilon$ be a new indeterminate.
+Define a ring homomorphism $\sigma\colon R\to\bar\Bbbk(\epsilon)$ by
+\[
+ \sigma(x_{i_e})=z_e,\qquad\sigma(x_{k_e})=z_e+\epsilon,\qquad
+ \sigma(x_l)=\bar x_l\ \text{ for $l$ outside all pairs}.
+\]
+It is well defined, because $\sigma(x_i+x_k)\ne0$ for $i\ne k$. Indeed
+$\sigma(x_i+x_k)=\epsilon$ if $\{i,k\}$ is one of the pairs. Otherwise
+its value at $\epsilon=0$ is $\bar x_i+\bar x_k\ne0$. A ring
+homomorphism maps minors to minors. So every minor of size $n_c$ of
+$\sigma(\mathcal M)$ vanishes. This step uses the minors of
+$\mathcal M$. It does not specialize a chosen kernel vector.
+
+\emph{Step 3: scaling.} Multiply the $d+1$ polynomial columns of
+$\sigma(\mathcal M)$ by $\epsilon$. Call the result
+$\mathcal M_\epsilon$. Its minors of size $n_c$ still vanish.
+
+\emph{Step 4: the entries are regular at $\epsilon=0$.} Let
+$\mathcal O\subset\bar\Bbbk(\epsilon)$ be the ring of rational functions
+whose denominator is not divisible by $\epsilon$. The value at
+$\epsilon=0$ is a ring homomorphism $\mathcal O\to\bar\Bbbk$. For a
+label $i$ outside all pairs, every factor $\sigma(x_i+x_k)$ of
+$\sigma(w_i)^{-1}$ has a nonzero value at $\epsilon=0$. So
+$\sigma(w_i)\in\mathcal O$ and $\epsilon\sigma(w_i)$ has value $0$. For
+a label $i$ in the pair $e$, exactly one factor of $\sigma(w_i)^{-1}$
+equals $\epsilon$, namely the factor of the other label of $e$. Thus
+each weight has at most one small denominator, and
+\[
+ \epsilon\,\sigma(w_i)=\prod_{l\notin e}\sigma(x_i+x_l)^{-1}\in\mathcal O,
+ \qquad\text{with value }\prod_{l\notin e}(z_e+\bar x_l)^{-1}
+ \text{ at }\epsilon=0 .
+\]
+Hence all entries of $\mathcal M_\epsilon$ lie in $\mathcal O$.
+
+\emph{Step 5: the values at $\epsilon=0$.} Let $\bar{\mathcal M}$ be the
+matrix of these values. The interpolant columns have the entries $1$
+and $\bar x_j$. Consider the polynomial column $t$ in the row
+$(r,\kappa,j)$. The sources outside all pairs contribute $0$ by Step 4.
+Let $e$ be a pair with $j\notin e$. Its two sources contribute, at
+$\epsilon=0$,
+\[
+ \prod_{l\notin e}(z_e+\bar x_l)^{-1}\,z_e^{\delta+r+t}(z_e+\bar x_j)
+ \big(M^{(\kappa)}(i_e,j)+M^{(\kappa)}(k_e,j)\big)
+ =c_e\,z_e^{r+t}(z_e+\bar x_j)\Delta^{(\kappa)}_e(j).
+\]
+Let $e$ be the pair with $j\in e$, say $j=k_e$. Only the source $i_e$
+occurs, because $i\ne j$ in \eqref{eq:local}. Its term contains the
+factor $\sigma(x_{i_e}+x_{k_e})=\epsilon$ and the regular factor
+$\epsilon\sigma(w_{i_e})$. Its value at $\epsilon=0$ is $0$. The case
+$j=i_e$ is the same. So the entry of $\bar{\mathcal M}$ is
+\[
+ \sum_{e\,:\,j\notin e}c_e\,z_e^{r+t}(z_e+\bar x_j)\Delta^{(\kappa)}_e(j).
+\]
+
+\emph{Step 6: a solution in the limit.} The minors of size $n_c$ of
+$\bar{\mathcal M}$ are the values at $\epsilon=0$ of the minors of
+$\mathcal M_\epsilon$. They vanish. So $\bar{\mathcal M}$ has rank less
+than $n_c$, and there is a nonzero solution
+$(q_t;\alpha_{r\kappa},\beta_{r\kappa})$ over $\bar\Bbbk$. Put
+$Q=\sum_tq_tx^t$. The equations say that the lists \eqref{eq:collapse}
+equal $\alpha_{r\kappa}+\beta_{r\kappa}\bar x_j$.
+
+\emph{Step 7: $Q\ne0$.} Suppose $Q=0$. Then
+$\alpha_{r\kappa}+\beta_{r\kappa}\bar x_j=0$ for all $j\in J$. The $N$
+labels have $N-(d+1)$ distinct limiting values. The set $J$ misses at
+most one label. So $\bar x$ takes at least $N-d-2\ge4$ distinct values
+on $J$, by the last inequality of \eqref{eq:ws-params}. Two distinct
+values give $\alpha_{r\kappa}=\beta_{r\kappa}=0$. The solution would be zero, a
+contradiction. Thus interpolants alone give no kernel, and $Q\ne0$.
+\end{proof}
+
+\begin{lemma}[Linked pairs after a collision]\label{lem:ws-edges}
+Suppose that $T_M$ has a nonzero kernel and that there is a matching of
+$d+1$ pairs on $J$. Then the following holds.
+\begin{enumerate}
+\item[(1)] $R_0=d$. So the case is not the nine-node affine case.
+\item[(2)] There is a retained target $j_*$ outside all pairs of the
+matching, and for each pair $e$ a constant $\gamma_e\in\FF_2^\nu$, with
+\[
+ \Delta_e(j)=\gamma_e\ \text{ for }j\in J\setminus(e\cup\{j_*\}),
+ \qquad \Delta_e(j_*)\ne\gamma_e .
+\]
+\item[(3)] For each pair $e$ of the matching, $\gamma_e$ and $j_*$ are
+determined by $e$ and $M$ alone. Indeed $\gamma_e$ is the value that
+$\Delta_e$ takes at all but one of the at least five targets in
+$J\setminus e$, and $j_*$ is the one other target.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Take $Q$ from Lemma~\ref{lem:ws-collide}. We use \S\ref{sec:ws-lists}
+with $\mathbb E=\bar\Bbbk$, $J'=J$ and $\xi_j=\bar x_j$. For a pair $e$
+the set $J'_{z_e}$ is $e\cap J$. It is not empty, because at most one
+target is omitted and $e$ has two labels. Let $\ell_e$ be the source
+list of $(z_e,\Delta_e)$. Let $V$ be the space of lists
+$J\to\bar\Bbbk$ modulo $\bar x$-affine lists. Put
+\[
+ v_e=c_e\,Q(z_e)\,[\ell_e]\in V^\nu .
+\]
+Lemma~\ref{lem:ws-collide} says
+\begin{equation}\label{eq:ws-vdm}
+ \sum_e z_e^{\,r}\,v_e=0\qquad(0\le r<R_0).
+\end{equation}
+
+\emph{Step 1: each class $[\ell_e]$ is nonzero.} The pair $e$ is linked,
+so $\Delta_e$ is nonconstant on $J\setminus e$. If every coordinate of
+$\ell_e$ were $\bar x$-affine, Lemma~\ref{lem:ws-onelist}(i) would make
+$\Delta_e$ constant. In words: an affine interpolant would vanish at the
+retained center of $e$. This forces a constant difference, also on the
+two labels of another pair, which have one limiting value.
+
+\emph{Step 2: $R_0=d+1$ is impossible.} Let $R_0=d+1$. The matrix
+$(z_e^{\,r})$ with $0\le r\le d$ is a square Vandermonde matrix on
+$d+1$ distinct centers. It is invertible. Apply any linear functional
+$\lambda$ on $V^\nu$ to \eqref{eq:ws-vdm}. This gives $\lambda(v_e)=0$
+for all $e$ and all $\lambda$, so $v_e=0$. By Step 1 and $c_e\ne0$ we
+get $Q(z_e)=0$ at $d+1$ distinct centers. Then $Q=0$, a contradiction.
+This proves (1), by \eqref{eq:ws-params}.
+
+\emph{Step 3: the classes are proportional.} Now $R_0=d$. Put
+$n_e=\prod_{e'\ne e}(z_e+z_{e'})^{-1}$. These are the weights of the
+$d+1$ centers, so $\sum_en_ez_e^{\,r}=0$ for $0\le r\le d-1$ by
+\S\ref{sec:orders}. The matrix $(z_e^{\,r})$ with $0\le r<d$ has $d$
+rows, $d+1$ columns and rank $d$. So its null space is the line spanned
+by $(n_e)_e$, and no coordinate $n_e$ is zero. For every functional
+$\lambda$, \eqref{eq:ws-vdm} shows that $(\lambda(v_e))_e$ is a multiple
+of $(n_e)_e$. Hence $\lambda(v_e/n_e)$ does not depend on $e$, for
+every $\lambda$. So there is one $v\in V^\nu$ with
+\[
+ v_e=n_e\,v\qquad\text{for all }e .
+\]
+The polynomial $Q\ne0$ has degree at most $d$. It does not vanish at all
+$d+1$ centers. For such a center $v_e\ne0$ by Step 1. Hence $v\ne0$.
+Then $v_e\ne0$ for every $e$, so $Q(z_e)\ne0$ for every $e$. For two
+pairs $e\ne e'$ this gives
+\[
+ [\ell_e]=\rho\,[\ell_{e'}],\qquad
+ \rho=\frac{n_e\,c_{e'}\,Q(z_{e'})}{n_{e'}\,c_e\,Q(z_e)}\ne0 .
+\]
+
+\emph{Step 4: two pairs.} Fix $e\ne e'$. Apply Lemma~\ref{lem:ws-ratio}
+with $a=z_e$, $b=z_{e'}$, $m_a=\Delta_e$ and $m_b=\Delta_{e'}$. It gives
+constants $\gamma_e^{(e')}$ and $\gamma_{e'}^{(e)}$ and a set
+\[
+ D_{ee'}=\{j\in J\setminus(e\cup e'):\Delta_e(j)\ne\gamma_e^{(e')}\}
+        =\{j\in J\setminus(e\cup e'):\Delta_{e'}(j)\ne\gamma_{e'}^{(e)}\},
+\]
+on which $\bar x$ is constant. The two descriptions agree by part (2)
+of that lemma. By its part (1), $\Delta_e=\gamma_e^{(e')}$ on
+$e'\cap J$. So $\Delta_e=\gamma_e^{(e')}$ on
+$J\setminus(e\cup D_{ee'})$. The set $D_{ee'}$ is not empty, because
+$\Delta_e$ is nonconstant on $J\setminus e$.
+
+\emph{Step 5: the constant is a majority value.} A set of targets with
+one limiting value has at most two elements. So $|D_{ee'}|\le2$. The
+set $J\setminus e$ has at least $N-3\ge5$ elements. Hence $\Delta_e$
+takes the value $\gamma_e^{(e')}$ at three or more targets of
+$J\setminus e$, and other values at two or fewer. A value with this
+property is unique. So $\gamma_e=\gamma_e^{(e')}$ does not depend on
+$e'$, and neither does
+\[
+ D_e=\{j\in J\setminus e:\Delta_e(j)\ne\gamma_e\}=D_{ee'} .
+\]
+
+\emph{Step 6: one common target.} By Step 4,
+$D_e=D_{ee'}\subseteq J\setminus(e\cup e')$ for every $e'\ne e$. So
+$D_e$ contains no label of any pair. The limiting values of the labels
+outside the pairs are distinct. Since $\bar x$ is constant on $D_e$ and
+$D_e\ne\emptyset$, the set $D_e$ has one element $j_*$. Finally
+$D_e=D_{ee'}=D_{e'}$ by Step 4, so $j_*$ is the same for all pairs.
+This proves (2). Part (3) is the description of $\gamma_e$ and $D_e$ in
+Step 5.
+\end{proof}
+
+\begin{lemma}[Single target]\label{lem:ws-target}
+Suppose that $T_M$ has a nonzero kernel and that there is a matching of
+$d+1$ pairs on $J$. Then $M$ is represented on one retained target.
+\end{lemma}
+\begin{proof}
+Let $e_1,\dots,e_{d+1}$ be the matching and take $j_*$ from
+Lemma~\ref{lem:ws-edges}. Put $J'=J\setminus\{j_*\}$. We claim that
+every two sources $i\ne k$ satisfy
+\begin{equation}\label{eq:ws-const}
+ \Delta_{ik}\text{ is constant on }J\setminus\{i,k,j_*\}.
+\end{equation}
+A set of two labels meets at most two of the disjoint pairs. If it
+meets two, its labels lie in different pairs. So there are two cases.
+
+\emph{Case A: $\{i,k\}$ meets at most one pair of the matching.} Then
+$\{i,k\}$ is disjoint from $d$ of the pairs, say from $e_1,\dots,e_d$.
+Here $d\ge1$. If $i,k$ are not linked on $J$, then $\Delta_{ik}$ is
+constant on $J\setminus\{i,k\}$. If they are linked, then
+$\{i,k\},e_1,\dots,e_d$ is a matching of $d+1$ pairs. Apply
+Lemma~\ref{lem:ws-edges} to it. It gives a target $j'_*$ outside
+$\{i,k\}$ such that $\Delta_{ik}$ is constant on
+$J\setminus\{i,k,j'_*\}$. By part (3) of that lemma for the pair $e_1$,
+which is in both matchings, $j'_*=j_*$. In both sub-cases
+\eqref{eq:ws-const} holds.
+
+\emph{Case B: $i\in e$ and $k\in e'$ for two different pairs of the
+matching.} By \eqref{eq:ws-params} at least three labels lie outside
+all pairs. Choose two of them, $l\ne l'$. Each of the pairs
+$\{i,l\}$ and $\{l,k\}$ meets one pair of the matching only. By Case A,
+$\Delta_{il}$ is constant on $J\setminus\{i,l,j_*\}$ and $\Delta_{lk}$
+is constant on $J\setminus\{l,k,j_*\}$. On $J\setminus\{i,k,l\}$ we
+have $\Delta_{ik}=\Delta_{il}+\Delta_{lk}$. Hence $\Delta_{ik}$ is
+constant on $J\setminus\{i,k,l,j_*\}$. In the same way it is constant
+on $J\setminus\{i,k,l',j_*\}$. The two sets have the common part
+$J\setminus\{i,k,l,l',j_*\}$, with at least $|J|-5\ge2$ elements. So the
+two constants are equal. The union of the two sets is
+$J\setminus\{i,k,j_*\}$. This is \eqref{eq:ws-const}. The second source
+$l'$ covers the target $l$ that the first comparison omits, and
+conversely.
+
+By \eqref{eq:ws-const} the set $[N]$ of all sources is independent on
+$J'$. Also $|J'|\ge N-2\ge4$. Lemma~\ref{lem:ws-indep} gives $a_i,b_j$
+with $M(i,j)=a_i+b_j$ at all positions with $j\in J'$. Put
+$b_j=0$ for the labels $j$ outside $J'$. With this gauge $g$ the array $M+g$ has target support in
+$\{j_*\}$.
+\end{proof}
+
+\subsection{Arrays without $d+1$ disjoint linked pairs}
+\label{sec:ws-nomatching}
+The next lemma is about arrays only. It has no hypothesis on $T_M$.
+
+\begin{lemma}[Source conclusion]\label{lem:ws-sources}
+Suppose that there is no matching of $d+1$ pairs on $J$. Then $M$ is
+represented on a set of at most $d$ sources.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: an independent set.} Choose a matching of maximum size
+$\mu$. Then $\mu\le d$. Let $\Sigma$ be the set of labels outside its pairs,
+the \emph{unmatched sources}. Then $|\Sigma|=N-2\mu\ge N-2d\ge5$ by
+\eqref{eq:ws-params}. The set $\Sigma$ is independent on $J$. Indeed two
+linked sources in $\Sigma$ would give a larger matching.
+
+\emph{Step 2: subtract the gauge of $\Sigma$.} By
+Lemma~\ref{lem:ws-indep} there are $a_i$ for $i\in \Sigma$ and $b_j$ for
+$j\in J$ with $M(i,j)=a_i+b_j$ for $i\in \Sigma$, $j\in J$, $i\ne j$. Put
+$a_i=0$ for $i\notin \Sigma$ and $b_j=0$ for $j\notin J$. Let $M_1$ be $M$ plus this gauge. Then
+$M_1\equiv M$, the rows of $M_1$ at the sources of $\Sigma$ are zero, and
+the relation ``linked'' is the same for $M_1$ and $M$.
+
+\emph{Step 3: a nonconstant source outside $\Sigma$ is linked to all members
+of $\Sigma$ except at most one.} Let $i\notin \Sigma$ have a nonconstant row in
+$M_1$, and let $k\in \Sigma$. Then
+\[
+ \Delta_{ik}(j)=M_1(i,j)+M_1(k,j)=M_1(i,j),\qquad
+ j\in J\setminus\{i,k\}.
+\]
+Suppose that $i$ is linked neither to $k$ nor to $k'$, for two members
+$k\ne k'$ of $\Sigma$. Then the row of $M_1$ at $i$ is constant on
+$J\setminus\{i,k\}$ and constant on $J\setminus\{i,k'\}$. These two sets
+have the common part $J\setminus\{i,k,k'\}$, which is not empty. So the
+two constants are equal. The union of the two sets is
+$J\setminus\{i\}$. Hence the row is constant, a contradiction. Thus the
+omission of two different individual labels cannot separately make the
+row constant. So $i$ has at least $|\Sigma|-1\ge4$ partners in $\Sigma$.
+
+\emph{Step 4: at most $d$ nonconstant sources.} Suppose that $d+1$
+sources $i_1,\dots,i_{d+1}$ outside $\Sigma$ have nonconstant rows in $M_1$.
+Choose partners $k_1,\dots,k_{d+1}\in \Sigma$ one after the other, with
+$i_t$ linked to $k_t$ and $k_t$ different from the earlier choices. At
+step $t$ at most $t-1\le d\le2$ partners are excluded and at least four
+are available. So the choice is possible. The pairs $\{i_t,k_t\}$ are a
+matching of $d+1$ pairs. This contradicts the hypothesis.
+
+\emph{Step 5: conclusion.} Let $I$ be the set of nonconstant sources of
+$M_1$. Then $|I|\le d$ and $I\cap \Sigma=\emptyset$. Every row of $M_1$
+outside $I$ is constant. Remove these constants by source terms. The
+result has source support in $I$ and is equal to $M$ modulo a gauge.
+\end{proof}
+
+\subsection{Roots, rank one, and the proof of Lemma~\ref{lem:local}}
+\label{sec:ws-assembly}
+
+\begin{lemma}[Root assertion]\label{lem:ws-root}
+Let $M\equiv M'$ on $J$, where $M'$ has source support in a set $I$.
+Let $P\in\Bbbk[x]_{\le d}$.
+\begin{enumerate}
+\item[(1)] If $|I|\le R_0$ and $P\in\ker T_M$, then $P(x_i)=0$ for every
+nonconstant source $i$ of $M'$.
+\item[(2)] Conversely, for $I$ of any size: if $P(x_i)=0$ for every
+nonconstant source $i$ of $M'$, then $P\in\ker T_M$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:ws-gauge}, $T_M=T_{M'}$. Use
+Lemma~\ref{lem:ws-srcform} and its lists $\ell_i$. Put
+$v_i=w_ix_i^\delta P(x_i)[\ell_i]\in V_J^\nu$. Then the component $r$ of
+$T_M(P)$ is $\sum_{i\in I}x_i^{\,r}v_i$.
+
+(2) If $i$ is a constant source then $[\ell_i]=0$. If $i$ is a
+nonconstant source then $P(x_i)=0$. So every $v_i$ is zero.
+
+(1) We have $\sum_{i\in I}x_i^{\,r}v_i=0$ for $0\le r<R_0$. The matrix
+$(x_i^{\,r})$ with $0\le r<|I|$ and $i\in I$ is a square Vandermonde
+matrix on distinct nodes, and $|I|\le R_0$. So the powers separate the
+sources: applying any linear functional $\lambda$ on $V_J^\nu$ gives
+$\lambda(v_i)=0$ for all $i\in I$. Hence $v_i=0$. Now $w_i\ne0$ and
+$x_i\ne0$. If $i$ is a nonconstant source, then $[\ell_i]\ne0$ by
+Lemma~\ref{lem:ws-srcform}, and therefore $P(x_i)=0$.
+\end{proof}
+If the nonconstant source $i$ is the omitted target, the proof uses
+case (ii) of Lemma~\ref{lem:ws-onelist}: two equal bits in a nonconstant
+coordinate force the affine interpolant to be that bit times $x_i+x_j$.
+
+\begin{lemma}[Rank one]\label{lem:ws-rank}
+Let $M$ be scalar and let $M\equiv M'$ on $J$, where $M'$ has target
+support in $\{j_*\}$, $j_*\in J$. Put $\chi(i)=M'(i,j_*)$ for
+$i\ne j_*$, and
+\[
+ g_r(P)=\sum_{i\ne j_*}w_ix_i^{\delta+r}(x_i+x_{j_*})P(x_i)\chi(i),
+ \qquad 0\le r<R_0 .
+\]
+\begin{enumerate}
+\item[(1)] The component $r$ of $T_M(P)$ is $g_r(P)$ times the class of
+the point mass at $j_*$.
+\item[(2)] If $\chi$ is nonconstant, then $g_0(1)\ne0$. In particular
+$T_M\ne0$.
+\item[(3)] If $R_0=1$ and $\chi$ is nonconstant, then $T_M$ has rank
+exactly one.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) By Lemma~\ref{lem:ws-gauge}, $T_M=T_{M'}$. The list
+\eqref{eq:local} of $M'$ vanishes at every target $j\ne j_*$, and its
+value at $j_*$ is $g_r(P)$.
+
+(2) Choose sources $i_1,i_2\ne j_*$ with $\chi(i_1)=1$ and
+$\chi(i_2)=0$. The element $g_0(1)\in\Bbbk_0$ is a sum of terms
+$w_ix_i^{\delta}(x_i+x_{j_*})$ over the sources $i$ with $\chi(i)=1$.
+The factor $(x_{i_1}+x_{i_2})^{-1}$ occurs in $w_{i_1}$ and in
+$w_{i_2}$ only. The term of $i_2$ is absent. Hence
+$(x_{i_1}+x_{i_2})\,g_0(1)$ is a rational function whose denominator is
+not divisible by $x_{i_1}+x_{i_2}$, and its value at $x_{i_2}=x_{i_1}$
+is
+\[
+ x_{i_1}^{\delta}(x_{i_1}+x_{j_*})
+   \prod_{l\ne i_1,i_2}(x_{i_1}+x_l)^{-1}\ne0 .
+\]
+So $g_0(1)\ne0$. This is the collision of two sources with different
+bits. By (1) and the nonzero class of the point mass, $T_M(1)\ne0$.
+
+(3) For $R_0=1$ the image of $T_M$ lies in the line of the point mass
+by (1), and $T_M\ne0$ by (2).
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:local}]
+(a) Either there is a matching of $d+1$ pairs on $J$ or there is none.
+If there is one, Lemma~\ref{lem:ws-target} shows that $M$ is
+represented on one retained target. If there is none,
+Lemma~\ref{lem:ws-sources} shows that $M$ is represented on at most $d$
+sources.
+
+(b) In the nine-node affine case $R_0=d+1$. By
+Lemma~\ref{lem:ws-edges}(1) a nonzero kernel excludes a matching of
+$d+1$ pairs. So Lemma~\ref{lem:ws-sources} applies.
+
+(c) This is Lemma~\ref{lem:ws-root}(1).
+
+(d) This is Lemma~\ref{lem:ws-rank}(1) and (3), because $R_0=1$ in the
+eight-node case.
+\end{proof}
+
+The following consequence is used several times.
+\begin{corollary}\label{cor:ws-slice}
+Let $M$ be an array in one line of the table and let $P\ne0$ be a kernel
+polynomial of $T_M$. Then at least one of the following holds.
+\begin{enumerate}
+\item[(i)] There is a gauge $g$ such that $M(i,j)=g(i,j)$ at every
+retained position $(i,j)$ with $P(x_i)\ne0$.
+\item[(ii)] $R_0=d$, and $M$ is represented on one retained target.
+\end{enumerate}
+In the nine-node affine case (i) holds, with $M$ represented on at most
+one source.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:local}(a) and (b), either (ii) holds or $M\equiv M'$
+with $M'$ of source support in a set $I$, $|I|\le d\le R_0$. In the
+second case remove the constant rows of $M'$ by source terms. Then
+every source with a nonzero row is a nonconstant source. By
+Lemma~\ref{lem:local}(c) each of them is a root of $P$. So $M'$
+vanishes at every retained position $(i,j)$ with $P(x_i)\ne0$. Let $g$
+be a gauge with $M+M'=g$ at the retained positions. Then (i) holds
+with this $g$.
 \end{proof}
 
 \subsection{Interpolation across a second list}\label{sec:across}
-
-Let the $y_a$ form a second list of nodes independent of one another and of the $x$ nodes.
-Use scalar binary arrays $M_a$ with maps $T_a$ as in \S\ref{sec:arrays}. We need solutions
-with $Q\ne0$ of
+\paragraph{Setting.}
+Fix one line of the table. Let $\mathcal I$ be a finite set of
+\emph{indices}. Let the $y_a$, $a\in\mathcal I$, form a second list of
+nodes independent of one another and of the $x$ nodes. That is, the
+$y_a$ are independent indeterminates over $\Bbbk_0$. We call $\Bbbk_0$
+the \emph{$x$ field}. From now on $\Bbbk$ contains $\Bbbk_0$ and all
+$y_a$. Use scalar binary arrays $M_a$, $a\in\mathcal I$, with maps
+$T_a=T_{M_a}$ as in \S\ref{sec:ws-map}. All $T_a$ have the same
+parameters and the same retained targets. Fix $b\ge0$. The unknowns are
+\[
+ Q(x,y)=\sum_{t=0}^{b}Q_t(x)\,y^t,\quad Q_t\in\Bbbk[x]_{\le d},
+ \qquad
+ L(y)=\sum_{t=0}^{b}L_t\,y^t,\quad L_t\in V_J^{R_0}.
+\]
+The \emph{slice} of $Q$ at the index $a$ is the polynomial
+$Q(x,y_a)\in\Bbbk[x]_{\le d}$. We need solutions with $Q\ne0$ of
 \begin{equation}
          T_a(Q(x,y_a))=L(y_a),\qquad \deg_y Q,\deg L\le b . \label{eq:across}
 \end{equation}
-Coefficients of $Q,L$ can depend on all nodes.
+Here $a$ runs over $\mathcal I$. Coefficients of $Q,L$ can depend on
+all nodes. The system \eqref{eq:across} is linear and homogeneous in
+$(Q,L)$. It contains the nodes $y_a$ only through the powers $y_a^t$.
+In particular it contains no weights of the $y$ list.
 
-A representation on the support of $Q$ means that a \emph{fixed} binary
-array $M_*$ makes each difference $M_a+M_*$ agree with a gauge wherever
-$Q(x_i,y_a)\ne0$ off the diagonal, except at the specified targets.
-The gauge may depend on $a$. Two elementary rules will be useful.
+For a fixed scalar array $M_*$ we write $L=T_{M_*}Q$ if
+$L_t=T_{M_*}(Q_t)$ for all $t$. Then $L(y_a)=T_{M_*}(Q(x,y_a))$ for
+every $a$.
+
+\paragraph{Vectors over the $x$ field.}
+The space $V_J$ has a basis of classes of lists with values in
+$\Bbbk_0$, for example the classes of the point masses at $|J|-2$ of
+the targets. Indeed a combination of these point masses that is affine
+vanishes at the two other targets, so it is zero, and
+$\dim V_J=|J|-2$. Fix such a basis. The coordinates of a class $[\ell]$
+are the values of $\ell$ at the $|J|-2$ targets after subtraction of
+the affine interpolant through the two other targets. A vector of
+$V_J^{\,n}$ is \emph{over the $x$ field} if its coordinates lie in
+$\Bbbk_0$. The matrix of each $T_a$ has entries in $\Bbbk_0$.
+
+\paragraph{Representation on the support.}
+Let $\Theta\subseteq J$ be a set of targets, the \emph{exceptional
+targets}. A \emph{representation on the support of $Q$ with exceptions
+$\Theta$} is a \emph{fixed} scalar binary array $M_*$ with the following
+property. For each index $a$ there is a gauge $g_a$ with
+\begin{equation}\label{eq:ws-rep}
+ M_a(i,j)+M_*(i,j)=g_a(i,j)\qquad
+ \text{whenever }i\ne j,\quad j\in J\setminus\Theta,\quad
+ Q(x_i,y_a)\ne0 .
+\end{equation}
+The gauge may depend on $a$. The array $M_*$ may not. If the slice
+$Q(x,y_a)$ is zero, there is no condition for this $a$. The
+representation has \emph{no exceptions} if $\Theta=\emptyset$.
+
+\paragraph{Injective sets.}
+For a set $B\subseteq\mathcal I$ the \emph{stacked difference map} of
+$B$ is
+\[
+ \Bbbk[x]_{\le d}\to\big(V_J^{R_0}\big)^{B\times B},\qquad
+ P\longmapsto\big(T_a(P)+T_{a'}(P)\big)_{a,a'\in B}.
+\]
+The set $B$ is \emph{injective} if this map is injective. An injective
+set has at least two elements. A pair $\{a,a'\}$ is \emph{injective} if
+the difference $T_a+T_{a'}=T_{M_a+M_{a'}}$ of its maps is injective.
+Injectivity does not depend on the choice of $\Bbbk$, because the
+matrices have entries in $\Bbbk_0$.
+
+Two elementary rules will be useful.
 \begin{enumerate}
 
-\item There cannot be $b+1$ disjoint sets of indices, each with injective stacked
-\emph{differences} of its maps. Indeed identify the $y$ nodes within each set at a separate
-independent value, in the linear system with fresh unknowns $Q,L$. Subtraction forces both
-polynomials zero at all $b+1$ values, hence zero. The full minor contradicts the original
-kernel. We use \eqref{eq:across}, which contains no $y$ weights, before making this
-specialization.
+\item There cannot be $b+1$ disjoint sets of indices, each with
+injective stacked \emph{differences} of its maps. That is: if
+\eqref{eq:across} has a solution with $Q\ne0$, then there are no
+$b+1$ pairwise disjoint injective sets of indices.
 
-\item Suppose $W(y_a)=w_a U(y_a)$ on at least $2b+2$ indices, where $W$ is vector valued,
-$U\ne0$ is scalar, both have degree at most $b$ and the vectors $w_a$ are fixed over the $x$
-field. Then all but at most $b$ vectors agree, and $W=w_*U$ identically for the common
-vector. Otherwise choose $b+1$ disjoint unequal pairs. In general from $r\ge 2k$ entries
-with no class larger than $r-k$ one may select $2k$ with no class larger than $k$ (cap the
-multiplicities at $k$ first). Pair opposite positions after sorting by classes. Project the
-vectors by a scalar functional with independent coefficients and use the resulting equations
-on two scalar polynomials. In the determinant the monomial assigning both members of pair
-$i$ power $i$, $0\le i\le b$, has coefficient the product of the projected differences. This
-proves nonsingularity and contradicts $U\ne0$. Interpolate on the common class. We also use
-the same determinant on two unknown scalar polynomials with a fixed nonzero row functional
-per index, pairing nonproportional functionals. Each factor is then the determinant of the
-paired rows.
+\item Suppose $W(y_a)=w_a U(y_a)$ on at least $2b+2$ indices, where $W$
+is vector valued, $U\ne0$ is scalar, both have degree at most $b$ and
+the vectors $w_a$ are fixed over the $x$ field. Then all but at most
+$b$ vectors agree, and $W=w_*U$ identically for the common vector.
+
+Here $W(y)=\sum_{t\le b}W_ty^t$ with $W_t\in\Bbbk^{\,n}$,
+$U\in\Bbbk[y]_{\le b}$, and $w_a\in\Bbbk_0^{\,n}$. The letter $w_a$ with
+an index of the second list denotes such a vector. It is not a weight.
+We also use the determinant of Lemma~\ref{lem:ws-pdet} on two unknown
+scalar polynomials with a fixed nonzero row functional per index,
+pairing nonproportional functionals.
 
 \end{enumerate}
-We call a pair injective if the difference of its maps is injective.
+We prove the two rules after two lemmas.
+
+\begin{lemma}[Selection of unlike pairs]\label{lem:ws-pairs}
+Let $k\ge1$. Let $S'$ be a finite set with $|S'|\ge2k$ that is divided
+into classes. Suppose that no class has more than $|S'|-k$ elements.
+Then $S'$ contains $k$ pairwise disjoint pairs such that the two
+members of each pair lie in different classes.
+\end{lemma}
+\begin{proof}
+Let $n_1,n_2,\dots$ be the sizes of the classes and $r=|S'|$. Cap the
+multiplicities at $k$: put $n'_c=\min(n_c,k)$. We claim
+$\sum_cn'_c\ge2k$. There are three cases, by the number of classes with
+$n_c\ge k$. If there are two or more, their caps give $2k$. If there is
+one, with size $n_1$, its cap is $k$ and the other classes have
+$r-n_1\ge k$ elements in all. If there is none, nothing is capped and
+the sum is $r\ge2k$.
+
+So we can choose $2k$ elements of $S'$ with at most $k$ from each
+class. Write them in a sequence $s_1,\dots,s_{2k}$ in which the members
+of each class are consecutive. Pair $s_p$ with $s_{p+k}$ for
+$1\le p\le k$. A class fills at most $k$ consecutive places. So $s_p$
+and $s_{p+k}$ lie in different classes.
+\end{proof}
+
+\begin{lemma}[Paired determinant]\label{lem:ws-pdet}
+Let $\Bbbk_1$ be a subfield of $\Bbbk$. Let
+$a_0,a'_0,\dots,a_b,a'_b$ be $2b+2$ distinct indices whose nodes $y_a$
+are independent indeterminates over $\Bbbk_1$. For each of these indices
+let $(\alpha_a,\beta_a)\in\Bbbk_1^2$. Suppose that
+\[
+ \alpha_{a_p}\beta_{a'_p}+\beta_{a_p}\alpha_{a'_p}\ne0
+ \qquad\text{for }0\le p\le b .
+\]
+Let $P_0,P_1\in\Bbbk[y]_{\le b}$ satisfy
+$\alpha_aP_0(y_a)+\beta_aP_1(y_a)=0$ at all $2b+2$ indices. Then
+$P_0=P_1=0$.
+\end{lemma}
+\begin{proof}
+The $2b+2$ equations are linear in the $2b+2$ coefficients of $P_0$ and
+$P_1$. Let $\mathcal D$ be the square matrix of this system. Its rows
+are the indices $a$. Its columns are the pairs $(0,t)$ and $(1,t)$ with
+$0\le t\le b$. The entries are $\alpha_ay_a^t$ in column $(0,t)$ and
+$\beta_ay_a^t$ in column $(1,t)$. In characteristic two
+\[
+ \det\mathcal D=\sum_{\pi}\prod_a\mathcal D_{a,\pi(a)},
+\]
+where $\pi$ runs over the bijections from the rows to the columns. The
+product of $\pi$ is an element of $\Bbbk_1$ times a monomial in the
+$y_a$. The exponent of $y_a$ is the power $t$ of the column $\pi(a)$.
+
+Consider the monomial $\mathbf m=\prod_{p=0}^{b}(y_{a_p}y_{a'_p})^{p}$,
+which gives both members of the pair $p$ the power $p$. A bijection
+$\pi$ gives $\mathbf m$ exactly if, for each $p$, it maps the two rows
+$a_p,a'_p$ onto the two columns $(0,p),(1,p)$. For each $p$ there are
+two ways, with the factors $\alpha_{a_p}\beta_{a'_p}$ and
+$\beta_{a_p}\alpha_{a'_p}$. So the coefficient of $\mathbf m$ in
+$\det\mathcal D$ is
+\[
+ \prod_{p=0}^{b}\big(\alpha_{a_p}\beta_{a'_p}
+       +\beta_{a_p}\alpha_{a'_p}\big)\ne0 .
+\]
+Each factor is the determinant of the two paired rows
+$(\alpha_a,\beta_a)$. The nodes $y_a$ are independent over $\Bbbk_1$,
+so distinct monomials are linearly independent over $\Bbbk_1$. Hence
+$\det\mathcal D\ne0$. The system has only the zero solution over
+$\Bbbk$.
+\end{proof}
+The lemma uses only that the nodes $y_a$ are independent of the
+functionals $(\alpha_a,\beta_a)$. The coefficients of $P_0,P_1$ may
+depend on every node.
+
+\begin{proof}[Proof of rule 1]
+Suppose that \eqref{eq:across} has a solution with $Q\ne0$, and that
+$B_0,\dots,B_b$ are pairwise disjoint injective sets.
+
+\emph{Step 1: a matrix.} Let $n_V=\dim V_J^{R_0}$. In the fixed basis
+let $\mathcal T_a$ be the matrix of $T_a$, with entries in $\Bbbk_0$.
+Write $q_t\in\Bbbk^{d+1}$ and $l_t\in\Bbbk^{n_V}$ for the coordinate
+vectors of $Q_t$ and $L_t$. Then \eqref{eq:across} reads
+\[
+ \sum_{t=0}^{b}y_a^{\,t}\big(\mathcal T_aq_t+l_t\big)=0,
+ \qquad a\in\mathcal I .
+\]
+Let $\mathcal S$ be the matrix of this system in the unknowns
+$(q_t,l_t)_t$. It has $n_c=(b+1)(d+1+n_V)$ columns. Its entries are
+polynomials in the $y_a$ with coefficients in $\Bbbk_0$. There is a
+nonzero solution. So every minor of size $n_c$ of $\mathcal S$ is the
+zero polynomial.
+
+\emph{Step 2: identify the nodes within each set.} Let
+$\eta_0,\dots,\eta_b$ be new independent indeterminates. Substitute
+$y_a\mapsto\eta_c$ for $a\in B_c$, and leave the other $y_a$ unchanged.
+This is a homomorphism of polynomial rings over $\Bbbk_0$. It is
+legitimate because \eqref{eq:across} contains no $y$ weights, hence no
+denominators in the $y_a$. Let $\mathcal S'$ be the image of
+$\mathcal S$ and let $\Bbbk'$ be the field generated over $\Bbbk_0$ by
+the $\eta_c$ and the unchanged $y_a$. All minors of size $n_c$ of
+$\mathcal S'$ vanish. So there is a nonzero solution over $\Bbbk'$. It
+consists of fresh unknowns $Q',L'$ of the same shape with
+\[
+ T_a\big(Q'(x,\eta_c)\big)=L'(\eta_c)\qquad
+ \text{for all }a\in B_c,\quad 0\le c\le b .
+\]
+
+\emph{Step 3: subtraction.} For $a,a'\in B_c$ subtract the two
+equations. This gives $(T_a+T_{a'})(Q'(x,\eta_c))=0$. The set $B_c$ is
+injective, so $Q'(x,\eta_c)=0$. Each coefficient of $Q'$ with respect
+to $x$ is a polynomial in $y$ of degree at most $b$ with the $b+1$
+distinct roots $\eta_c$. Hence $Q'=0$. Then $L'(\eta_c)=0$ for all $c$,
+since $B_c$ is not empty. Hence $L'=0$. This contradicts the choice of
+a nonzero solution.
+\end{proof}
+
+\begin{proof}[Proof of rule 2]
+Let $S'$ be the set of the given indices, $|S'|\ge2b+2$. Divide $S'$
+into classes: $a$ and $a'$ are in one class if $w_a=w_{a'}$.
+
+\emph{Case 1: some class has at least $|S'|-b$ elements.} Let $w_*$ be
+its vector. Then all but at most $b$ vectors agree with $w_*$. The
+class has at least $b+2$ elements. Each coordinate of $W+w_*U$ is a
+polynomial of degree at most $b$ that vanishes at the nodes $y_a$ of
+this class. So $W=w_*U$ identically.
+
+\emph{Case 2: no class has more than $|S'|-(b+1)$ elements.} We derive
+a contradiction. By Lemma~\ref{lem:ws-pairs} with $k=b+1$ there are
+$b+1$ disjoint pairs $\{a_p,a'_p\}$ with $w_{a_p}\ne w_{a'_p}$. The
+field $\Bbbk_0$ is infinite. So there is a linear functional
+$\lambda\colon\Bbbk_0^{\,n}\to\Bbbk_0$ with
+$\lambda(w_{a_p}+w_{a'_p})\ne0$ for all $p$. Indeed each condition
+excludes a proper subspace of the dual space, and a vector space over
+an infinite field is not a finite union of proper subspaces. Extend
+$\lambda$ linearly to $\Bbbk^{\,n}$ and put
+$P_0=\lambda(W)=\sum_t\lambda(W_t)y^t$ and $P_1=U$. Then
+\[
+ P_0(y_a)+\lambda(w_a)P_1(y_a)=0
+\]
+at the $2b+2$ chosen indices. Apply Lemma~\ref{lem:ws-pdet} with
+$\Bbbk_1=\Bbbk_0$ and $(\alpha_a,\beta_a)=(1,\lambda(w_a))$. The
+determinant of the pair $p$ is
+$\lambda(w_{a'_p})+\lambda(w_{a_p})\ne0$. So $U=P_1=0$, which
+contradicts $U\ne0$.
+
+The two cases are exhaustive, because the class sizes are integers.
+\end{proof}
+
+We record two direct consequences for later use.
+\begin{lemma}[The unmatched set]\label{lem:ws-unmatched}
+Suppose that \eqref{eq:across} has a solution with $Q\ne0$. Choose a
+set of pairwise disjoint injective pairs of maximum size $k$, a
+\emph{maximum matching of injective pairs}. Let $S\subseteq\mathcal I$
+be the set of indices outside these pairs, the \emph{unmatched set}.
+Then
+\[
+ k\le b,\qquad |S|=|\mathcal I|-2k\ge|\mathcal I|-2b ,
+\]
+and no pair of indices in $S$ is injective. So for all $a,a'\in S$ the
+map $T_{M_a+M_{a'}}$ has a nonzero kernel.
+\end{lemma}
+\begin{proof}
+Each injective pair is an injective set. By rule 1 there are at most
+$b$ disjoint ones. An injective pair inside $S$ could be added to the
+matching, against maximality.
+\end{proof}
+
+\begin{lemma}[A fixed array]\label{lem:ws-fixed}
+Let $(Q,L)$ solve \eqref{eq:across}, and let $M_*$ be a fixed scalar
+array.
+\begin{enumerate}
+\item[(1)] If $L=T_{M_*}Q$, then the slice $Q(x,y_a)$ lies in the
+kernel of $T_{M_a+M_*}$ for every index $a$.
+\item[(2)] If $T_a=T_{M_*}$ for at least $b+1$ indices $a$, then
+$L=T_{M_*}Q$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $T_a(Q(x,y_a))=L(y_a)=T_{M_*}(Q(x,y_a))$, and
+$T_a+T_{M_*}=T_{M_a+M_*}$.
+
+(2) The polynomial $L(y)+\sum_tT_{M_*}(Q_t)\,y^t$ has degree at most
+$b$ in $y$ and coefficients in $V_J^{R_0}$. By \eqref{eq:across} it
+vanishes at the nodes $y_a$ of the given indices. These are $b+1$
+distinct values. So each of its coordinates is zero.
+\end{proof}
 
 \subsection{Nine nodes and ten slices}\label{sec:affine}
 Take $x=s$, $y=u$, $N=9$ and $b=2$, with ten nodes in the second list.
-When $M_j(p,q)=\phi_{s_p}(qj)$ the desired representation reads
+So $|\mathcal I|=10$, and all nine targets are retained in
+\eqref{eq:across}. When $M_j(p,q)=\phi_{s_p}(qj)$ the desired
+representation reads
 \begin{equation}
  \phi_{s_p}(qj)=d_{pq}+c_{pj}+b'_{qj}\quad(p\ne q) \label{eq:gaugeh}
 \end{equation}
-on the support, with any exceptions in $q$.
+on the support, with any exceptions in $q$. Here $p$ is the source, $q$
+is the target and $j$ is the index of the second list. In the notation
+of \eqref{eq:ws-rep}, $d_{pq}=M_*(p,q)$ is the fixed array, and
+$c_{pj}$ and $b'_{qj}$ are the source term and the target term of the
+gauge $g_j$. ``On the support'' means for $Q(s_p,u_j)\ne0$, and
+``exceptions in $q$'' means $q\notin\Theta$.
+
 \begin{lemma}\label{lem:affine}
-In the affine case on ten $y$ nodes, with $b=2$, there is a representation with no
-exceptions. Moreover, for every $a$ with $Q(x,y_a)$ nonzero, the difference array can be
-taken modulo gauges to be supported on at most one source, a root of that polynomial.
+In the affine case on ten $y$ nodes, with $b=2$, there is a
+representation with no exceptions. Moreover, for every $a$ with
+$Q(x,y_a)$ nonzero, the difference array can be taken modulo gauges to
+be supported on at most one source, a root of that polynomial.
 \end{lemma}
+In detail, the hypotheses are these. The line of the table is the
+nine-node affine case, so $N=9$, $d=1$, $R_0=2$, $\delta\in\{0,2\}$ and
+$J=[9]$. The index set has ten elements and $b=2$. The pair $(Q,L)$
+solves \eqref{eq:across} and $Q\ne0$. The conclusion is that there is a
+fixed scalar array $M_*$ with the following property. For every index
+$a$ with nonzero slice $Q(x,y_a)$, the difference array $M_a+M_*$ is
+equal modulo a gauge to an array $N_a$ that is zero or has source
+support in one source $i_a$ with $Q(x_{i_a},y_a)=0$. Such an $M_*$
+satisfies \eqref{eq:ws-rep} with $\Theta=\emptyset$, because $N_a$
+vanishes at every position $(i,j)$ with $Q(x_i,y_a)\ne0$.
+
 \begin{proof}
-Take the unmatched set $S$ for a maximum matching of injective pairs (pairs with injective
-difference). Its size is at least $10-2b$ by rule 1, hence at least $b+1$. By
-Lemma~\ref{lem:local} differences on $S$ are supported on one source each. In fact they use
-the same source $i$ unless they all vanish modulo gauges. Two nonconstant sources at
-different nodes give an injective sum by separation and the affine root bound. In the
-all-zero case choose a reference on $S$ and interpolate to obtain $L=T_{\rm ref}Q$.
+\emph{Step 1: the unmatched set.} Take the unmatched set $S$ for a
+maximum matching of injective pairs, as in
+Lemma~\ref{lem:ws-unmatched}. The matching has $k\le b=2$ pairs. So
+\[
+ |S|=10-2k\ge10-2b=6=2b+2 .
+\]
+For all $a,a'\in S$ the map $T_{M_a+M_{a'}}$ has a nonzero kernel.
 
-Otherwise subtract a reference array on $S$, and write $W=L-T_{\rm ref}Q$. On $S$ we have
+\emph{Step 2: single sources.} Fix a reference index $a_0\in S$. Let
+$a\in S$. By Lemma~\ref{lem:local}(b) the difference $M_a+M_{a_0}$ is
+represented on at most one source. Choose a representation $N_a$. After
+removal of a constant row by a source term, either $N_a=0$, or $N_a$
+has source support in one source $i_a$ and its row at $i_a$ is
+nonconstant. Call $a$ \emph{active} in the second case. The reference
+$a_0$ is not active, with $N_{a_0}=0$.
+
+\emph{Step 3: all active indices use the same source.} Let $a,a'\in S$
+be active and suppose $i_a\ne i_{a'}$. Then
+\[
+ M_a+M_{a'}\equiv N_a+N_{a'} ,
+\]
+and $N_a+N_{a'}$ has source support in the two sources $i_a,i_{a'}$.
+Both are nonconstant sources of $N_a+N_{a'}$. This is a representation
+by $2=R_0$ sources. By Lemma~\ref{lem:local}(c) every kernel polynomial
+of $T_{M_a+M_{a'}}$ vanishes at $x_{i_a}$ and at $x_{i_{a'}}$. A kernel
+polynomial has degree at most one, so it is zero. Thus the pair
+$\{a,a'\}$ is injective. This contradicts Step 1. So there is one
+source $i$ with $i_a=i$ for all active $a\in S$, if any index is
+active.
+
+\emph{Step 4: no index of $S$ is active.} Then $M_a\equiv M_{a_0}$ and
+$T_a=T_{a_0}$ for all $a\in S$, by Lemma~\ref{lem:ws-gauge}. Since
+$|S|\ge b+1$, Lemma~\ref{lem:ws-fixed}(2) gives $L=T_{M_{a_0}}Q$. Put
+$M_*=M_{a_0}$ and go to Step 6.
+
+\emph{Step 5: some index of $S$ is active.} Let $i$ be the common
+source of Step 3. Subtract the reference array and put
+\[
+ W(y)=L(y)+\sum_{t=0}^{2}T_{M_{a_0}}(Q_t)\,y^t .
+\]
+This is a polynomial of degree at most $2$ in $y$ with coefficients in
+$V_J^{2}$. For $a\in S$ let $\ell_a$ be the list
+$\ell_a(j)=(x_i+x_j)N_a(i,j)$ for $j\ne i$ and $\ell_a(i)=0$, and put
+\[
+ \omega_a=\big(w_i\,x_i^{\delta+r}\,[\ell_a]\big)_{r=0,1}\in V_J^{2}.
+\]
+Here $w_i$ is the weight of the node $x_i$. If $a$ is not active,
+$\omega_a=0$. The vector $\omega_a$ is over the $x$ field. By
+\eqref{eq:across}, Lemma~\ref{lem:ws-gauge} and
+Lemma~\ref{lem:ws-srcform}, for $a\in S$,
+\[
+ W(y_a)=T_a(Q(x,y_a))+T_{a_0}(Q(x,y_a))=T_{N_a}(Q(x,y_a))
+       =\omega_a\,Q(x_i,y_a).
+\]
+So on $S$ we have
 \begin{equation}
-                 W(y_a)=w_a Q(x_i,y_a) \label{eq:corr}
+                 W(y_a)=\omega_a\, Q(x_i,y_a) \label{eq:corr}
 \end{equation}
-for vectors over the $x$ field obtained from the single-source lists. If $Q(x_i,y)$ is zero,
-$W=0$ by interpolation. Otherwise $|S|\ge6$, so rule 2 gives a common vector and
-$W=w_*Q(x_i,y)$ identically. Hence $L=T_*Q$ for a fixed binary array, either the reference
-or one of the arrays on $S$. Apply Lemma~\ref{lem:local} to each difference on the
-corresponding nonzero slice of $Q$. This proves both claims.
-\end{proof}
+for vectors $\omega_a$ over the $x$ field obtained from the
+single-source lists. Put $U(y)=Q(x_i,y)\in\Bbbk[y]_{\le2}$.
 
-\subsubsection*{Quadratic polynomials}
+\emph{Case 5a: $U=0$.} Then $W$ vanishes at the nodes $y_a$, $a\in S$.
+These are at least $6\ge b+1$ distinct values. So $W=0$ by
+interpolation, that is, $L=T_{M_{a_0}}Q$. Put $M_*=M_{a_0}$.
+
+\emph{Case 5b: $U\ne0$.} Apply rule 2 on $S$ with $w_a=\omega_a$. This
+is possible because $|S|\ge6=2b+2$. There is a common vector
+$\omega_*$, equal to $\omega_a$ for all $a\in S$ except at most two,
+with $W=\omega_*U$ identically. Choose $a_1\in S$ with
+$\omega_{a_1}=\omega_*$. Since
+$T_{N_{a_1}}(Q_t)=\omega_{a_1}Q_t(x_i)$ and
+$U(y)=\sum_tQ_t(x_i)y^t$, we get
+\[
+ W(y)=\sum_{t=0}^{2}T_{N_{a_1}}(Q_t)\,y^t .
+\]
+Hence $L=T_{M_{a_0}}Q+T_{N_{a_1}}Q=T_{M_{a_1}}Q$, because
+$M_{a_1}\equiv M_{a_0}+N_{a_1}$. Put $M_*=M_{a_1}$.
+
+\emph{Step 6: all ten indices.} In every case $L=T_{M_*}Q$ for a fixed
+array $M_*$, either the reference or one of the arrays on $S$. Let $a$
+be any index with $Q(x,y_a)\ne0$. By Lemma~\ref{lem:ws-fixed}(1) this
+slice is a nonzero kernel polynomial of $T_{M_a+M_*}$. Apply
+Corollary~\ref{cor:ws-slice} to the difference $M_a+M_*$ in the
+nine-node affine case. It is represented on at most one source. If the
+row at this source is nonconstant, the source is a root of the slice by
+Lemma~\ref{lem:local}(c). If the row is constant, it is removed by a
+source term. This proves both claims.
+\end{proof}
+The steps are exhaustive: either no index of $S$ is active (Step 4) or
+some index is active (Step 5), and in Step 5 either $U=0$ or $U\ne0$.
+
+\subsection{Quadratic polynomials}\label{sec:ws-quadratic}
 \begin{lemma}\label{lem:quadratic}
 For the quadratic case of \eqref{eq:across} on nine nodes and ten slices,
 with $b=2$, there is a representation with at most five exceptional targets.
 \end{lemma}
+In detail, the hypotheses are these. The line of the table is the
+nine-node quadratic case, so $N=9$, $d=2$, $R_0=2$ and $\delta=0$. All
+nine targets are retained in \eqref{eq:across}. The index set has ten
+elements and $b=2$. The pair $(Q,L)$ solves \eqref{eq:across} and
+$Q\ne0$. The conclusion is that there are a fixed scalar array $M_*$ and
+a set $\Theta$ of at most five targets such that \eqref{eq:ws-rep}
+holds.
+
+The proof is at the end of this subsection. It has two cases, by the
+arrays on the unmatched set $S$ of Lemma~\ref{lem:ws-unmatched}. In
+Case~1 two of these arrays differ on one target and not on two sources.
+In Case~2 any two of them differ on at most two sources. We first
+prepare the tools. Throughout this subsection the hypotheses above are
+in force.
+
+\paragraph{Omission of a target.}
+Let $J'\subseteq[9]$ with $|J'|\ge8$. So $J'=[9]$, or $J'$ is $[9]$
+without one target $j$. Restriction of lists from $[9]$ to $J'$ maps
+affine lists to affine lists. So it induces a linear map
+$\pi\colon V_{[9]}\to V_{J'}$. For an array $M$ let $T'_M$ be the map
+of \S\ref{sec:ws-map} with the retained targets $J'$. Then
+$T'_M=\pi\circ T_M$ in each component. Put $L'(y)=\sum_t\pi(L_t)\,y^t$.
+Applying $\pi$ to \eqref{eq:across} gives the \emph{projected system}
+\begin{equation}\label{eq:ws-proj}
+ T'_a(Q(x,y_a))=L'(y_a),\qquad a\in\mathcal I .
+\end{equation}
+Thus deleting a target means restricting the lists and their
+interpolants. It never deletes a summand indexed by that label as a
+source. All statements of \S\ref{sec:ws-map}--\S\ref{sec:across} hold
+for $T'$, $L'$ and $J'$, because the nine-node quadratic case allows one
+omitted target. We write $M\equiv' M''$ for equality modulo a gauge on
+$J'$. The entries of the matrices of the $T'_M$ are in the $x$ field.
+So every use of interpolation in $y$ below is in the quotient $V_{J'}$
+of lists for one fixed choice of retained targets.
+The same construction applies in the eight-node case, with $[8]$ in
+place of $[9]$, since that case also allows one omitted target;
+\S\ref{sec:image} uses it.
+
+\begin{lemma}[One direction]\label{lem:ws-direction}
+Let $J'\subseteq[9]$ with $|J'|\ge8$. Let $S\subseteq\mathcal I$ with
+$|S|\ge6$. Let $A$ be a fixed scalar array such that, for each $c\in S$,
+the array $M_c+A$ is represented on $J'$ on at most one source. Then
+there is a fixed scalar array $M_*$ with the following properties.
+\begin{enumerate}
+\item[(1)] $L'=T'_{M_*}Q$.
+\item[(2)] For each $c\in S$ the array $M_c+M_*$ is represented on $J'$
+on a set of at most two sources.
+\end{enumerate}
+\end{lemma}
 \begin{proof}
-Take a maximum matching of injective pairs of size $k\le2$ and let $S$ be its unmatched set,
-$|S|\ge6$. Modulo gauges every pair on $S$ differs on at most two sources or one target by
-Lemma~\ref{lem:local}. For arrays supported on a small set of sources, each source list is
-understood modulo constants on its available entries. Such a representation on a specified
-union of sources with at least two outside sources is unique in this sense. Indeed, if a
-gauge vanishes on two outside sources its target function is constant, using the common
-outside entries to compare the constants and each of the two sources to cover the other's
-diagonal. We use this also after omission of one target.
+\emph{Step 1: the responses.} For $c\in S$ choose a representation
+$N_c$ of $M_c+A$ on $J'$. After removal of a constant row, either
+$N_c=0$, or $N_c$ has source support in one source $i_c$ with a
+nonconstant row on $J'$. In the second case let $\ell_c$ be the list
+on $J'$ with $\ell_c(j)=(x_{i_c}+x_j)N_c(i_c,j)$ for $j\ne i_c$ and
+$\ell_c(i_c)=0$ if $i_c\in J'$, and put
+$\omega_c=w_{i_c}[\ell_c]\in V_{J'}$, where $w_{i_c}$ is the weight of
+the node $x_{i_c}$. The vector $\omega_c$ is over the $x$ field. By
+Lemma~\ref{lem:ws-srcform} with $\delta=0$ and $R_0=2$,
+\begin{equation}\label{eq:ws-resp}
+ T'_{N_c}(P)=P(x_{i_c})\,\big(\omega_c,\;x_{i_c}\omega_c\big)
+ \qquad\text{for }P\in\Bbbk[x]_{\le2}.
+\end{equation}
+The two components belong to the powers $r=0$ and $r=1$ in
+\eqref{eq:local}.
 
-The unmatched indices admit no injective pair, since such a pair could be added to the
-matching. There are $10-2k$ of them. The maps have entries in the $x$ field. Thus every use
-of interpolation in $y$ below is in the quotient of lists for one fixed choice of retained
-targets. In particular deleting a target means restricting the lists and their interpolants.
-It never deletes a summand indexed by that source.
+\emph{Step 2: the difference polynomial.} Subtract $A$ and put
+\[
+ W(y)=L'(y)+\sum_{t=0}^{2}T'_{A}(Q_t)\,y^t,\qquad W=(W_0,W_1),
+\]
+with $W_0,W_1$ indexed by the two powers $r=0,1$. Each is a polynomial
+of degree at most $2$ in $y$ with coefficients in $V_{J'}$. For
+$c\in S$, by \eqref{eq:ws-proj} and Lemma~\ref{lem:ws-gauge},
+\[
+ W(y_c)=T'_{M_c+A}(Q(x,y_c))=T'_{N_c}(Q(x,y_c)).
+\]
+So $W(y_c)=0$ if $N_c=0$, and otherwise, by \eqref{eq:ws-resp},
+\begin{equation}\label{eq:ws-vv}
+ W(y_c)=(v_c,\;x_{i_c}v_c),\qquad v_c=\omega_c\,Q(x_{i_c},y_c).
+\end{equation}
 
-First suppose a pair $A,B$ on $S$ differs on one target $j$ modulo gauges, and the
-difference cannot be represented on two sources. The smaller bit class on that target among
-the eight other labels has at least three elements. After removing $j$, each array on $S$
-differs from $A$ modulo gauges on at most one source. To verify this, if either difference
-from $A,B$ is supported on $j$, there is nothing to prove. Otherwise choose for each
-difference a representation on at most two sources or a single target different from $j$.
-Two such other target representations are impossible. A gauge supported on at most three
-targets must be constant down each of them (compare sources at a common outside target). A
-source representation and a representation on a different target would likewise force the
-bits at $j$ to be constant outside at most two sources, by restricting to the other sources
-and deleting that other target. For two source representations their union has at most four
-sources. The difference at $j$ must be constant outside the union by the same gauge
-argument. Hence their union has at least three sources and their intersection has size at
-most one. Off $j$ their source lists agree modulo constants on the union, proving the claim.
+\emph{Step 3: compatible directions.} Call a source $i$
+\emph{compatible at $c$} if $W_1(y_c)=x_iW_0(y_c)$. If $W(y_c)=0$, all
+nine sources are compatible at $c$. If $W(y_c)\ne0$, then
+\eqref{eq:ws-vv} holds with $v_c\ne0$, and $i_c$ is the only compatible
+source, because $x_iv_c=x_{i_c}v_c$ forces $i=i_c$.
 
-Project \eqref{eq:across} to the quotient after omission of $j$, subtract
-$A$, and write $W=(W_0,W_1)$ for the resulting difference polynomial,
-indexed by the two powers in \eqref{eq:local}. At an index $a\in S$
-with exceptional source $i$ its value is $(V,x_iV)$, where
-$V=w_a Q(x_i,y_a)$ with $w_a$ over the $x$ field. An index without
-an exceptional source gives zero.
+\emph{Step 4: some source is compatible at three indices of $S$.}
+Suppose that no source is compatible at three or more indices of $S$.
+Assign to each $c\in S$ a compatible source $\iota(c)$. Divide $S$ into
+classes by the value of $\iota$. Each class has at most two elements,
+and $2\le|S|-3$. By Lemma~\ref{lem:ws-pairs} with $k=3$ there are three
+disjoint pairs $\{c_p,c'_p\}$ in $S$ with
+$\iota(c_p)\ne\iota(c'_p)$. Let $\lambda$ be any linear functional on
+$V_{J'}$, and put $P_0=\lambda(W_0)$, $P_1=\lambda(W_1)$. These are
+scalar polynomials of degree at most two with
+\[
+ x_{\iota(c)}P_0(y_c)+P_1(y_c)=0
+\]
+at the six chosen indices. Apply Lemma~\ref{lem:ws-pdet} with
+$\Bbbk_1=\Bbbk_0$, $b=2$ and
+$(\alpha_c,\beta_c)=(x_{\iota(c)},1)$. The determinant of the pair $p$
+is $x_{\iota(c_p)}+x_{\iota(c'_p)}\ne0$. Hence $P_0=P_1=0$ for every
+$\lambda$, so $W=0$. Then every source is compatible at every index of
+$S$. This contradicts the supposition, since $|S|\ge3$.
 
-Call the direction $i$ compatible at $a$ if $W_1(y_a)=x_iW_0(y_a)$.
-If no direction occurs at least three times, assign a compatible direction
-to each index. At zeros every one of the nine directions is compatible, so
-we can choose there with no direction used more than twice. Pair six indices with different
-directions within each pair. For each coordinate the determinant in
-rule 2 has factors $x_i+x_{i'}\ne0$. Hence $W=0$. If one direction $i$
-occurs at least three times, interpolation gives $W_1=x_i W_0$ identically.
-A response from any other source must then be zero, since it satisfies
-both proportionalities. Thus $W_0(y_a)=w_aQ(x_i,y_a)$ throughout $S$,
-taking $w_a=0$ for the other sources. If $Q(x_i,y)$ vanishes identically,
-$W=0$. Otherwise apply rule 2. For a nonzero common vector add to $A$
-the corresponding source list realized at an index in $S$. For a zero
-vector or $W=0$ keep $A$.
+\emph{Step 5: one direction.} Fix a source $i$ that is compatible at
+three indices of $S$. The polynomial $W_1+x_iW_0$ has degree at most
+two and vanishes at three nodes. By interpolation
+\[
+ W_1=x_i\,W_0\qquad\text{identically}.
+\]
 
-This gives a fixed array with $L=T_*Q$ after projection. Extend it
-arbitrarily on target $j$. Each difference on $S$ now uses at most two
-sources off $j$. For two distinct sources the powers separate them since the columns
-$(1,x_i)^t,(1,x_{i'})^t$ are independent. Lemma~\ref{lem:local} gives
-the required roots on each nonzero slice. For the outside indices, of which there are at
-most $2k$, use that lemma with one omitted target. Each costs at most one
-more target, for a total of at most $1+2k\le5$.
+\emph{Step 6: the values of $W_0$ on $S$.} For $c\in S$ put
+$\hat\omega_c=\omega_c$ if $N_c\ne0$ and $i_c=i$, and $\hat\omega_c=0$
+otherwise. We claim
+\begin{equation}\label{eq:ws-w0}
+ W_0(y_c)=\hat\omega_c\,Q(x_i,y_c)\qquad\text{for all }c\in S .
+\end{equation}
+If $N_c=0$, then $W(y_c)=0$. If $i_c=i$, this is \eqref{eq:ws-vv}. Let
+$N_c\ne0$ and $i_c\ne i$. Then $W_1(y_c)=x_{i_c}v_c$ by
+\eqref{eq:ws-vv} and $W_1(y_c)=x_iW_0(y_c)=x_iv_c$ by Step 5. So
+$(x_i+x_{i_c})v_c=0$ and $v_c=0$. A response from another source
+satisfies both proportionalities, so it is zero.
 
-It remains to treat the case in which every pair on $S$ has a representation on at most two
-sources. Relative to a fixed reference on $S$, record the lists of the nonconstant sources
-of each difference. They form words with at most two nonzero positions, pairwise at distance
-at most two. Specifically a letter at $i$ is the class, modulo constants, of its list on the
-targets other than $i$. In the union of two words and a representation of their difference
-there are at most six positions, hence at least three outside sources. Uniqueness identifies
-the list differences position by position. Exactly the positions with different letters
-remain nonconstant. The resulting distance is therefore at most two.
+\emph{Step 7: the fixed array.} Put $U(y)=Q(x_i,y)$.
 
+\emph{Case 7a: $U=0$.} By \eqref{eq:ws-w0}, $W_0$ vanishes at the at
+least six nodes $y_c$, $c\in S$. So $W_0=0$, and $W_1=x_iW_0=0$. Put
+$M_*=A$.
+
+\emph{Case 7b: $U\ne0$.} Apply rule 2 to \eqref{eq:ws-w0} on $S$, with
+$|S|\ge6=2b+2$. There is a vector $\omega_*$ with $W_0=\omega_*U$
+identically, and $\hat\omega_c=\omega_*$ for all $c\in S$ except at most
+two. If $\omega_*=0$, then $W=0$; put $M_*=A$. If $\omega_*\ne0$,
+choose $c_1\in S$ with $\hat\omega_{c_1}=\omega_*$. Then $N_{c_1}\ne0$,
+$i_{c_1}=i$ and $\omega_{c_1}=\omega_*$. By \eqref{eq:ws-resp} and
+Step 5,
+\[
+ W(y)=\big(\omega_{c_1},\,x_i\omega_{c_1}\big)\,U(y)
+     =\sum_{t=0}^{2}T'_{N_{c_1}}(Q_t)\,y^t .
+\]
+Put $M_*=A+N_{c_1}$, with $N_{c_1}$ extended by zero to the positions
+with target outside $J'$.
+
+\emph{Step 8: the two properties.} If $M_*=A$, then $W=0$, which is
+$L'=T'_AQ$. If $M_*=A+N_{c_1}$, then
+$L'=T'_AQ+T'_{N_{c_1}}Q=T'_{M_*}Q$. This is (1). For $c\in S$ we have
+$M_c+M_*\equiv'N_c$ or $M_c+M_*\equiv'N_c+N_{c_1}$. The first has
+source support in $\{i_c\}$ and the second in $\{i_c,i\}$; if $N_c=0$,
+read $\emptyset$ and $\{i\}$. This is (2).
+\end{proof}
+
+\begin{lemma}[The cost of the matched indices]\label{lem:ws-cost}
+Let $S$ be the unmatched set of a maximum matching of $k$ injective
+pairs. Let $J'\subseteq[9]$ with $|J'|\ge8$, and let $M_*$ be a fixed
+scalar array with properties \textup{(1)} and \textup{(2)} of
+Lemma~\ref{lem:ws-direction}. Then $M_*$ is a representation on the
+support of $Q$ with a set $\Theta$ of exceptions of size
+\[
+ |\Theta|\le(9-|J'|)+2k .
+\]
+\end{lemma}
+\begin{proof}
+Let $a$ be an index with nonzero slice $P=Q(x,y_a)$. By (1) and
+Lemma~\ref{lem:ws-fixed}(1), applied to the projected system
+\eqref{eq:ws-proj}, $P$ is a nonzero kernel polynomial of
+$T'_{M_a+M_*}$.
+
+\emph{An index $a\in S$.} By (2), $M_a+M_*\equiv'N$ where $N$ has
+source support in a set of at most two sources. Remove the constant
+rows of $N$ by source terms. Two sources are at most $R_0$ sources, so
+the powers $r=0,1$ separate them. By Lemma~\ref{lem:local}(c) with the
+retained targets $J'$, every nonconstant source of $N$ is a root of
+$P$. Hence $N(i,j)=0$ at all positions with $j\in J'$ and
+$P(x_i)\ne0$. So $M_a+M_*$ agrees with a gauge at these positions.
+
+\emph{An index $a\notin S$.} There are $2k$ such indices. Apply
+Corollary~\ref{cor:ws-slice} to $M_a+M_*$ with the retained targets
+$J'$. In case (i) $M_a+M_*$ agrees with a gauge at all positions with
+$j\in J'$ and $P(x_i)\ne0$. In case (ii) $M_a+M_*$ is represented on
+one target $j_a\in J'$. Then it agrees with a gauge at all positions
+with $j\in J'\setminus\{j_a\}$.
+
+Let $\Theta$ consist of the target outside $J'$, if there is one, and
+of the targets $j_a$ of the indices $a\notin S$ in case (ii). Then
+\eqref{eq:ws-rep} holds for every index $a$, and
+$|\Theta|\le(9-|J'|)+2k$. A zero slice imposes no condition.
+\end{proof}
+
+\begin{lemma}[A pair that differs on one target]\label{lem:ws-tpair}
+Let all nine targets be retained. Let $S\subseteq\mathcal I$ be a set
+of indices such that $T_{M_c+M_{c'}}$ has a nonzero kernel for all
+$c,c'\in S$. Let $a_1,a_2\in S$ be such that $M_{a_1}+M_{a_2}$ is
+represented on the target $j$, but on no set of at most two sources.
+Let $X$ be a representation of $M_{a_1}+M_{a_2}$ with target support in
+$\{j\}$, and let $\chi(i)=X(i,j)$, $i\ne j$, be its column at $j$. Put
+$J'=[9]\setminus\{j\}$.
+\begin{enumerate}
+\item[(1)] Each of the two bit classes of $\chi$ among the eight
+labels $i\ne j$ has at least three elements.
+\item[(2)] For every $c\in S$ the array $M_c+M_{a_1}$ is represented on
+$J'$ on at most one source.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Suppose that a bit class $B$ of $\chi$ has at most two elements.
+Let $\mu$ be the bit of the other class. Add the target term
+$b_j=\mu$, $b_t=0$ for $t\ne j$. The new array is zero except at the
+positions $(i,j)$ with $i\in B$. It has source support in $B$. So
+$M_{a_1}+M_{a_2}$ is represented on at most two sources, against the
+hypothesis.
+
+(2) Fix $c\in S$. By Lemma~\ref{lem:local}(a) each of the two arrays
+$M_c+M_{a_1}$ and $M_c+M_{a_2}$ is represented on at most two sources
+or on one target. Choose representations $Y_1$ of $M_c+M_{a_1}$ and
+$Y_2$ of $M_c+M_{a_2}$ of these kinds. The sum of the two arrays is
+$M_{a_1}+M_{a_2}\equiv X$. So there is a gauge with
+\begin{equation}\label{eq:ws-xyy}
+ X(i,t)+Y_1(i,t)+Y_2(i,t)=a_i+b_t\qquad\text{at all positions }(i,t).
+\end{equation}
+This relation is symmetric in $Y_1$ and $Y_2$.
+
+\emph{Sub-case 0: $Y_1$ or $Y_2$ has target support in $\{j\}$.} If it
+is $Y_1$, then $M_c+M_{a_1}\equiv Y_1$ and $Y_1$ vanishes at all
+positions with target in $J'$. If it is $Y_2$, then
+$M_c+M_{a_1}\equiv Y_2+X$, which also vanishes there. In both cases
+$M_c+M_{a_1}$ is a gauge on $J'$. It is represented on $J'$ on no
+source. There is nothing more to prove.
+
+In the other sub-cases each of $Y_1,Y_2$ has source support in a set
+of at most two sources, or target support in one target different from
+$j$. By the symmetry of \eqref{eq:ws-xyy} there are three sub-cases.
+We write TT, ST and SS for them.
+
+\emph{Sub-case TT: $Y_1$ has target support in $\{j_1\}$ and $Y_2$ in
+$\{j_2\}$, with $j_1,j_2\ne j$.} The left side of \eqref{eq:ws-xyy}
+vanishes at all positions with $t\notin\{j,j_1,j_2\}$. Apply
+Lemma~\ref{lem:ws-block} with $I_0=[9]$ and
+$J_0=[9]\setminus\{j,j_1,j_2\}$, a set of at least six targets. It
+gives $a_i=\gamma$ for all $i$. At the target $j$ the arrays $Y_1,Y_2$
+vanish. So \eqref{eq:ws-xyy} gives
+\[
+ \chi(i)=\gamma+b_j\qquad\text{for all }i\ne j .
+\]
+The column $\chi$ is constant. This contradicts (1). So a gauge
+supported on at most three targets is constant down each of them, and
+sub-case TT does not occur.
+
+\emph{Sub-case ST: one of $Y_1,Y_2$ has source support in a set $I_1$
+with $|I_1|\le2$, and the other has target support in $\{j_2\}$ with
+$j_2\ne j$.} The left side of \eqref{eq:ws-xyy} vanishes at all
+positions with $i\notin I_1$ and $t\notin\{j,j_2\}$. Apply
+Lemma~\ref{lem:ws-block} with $I_0=[9]\setminus I_1$ and
+$J_0=[9]\setminus\{j,j_2\}$. Both sets have at least seven elements.
+It gives $a_i=\gamma$ for all $i\notin I_1$. At the target $j$ and a
+source $i\notin I_1\cup\{j\}$ both $Y_1$ and $Y_2$ vanish. So
+\[
+ \chi(i)=\gamma+b_j\qquad\text{for all }i\notin I_1\cup\{j\}.
+\]
+The bits of $\chi$ are constant outside at most two sources. One bit
+class has at most two elements. This contradicts (1). So sub-case ST
+does not occur.
+
+\emph{Sub-case SS: $Y_1$ has source support in $I_1$ and $Y_2$ in
+$I_2$, with $|I_1|,|I_2|\le2$.} The union $I_1\cup I_2$ has at most
+four sources. The left side of \eqref{eq:ws-xyy} vanishes at all
+positions with $i\notin I_1\cup I_2$ and $t\ne j$. Apply
+Lemma~\ref{lem:ws-block} with $I_0=[9]\setminus(I_1\cup I_2)$, of at
+least five elements, and $J_0=J'$, of eight elements. It gives
+\begin{equation}\label{eq:ws-ss}
+ a_i=\gamma\ \text{ for }i\notin I_1\cup I_2,\qquad
+ b_t=\gamma\ \text{ for }t\in J' .
+\end{equation}
+At the target $j$ and a source $i\notin I_1\cup I_2\cup\{j\}$ we get
+$\chi(i)=\gamma+b_j$. So $\chi$ is constant outside $I_1\cup I_2$, and
+one bit class of $\chi$ lies in $I_1\cup I_2$. By (1),
+\[
+ |I_1\cup I_2|\ge3,\qquad\text{hence}\qquad
+ |I_1\cap I_2|=|I_1|+|I_2|-|I_1\cup I_2|\le1 .
+\]
+Now let $i\in I_1\cup I_2$ and $t\in J'$, $t\ne i$. Then $X(i,t)=0$,
+and \eqref{eq:ws-xyy} with \eqref{eq:ws-ss} gives
+\[
+ Y_1(i,t)+Y_2(i,t)=a_i+\gamma .
+\]
+The right side does not depend on $t$. So off $j$ the source lists of
+$Y_1$ and $Y_2$ agree modulo constants on the union. For
+$i\in I_1\setminus I_2$ the row of $Y_2$ is zero. So the row of $Y_1$
+at $i$ is constant on $J'\setminus\{i\}$. Remove these constant rows
+by source terms. On $J'$ the result has source support in
+$I_1\cap I_2$, which has at most one element. It is a representation of
+$M_c+M_{a_1}$ on $J'$. This deduction uses no equality on diagonal
+entries.
+
+\emph{The sub-cases are exhaustive.} Each of $Y_1,Y_2$ is of source
+type or of target type. A target type at $j$ is sub-case 0. Otherwise
+both are of target type (TT), exactly one is of source type (ST), or
+both are of source type (SS).
+\end{proof}
+
+\paragraph{Letters, words and distance.}
+Here all nine targets are retained. A \emph{position of a word} is a
+source $i\in[9]$. A \emph{letter} at $i$ is a class of functions
+$[9]\setminus\{i\}\to\FF_2$ modulo the two constant functions. So a
+letter at $i$ is the class, modulo constants, of a list of eight bits
+on the targets other than $i$. The \emph{zero letter} is the class of
+the constants. Letters at one position add: add representatives. A
+\emph{word} $\tau=(\tau_i)_{i\in[9]}$ has one letter $\tau_i$ at each
+position. Its \emph{support} is the set of positions with a nonzero
+letter, and its \emph{weight} is the size of the support. Words add
+position by position. The \emph{distance} of two words is the number of
+positions where their letters differ:
+\[
+ \operatorname{dist}(\tau,\tau')=|\{i:\tau_i\ne\tau'_i\}|
+   =\text{weight of }\tau+\tau' .
+\]
+The \emph{word of a scalar array} $X$ is $\tau(X)$, whose letter at $i$
+is the class of the row of $X$ at $i$. Three facts are immediate.
+\begin{enumerate}
+\item[(W1)] $\tau(X+X')=\tau(X)+\tau(X')$.
+\item[(W2)] The support of $\tau(X)$ is the set of nonconstant sources
+of $X$.
+\item[(W3)] $\tau(X)=\tau(X')$ exactly if $X+X'$ is a gauge that
+consists of a source term only.
+\end{enumerate}
+
+\begin{lemma}[Words on the unmatched set]\label{lem:ws-words}
+Let all nine targets be retained. Let $S\subseteq\mathcal I$ and
+$a_0\in S$. Suppose that for all $c,c'\in S$ the array $M_c+M_{c'}$ is
+represented on a set of at most two sources. For $c\in S$ choose a
+representation $X_c$ of $M_c+M_{a_0}$ with source support in at most
+two sources, and put $\tau(c)=\tau(X_c)$.
+\begin{enumerate}
+\item[(1)] The word $\tau(c)$ does not depend on the choice of $X_c$.
+It has weight at most two, and $\tau(a_0)=0$.
+\item[(2)] For $c,c'\in S$, every representation $X''$ of $M_c+M_{c'}$
+on at most two sources has the word $\tau(X'')=\tau(c)+\tau(c')$. In
+particular $\operatorname{dist}(\tau(c),\tau(c'))\le2$.
+\item[(3)] If $\tau(c)=\tau(c')$, then $M_c\equiv M_{c'}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Let $X_c,X'_c$ be two such representations, with source supports
+in $I$ and $I'$. Then $X_c+X'_c$ is a gauge, and both arrays vanish
+outside the sources $I\cup I'$. This union has at most four sources, so
+at least five sources lie outside. By Lemma~\ref{lem:ws-unique} the
+rows of $X_c$ and $X'_c$ differ by constants. So the words are equal.
+The weight is at most two by (W2). For $c=a_0$ the zero array is a
+representation.
+
+(2) We have $M_c+M_{c'}\equiv X_c+X_{c'}$. So $X''+(X_c+X_{c'})$ is a
+gauge. In the union of the source supports of $X_c$, $X_{c'}$ and $X''$
+there are at most six positions. Hence at least three sources lie
+outside. Lemma~\ref{lem:ws-unique} identifies the rows of $X''$ and of
+$X_c+X_{c'}$ position by position, modulo constants. By (W1),
+$\tau(X'')=\tau(c)+\tau(c')$. Exactly the positions with different
+letters remain nonconstant. Their number is the weight of
+$\tau(X'')$, which is at most two.
+
+(3) If $\tau(c)=\tau(c')$, then $X_c+X_{c'}$ is a source term by (W3).
+So $M_c+M_{c'}\equiv X_c+X_{c'}\equiv0$.
+\end{proof}
+
+\begin{lemma}[Words of weight two at distance two]\label{lem:ws-class}
+Consider words on any set of at least three positions, with any set of
+letters at each position that contains a zero letter. Let $\mathcal W$
+be a set of words of weight at most two that contains the zero word.
+Suppose that any two words of $\mathcal W$ have distance at most two.
+Then at least one of the following alternatives holds.
+\begin{enumerate}
+\item[(i)] There are two positions that contain the supports of all
+words of $\mathcal W$.
+\item[(ii)] There is a word $\zeta$ of weight at most one with
+$\operatorname{dist}(\zeta,\tau)\le1$ for all $\tau\in\mathcal W$.
+\item[(iii)] There are three positions $i,j,l$ and nonzero letters
+$\alpha_i,\alpha_j,\alpha_l$ at these positions such that $\mathcal W$
+consists of exactly four words: the zero word and the three words
+$\tau_{ij},\tau_{il},\tau_{jl}$. Here $\tau_{ij}$ has the letter
+$\alpha_i$ at $i$, the letter $\alpha_j$ at $j$ and the zero letter
+elsewhere, and likewise for the other two.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $\mathcal P$ be the set of supports of the words of weight two in
+$\mathcal W$. Its members are sets of two positions. We use three
+facts.
+\begin{enumerate}
+\item[(F1)] Two words of weight two with disjoint supports have
+distance four. So any two members of $\mathcal P$ meet.
+\item[(F2)] Two words of weight two with supports $\{i,j\}$ and
+$\{i,l\}$, $j\ne l$, differ at $j$ and at $l$. Their distance is at
+most two only if they have the same letter at the common position $i$.
+\item[(F3)] A word of weight one at a position $p$ and a word of weight
+two with support $\{i,j\}$, $p\notin\{i,j\}$, have distance three. So
+the position of every word of weight one in $\mathcal W$ lies in every
+member of $\mathcal P$.
+\end{enumerate}
+There are four cases.
+
+\emph{Case 0: $\mathcal P$ is empty.} All words have weight at most
+one. Alternative (ii) holds with the zero word as $\zeta$.
+
+\emph{Case 1: $\mathcal P$ has one member $\{i,j\}$.} By (F3) every
+word of weight one has its position in $\{i,j\}$. Alternative (i)
+holds.
+
+\emph{Case 2: $\mathcal P$ has at least two members, and one position
+$i$ lies in all of them (a star).} Let $\{i,j\}$ and $\{i,l\}$ be two
+different members. Every word of weight two has the same letter
+$\alpha$ at $i$. Indeed two such words with different supports agree at
+$i$ by (F2), and two words with the same support both agree at $i$ with
+a word of a different support. By (F3) a word of weight one has its
+position in $\{i,j\}\cap\{i,l\}=\{i\}$. Let $\zeta$ have the letter
+$\alpha$ at $i$ and zeros elsewhere. Its distance is $1$ to every word
+of weight two, at most $1$ to every word of weight one, and $1$ to the
+zero word. Alternative (ii) holds.
+
+\emph{Case 3: $\mathcal P$ has at least two members, and no position
+lies in all of them (a triangle).} Take two different members. They
+meet by (F1), so they are $\{i,j\}$ and $\{i,l\}$ with $j\ne l$. Some
+member misses $i$. It meets
+$\{i,j\}$ and $\{i,l\}$, so it is $\{j,l\}$. Every member of
+$\mathcal P$ meets these three sets, so it is one of them. Thus
+$\mathcal P=\{\{i,j\},\{i,l\},\{j,l\}\}$. There is no word of weight
+one, because by (F3) its position would lie in all three sets. By (F2)
+all words on $\{i,j\}$ and on $\{i,l\}$ have one letter $\alpha_i$ at
+$i$. In the same way there is one letter $\alpha_j$ at $j$ and one
+letter $\alpha_l$ at $l$. So each of the three supports carries exactly
+one word. Alternative (iii) holds.
+
+The cases are exhaustive: $\mathcal P$ has no member, one member, or at
+least two members with or without a common position.
+\end{proof}
+
+\begin{lemma}[Two fixed positions]\label{lem:ws-twopos}
+Let $S$, $a_0$ and the words $\tau(c)$ be as in
+Lemma~\ref{lem:ws-words}, with $|S|\ge6$. Suppose that two positions
+$i\ne i'$ contain the supports of all words $\tau(c)$, $c\in S$. Then
+there is a fixed scalar array $M_*$ with the following properties.
+\begin{enumerate}
+\item[(1)] $L=T_{M_*}Q$.
+\item[(2)] For each $c\in S$ the array $M_c+M_*$ is represented on the
+sources $\{i,i'\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Step 1: representations on the two positions.} Let $c\in S$. By
+(W2) the nonconstant sources of $X_c$ lie in $\{i,i'\}$. Remove all
+constant rows by source terms. Then $X_c$ has source support in
+$\{i,i'\}$. Let $\ell_c$ and $\ell'_c$ be the lists of
+Lemma~\ref{lem:ws-srcform} for the sources $i$ and $i'$ of $X_c$, and
+put
+\[
+ \omega_c=w_i[\ell_c],\qquad\omega'_c=w_{i'}[\ell'_c],
+\]
+with the weights of the nodes $x_i,x_{i'}$. These vectors of $V_J$ are
+over the $x$ field. By \eqref{eq:ws-srcform} with $\delta=0$, the
+component $r\in\{0,1\}$ of $T_{X_c}(P)$ is
+$x_i^{\,r}\omega_cP(x_i)+x_{i'}^{\,r}\omega'_cP(x_{i'})$.
+
+\emph{Step 2: the difference polynomial.} Put
+$W(y)=L(y)+\sum_tT_{M_{a_0}}(Q_t)y^t=(W_0,W_1)$. As in the proof of
+Lemma~\ref{lem:ws-direction}, for $c\in S$ and $r=0,1$,
+\[
+ W_r(y_c)=x_i^{\,r}\,\omega_c\,Q(x_i,y_c)
+         +x_{i'}^{\,r}\,\omega'_c\,Q(x_{i'},y_c).
+\]
+
+\emph{Step 3: separation of the two positions.} Put
+\[
+ Z=\frac{x_{i'}W_0+W_1}{x_i+x_{i'}},\qquad
+ Z'=\frac{x_{i}W_0+W_1}{x_i+x_{i'}} .
+\]
+Both are polynomials of degree at most two in $y$ with coefficients in
+$V_J$. The separation is reversible:
+\begin{equation}\label{eq:ws-sep}
+ W_0=Z+Z',\qquad W_1=x_iZ+x_{i'}Z' .
+\end{equation}
+By Step 2, for all $c\in S$,
+\[
+ Z(y_c)=\omega_c\,Q(x_i,y_c),\qquad
+ Z'(y_c)=\omega'_c\,Q(x_{i'},y_c).
+\]
+So for each position the relevant vector polynomial equals a fixed
+list times the evaluation of $Q$ at that position, with the list
+allowed to vary with the index.
+
+\emph{Step 4: one list for each position.} Put $U(y)=Q(x_i,y)$. If
+$U=0$, then $Z$ vanishes at the at least six nodes $y_c$, so $Z=0$;
+put $c_1=a_0$. If $U\ne0$, rule 2 on $S$ gives $Z=\omega_*U$ with
+$\omega_*=\omega_{c_1}$ for some $c_1\in S$. In both cases
+$Z=\omega_{c_1}U$ identically. In the same way there is $c_2\in S$ with
+$Z'=\omega'_{c_2}U'$ identically, where $U'(y)=Q(x_{i'},y)$.
+
+\emph{Step 5: the fixed array.} Let $X_*$ be the array with source
+support in $\{i,i'\}$ whose row at $i$ is the row of $X_{c_1}$ at $i$
+and whose row at $i'$ is the row of $X_{c_2}$ at $i'$. By Step 1 and
+\eqref{eq:ws-sep}, the component $r$ of $\sum_tT_{X_*}(Q_t)y^t$ is
+\[
+ x_i^{\,r}\omega_{c_1}U(y)+x_{i'}^{\,r}\omega'_{c_2}U'(y)
+   =x_i^{\,r}Z+x_{i'}^{\,r}Z'=W_r .
+\]
+Put $M_*=M_{a_0}+X_*$. Then $L=T_{M_{a_0}}Q+T_{X_*}Q=T_{M_*}Q$. This is
+(1). For $c\in S$ we have $M_c+M_*\equiv X_c+X_*$, with source support
+in $\{i,i'\}$. This is (2).
+\end{proof}
+
+\begin{lemma}[Four types]\label{lem:ws-triangle}
+Let $S$ be the unmatched set of a maximum matching of $k$ injective
+pairs, and let $a_0$ and the words $\tau(c)$ be as in
+Lemma~\ref{lem:ws-words}. Suppose that the set
+$\mathcal W=\{\tau(c):c\in S\}$ satisfies alternative \textup{(iii)}
+of Lemma~\ref{lem:ws-class}. Call its four words the \emph{types}.
+\begin{enumerate}
+\item[(1)] Three indices of $S$ with three different types form an
+injective set.
+\item[(2)] Some type is the word of at least three indices of $S$.
+\item[(3)] If $c_1\in S$ is one of three indices with the same type,
+then $M_*=M_{c_1}$ satisfies $L=T_{M_*}Q$, and for each $c\in S$ the
+array $M_c+M_*$ is represented on at most two sources.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The types are $0,\tau_{ij},\tau_{il},\tau_{jl}$. The sum of two
+different types is again one of $\tau_{ij},\tau_{il},\tau_{jl}$. For
+example $\tau_{ij}+\tau_{il}$ has the letter $\alpha_i+\alpha_i=0$ at
+$i$, so it is $\tau_{jl}$. The other sums are the same by symmetry, and
+$0+\tau=\tau$.
+
+(1) Let $c_1,c_2,c_3\in S$ have three different types. Let $P$ be in
+the kernel of their stacked difference map. Then $P$ is a kernel
+polynomial of $T_{M_{c_1}+M_{c_2}}$ and of $T_{M_{c_1}+M_{c_3}}$. By
+Lemma~\ref{lem:ws-words}(2) the array $M_{c_1}+M_{c_2}$ has a
+representation on at most two sources with the word
+$\tau(c_1)+\tau(c_2)$. By (W2) its nonconstant sources are the support
+of this word. By Lemma~\ref{lem:local}(c) they are roots of $P$. The
+same holds for $c_1,c_3$. The words $\tau(c_1)+\tau(c_2)$ and
+$\tau(c_1)+\tau(c_3)$ are two different nonzero types. Their supports
+are two different pairs in $\{i,j,l\}$, with union $\{i,j,l\}$. So $P$
+vanishes at the three distinct nodes $x_i,x_j,x_l$. Its degree is at
+most two. Hence $P=0$.
+
+(2) Suppose that every type is the word of at most two indices of $S$.
+Then $|S|\le8$. Since $|S|=10-2k$ and $k\le2$, we have $k=1$ or $k=2$.
+
+\emph{$k=2$.} Then $|S|=6$. Two types cover at most four indices, so
+at least three different types occur. Three indices with three
+different types form an injective set by (1). With the two matched
+pairs this gives three pairwise disjoint injective sets.
+
+\emph{$k=1$.} Then $|S|=8$, and each of the four types occurs exactly
+twice. So $S$ contains two disjoint triples, each with three different
+types. With the matched pair this gives three pairwise disjoint
+injective sets.
+
+Both contradict rule 1 with $b=2$. For $k=0$ ten indices cannot fit
+four types of multiplicity at most two. So some type occurs at least
+three times.
+
+(3) Let $c_1,c_2,c_3\in S$ have the same type. By
+Lemma~\ref{lem:ws-words}(3), $M_{c_2}\equiv M_{c_1}\equiv M_{c_3}$. So
+$T_c=T_{M_{c_1}}$ at these three indices, and $3=b+1$.
+Lemma~\ref{lem:ws-fixed}(2) gives $L=T_{M_{c_1}}Q$. The statement on
+$M_c+M_{c_1}$ is the hypothesis of Lemma~\ref{lem:ws-words}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:quadratic}]
+Take a maximum matching of injective pairs of size $k$ and let $S$ be
+its unmatched set. By Lemma~\ref{lem:ws-unmatched}, $k\le2$ and
+$|S|=10-2k\ge6$, and $T_{M_c+M_{c'}}$ has a nonzero kernel for all
+$c,c'\in S$. By Lemma~\ref{lem:local}(a) with all nine targets
+retained, every such difference $M_c+M_{c'}$ is represented on at most
+two sources or on one target. There are two cases.
+
+\emph{Case 1: there are $a_1,a_2\in S$ such that $M_{a_1}+M_{a_2}$ is
+represented on no set of at most two sources.} Then it is represented
+on one target $j$. Put $J'=[9]\setminus\{j\}$ and $A=M_{a_1}$. By
+Lemma~\ref{lem:ws-tpair}(2), after removal of $j$ each array $M_c$,
+$c\in S$, differs from $A$ modulo gauges on at most one source. So
+Lemma~\ref{lem:ws-direction} applies with this $J'$ and $A$. It gives a
+fixed array $M_*$ with $L'=T'_{M_*}Q$, such that each difference on $S$
+uses at most two sources off $j$. The values of $M_*$ at the target $j$
+are arbitrary. By Lemma~\ref{lem:ws-cost}, $M_*$ is a representation on
+the support of $Q$ with
+\[
+ |\Theta|\le1+2k\le5
+\]
+exceptional targets: the target $j$, and at most one more target for
+each of the at most $2k$ indices outside $S$.
+
+\emph{Case 2: for all $c,c'\in S$ the array $M_c+M_{c'}$ is
+represented on at most two sources.} Fix a reference $a_0\in S$ and
+form the words $\tau(c)$ of Lemma~\ref{lem:ws-words}. The set
+$\mathcal W=\{\tau(c):c\in S\}$ contains the zero word $\tau(a_0)$. Its
+words have weight at most two and pairwise distance at most two. By
+Lemma~\ref{lem:ws-class} one of three alternatives holds.
+
+\emph{Alternative (i): all words use two fixed positions or fewer.}
+Lemma~\ref{lem:ws-twopos} gives $M_*$.
+
+\emph{Alternative (ii): all words are within distance one of a fixed
+word $\zeta$ of weight at most one.} Let $X_\zeta$ be an array with word
+$\zeta$: the zero array if $\zeta=0$, and otherwise an array with
+source support in the position of $\zeta$ whose row there represents
+the letter of $\zeta$. Subtract this center array: put $A=M_{a_0}+X_\zeta$.
+For $c\in S$ we have $M_c+A\equiv X_c+X_\zeta$, and the word of $X_c+X_\zeta$ is
+$\tau(c)+\zeta$ by (W1), of weight at most one. By (W2) the array
+$X_c+X_\zeta$ has at most one nonconstant source. After removal of its
+constant rows it has source support in at most one source. So
+Lemma~\ref{lem:ws-direction} applies with $J'=[9]$ and this $A$. It
+gives $M_*$.
+
+\emph{Alternative (iii): four types.} Lemma~\ref{lem:ws-triangle}
+gives $M_*=M_{c_1}$.
+
+In each alternative the fixed array $M_*$ has the properties (1) and
+(2) of Lemma~\ref{lem:ws-direction} with $J'=[9]$. By
+Lemma~\ref{lem:ws-cost}, $M_*$ is a representation on the support of
+$Q$ with $|\Theta|\le2k\le4$ exceptional targets.
+
+\emph{The cases are exhaustive.} Either some pair of indices in $S$
+has a difference that is represented on no set of at most two sources
+(Case 1), or every pair has such a representation (Case 2).
+\end{proof}
+
+\subsection{Where the numbers are used}\label{sec:ws-numbers}
+This subsection is a record. It proves nothing new. It lists each use
+of the four numerical inputs of
+\S\S\ref{sec:affine}--\ref{sec:ws-quadratic}, and it says where a
+smaller number would not be enough (\emph{no slack}).
+
+\paragraph{Nine nodes.}
+The number $N$ of nodes enters through \eqref{eq:ws-params} and through
+counts of sources and targets.
 \begin{itemize}
+\item Lemma~\ref{lem:ws-gauge} needs $\delta+R_0+d\le N-2$. The values
+are $4\le6$ on eight nodes and $3\le7$, $5\le7$, $4\le7$ on nine nodes.
+\item Lemma~\ref{lem:ws-collide}, Step 7, needs two distinct limiting
+values on $J$. There are at least four.
+\item Lemma~\ref{lem:ws-edges}, Step 5, compares at most two
+exceptional targets with the at least $N-3$ targets of
+$J\setminus e$. It needs $N-3\ge5$. On eight nodes this is an
+equality.
+\item Lemma~\ref{lem:ws-target}, Case B, needs two labels outside the
+$d+1$ pairs and one common target. There are $N-2(d+1)\ge3$ labels and
+$|J|-5\ge2$ targets.
+\item Lemma~\ref{lem:ws-sources} needs $d+1$ partners for $d+1$
+sources. A source has at least $N-2d-1\ge4$ partners and $d\le2$.
+\item Lemma~\ref{lem:ws-words} uses at most six positions and needs two
+sources outside them. There are three.
+\item Lemma~\ref{lem:ws-tpair} uses a column of eight bits, and in
+sub-case SS at least five sources outside $I_1\cup I_2$, where two are
+needed.
+\end{itemize}
+Each of these uses has slack on nine nodes. The number nine has no
+slack in the application: \S\ref{sec:case2} needs $9-5=4$ rows outside
+the exceptional targets for a polynomial of degree at most three.
 
-\item All words use two fixed positions or fewer. Separate those positions by $r=0,1$. For
-each, the relevant vector polynomial equals a fixed list times $Q(x_i,y_a)$ at each index of
-$S$, with the list allowed to vary with the index. Use rule 2 on $S$ for each position
-separately, or interpolate zero if the evaluation is identically zero. Taking a
-representative list at each position gives a binary array with $L=T_*Q$ by reversibility of
-separation.
-\item All words are within distance one of a fixed word. Subtract this center array. The
-one-direction argument for $W$ above applies on all targets, including its optional
-correction by a single source.
-\item There are four types, the zero word and words on the three pairs of a fixed triple of
-positions, with the same letter at each shared position. A type present at least three times
-gives $L=T_*Q$ by interpolation. If none is present three times, $|S|\le8$, so $k=1$ or $2$.
-Any three different types have injective stacked differences since the roots forced on the
-three positions annihilate a quadratic. The contradiction to rule 1 is given below.
-
+\paragraph{Ten slices.}
+The number of indices enters through the size of the unmatched set,
+$|S|=10-2k\ge10-2b=6$.
+\begin{itemize}
+\item Rule 2 needs $2b+2=6$ indices. It is applied on $S$ in
+Lemma~\ref{lem:affine} (Case 5b), in Lemma~\ref{lem:ws-direction}
+(Case 7b) and in Lemma~\ref{lem:ws-twopos} (Step 4). There is no slack
+when $k=2$.
+\item Lemma~\ref{lem:ws-direction}, Step 4, pairs six indices of $S$.
+There is no slack when $k=2$.
+\item Lemma~\ref{lem:ws-triangle}(2) uses $|S|=6$ for $k=2$,
+$|S|=8=4\cdot2$ for $k=1$ and $|S|=10>8$ for $k=0$. With eight
+unmatched indices the four types fit exactly twice each, and rule 1
+excludes this. This use has slack: on nine slices the same argument
+works, with multiplicities $2,2,2,1$ for $k=1$.
 \end{itemize}
 
-To see that the alternatives suffice, note that any two supports of size two
-meet, since disjoint pairs have distance four. Distinct
-intersecting pairs have the same letter at their common position.
-Singletons must meet all pairs. With no pair the zero center works.
+\paragraph{Degree two.}
+Two degrees are equal to two.
+\begin{itemize}
+\item The degree $b=2$ in $y$. Rule 1 bounds the matching by $k\le b$,
+through $b+1=3$ disjoint injective sets. Interpolation in $y$ needs
+$b+1=3$ nodes: three compatible indices in
+Lemma~\ref{lem:ws-direction} (Step 5), three indices of one type in
+Lemma~\ref{lem:ws-triangle}(3), and Lemma~\ref{lem:ws-fixed}(2). Rule 2
+needs $2b+2$ indices. None of these has slack.
+\item The degree $d=2$ in $x$ in the nine-node quadratic case. By
+Lemma~\ref{lem:local}(a) a difference uses two sources or one target.
+The two powers $r=0,1$ separate two sources and not three
+(Lemma~\ref{lem:ws-root}). For this reason every difference on $S$ is
+kept on at most two sources, and the words have weight at most two.
+Three roots annihilate a quadratic polynomial
+(Lemma~\ref{lem:ws-triangle}(1)). None of these has slack.
+\item In the nine-node affine case $d=1$ and $R_0=2$. Two roots
+annihilate an affine polynomial (Lemma~\ref{lem:affine}, Step 3), and
+$R_0=d+1$ excludes the target alternative
+(Lemma~\ref{lem:ws-edges}(1)).
+\end{itemize}
 
-For the star case with two different pairs through a position $i$, every pair has the same
-letter at $i$ by comparison with a different pair. A singleton must be at $i$. The word with
-that common letter at $i$ and zeros elsewhere is within distance one of every word,
-including the zero word. For a triangle there is no position common to all three pairs, so
-no singleton is possible. Each vertex has one fixed letter, and the only nonzero types are
-the three edge words. To see the dichotomy, start with pairs $\{i,j\}$ and $\{i,l\}$. A pair
-missing $i$ must be $\{j,l\}$, in which case every pair is in this triangle. If all pairs
-have the same support, any singleton must meet that support, giving the first alternative.
-
-In the triangle branch any three types give pair differences whose combined supports contain
-all three positions. A common kernel polynomial would have all three distinct nodes as
-roots. This gives injectivity on quadratics. When $k=2$ the six unmatched indices contain
-three distinct types if none occurs three times. Those three indices and the two matched
-pairs give three disjoint injective sets. When $k=1$ the eight unmatched indices contain two
-copies of each type, so two disjoint triples and the matched pair suffice. For $k=0$ ten
-entries cannot fit four types of multiplicity at most two. These are precisely the
-contradictions to rule 1 with $b=2$. In each surviving branch the chosen array differs from
-each array on $S$ on at most two sources modulo gauges. On every nonzero polynomial slice
-there, separation gives the claimed roots. A zero slice imposes no support condition. An
-outside nonzero slice is handled with all sources present and costs at most one target by
-\S\ref{sec:arrays}.
-\end{proof}
+\paragraph{At most five targets.}
+The bound is $|\Theta|\le1+2k\le1+2b=5$ in Case 1 of the proof of
+Lemma~\ref{lem:quadratic}: one target for the pair that differs on a
+target, and at most one target for each of the $2k\le4$ matched
+indices (Lemma~\ref{lem:ws-cost}). Case 2 gives $|\Theta|\le4$. The
+bound five is used in \S\ref{sec:case2}, where the product over the
+exceptional targets has degree at most five and where $9-5=4$ zeros
+are needed. There is no slack. Lemma~\ref{lem:affine} has no
+exceptional target.
 
 \section{Eight columns}\label{sec:eight}
 \begin{theorem}\label{thm:eight}
@@ -1711,7 +3412,7 @@ be that same bit times $u_i+u_j$, whose value at $i$ is zero. A nonzero mass at 
 impossible. Two nonconstant single-source maps at the same node $i$ have the same kernel,
 the multiples of $u+u_i$, by the root assertion of Lemma~\ref{lem:local}. This is excluded
 here. With two different source nodes the same subtraction at the opposite node makes
-both representatives vanish at both nodes. The ratio computation of Lemma~\ref{lem:local}
+both representatives vanish at both nodes. The ratio computation of Lemma~\ref{lem:ws-ratio}
 applies without a collision. For a collection, fix two members with different kernels. Any
 third member pairs with at least one of them, and the common image determines the same point
 mass throughout.
@@ -1724,13 +3425,13 @@ For row $a$ put $T_a=T_{M_a}$. Equation~\eqref{eq:emom} says precisely
 In detail, on eight columns the six functionals with powers $0$ through $5$ are independent
 since the weights are nonzero and a polynomial of degree at most five cannot vanish at all
 eight nodes. They kill affine lists, a space of dimension two, which is exactly their joint
-kernel. On the rows the powers $0$ through $m+2$ give $m+3$ independent functionals.
+kernel (Lemma~\ref{lem:ws-moments} with $N=8$). On the rows the powers $0$ through $m+2$ give $m+3$ independent functionals.
 Multiplication by a polynomial of degree at most $m-3$ still gives degree at most $2m-1$,
 below the first nonzero row moment. These evaluations have dimension $m-2=(2m+1)-(m+3)$.
 Applying this to each quotient coordinate gives the single vector polynomial in
 \eqref{eq:eacross}.
 
-Thus \eqref{eq:across} applies with $b=d$. We claim there is a set
+Thus \eqref{eq:across} applies with $b=d=m-3$. We claim there is a set
 $T$ of at most $2d+1\le5$ targets and binary arrays with
 \begin{equation}
  \phi_{u_i}(aj)=d_{ij}+c_{ia}+b'_{aj}
@@ -1957,7 +3658,8 @@ support.
 The auxiliary system for $s^\delta Q(s,v)$ is \eqref{eq:across} on
 nine $x=s$ nodes and ten $y=u$ nodes, with $b=2$, $M_j(p,q)=\phi_{s_p}(qj)$
 and the factor $x_i^\delta$ in \eqref{eq:local}. Indeed the seven $Y$
-moments identify the affine quotient and the seven $v$ moments on ten
+moments identify the affine quotient (Lemma~\ref{lem:ws-moments} with
+$N=9$) and the seven $v$ moments on ten
 nodes leave exactly evaluations of quadratics. Thus Lemmas~\ref{lem:affine}
 and~\ref{lem:quadratic} apply in their respective cases.
 

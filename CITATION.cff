@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Schulze
     given-names: Thomas
-version: "1.0.0"
+version: "1.1.0"
 doi: "10.5281/zenodo.25621296"
 date-released: "2026-12-25"
 license: CC-BY-4.0

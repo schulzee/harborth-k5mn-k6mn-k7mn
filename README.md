@@ -1,10 +1,14 @@
 # Exact crossing numbers of complete tripartite graphs with a part of size five, six or seven
 
-**Author:** Thomas Schulze · **Version:** `1.0.0` (`2026-12-25`) · **Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25621296.svg)](https://doi.org/10.5281/zenodo.25621296)  
-[Read the paper (PDF, 38 pp.)](paper/paper_k567mn.pdf) · [LaTeX source](paper/paper_k567mn.tex) · [Research program hub](https://github.com/schulzee/harborth-research)
+**Author:** Thomas Schulze · **Version:** `1.1.0` (`2026-12-25`) · **Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25621296.svg)](https://doi.org/10.5281/zenodo.25621296)  
+[Read the paper (PDF, 58 pp.)](paper/paper_k567mn.pdf) · [LaTeX source](paper/paper_k567mn.tex) · [Research program hub](https://github.com/schulzee/harborth-research)
 
 > [!IMPORTANT]
-> **Review status.** This is an AI-assisted mathematical preprint. Blind automated referees from two AI model families read the complete proofs and accepted them. After that, only the title page, the introduction and the references changed. **No human mathematician has refereed the paper yet, and there is no formal verification.** Independent human review is very welcome.
+> **Review status.** This is an AI-assisted mathematical preprint. Blind automated referees from two AI model families read the complete proofs of version 1.0.0 and accepted them. Two automated referees from different model families also read the new, detailed Section 8 of version 1.1.0 line by line and accepted it; their small findings are repaired. **No human mathematician has refereed the paper yet, and there is no formal verification.** Independent human review is very welcome.
+
+## Version 1.1.0
+
+Section 8, "Binary arrays on one and two lists", now has a complete detailed proof (about 25 pages instead of 5). No theorem changes. Outside Section 8, only five references and the version line are different from version 1.0.0.
 
 ## Main result
 
