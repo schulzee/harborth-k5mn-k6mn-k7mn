@@ -1,0 +1,27 @@
+{
+  "title": "Exact crossing numbers of complete tripartite graphs with a part of size five, six or seven, and further families with larger parts",
+  "description": "Computer-free 38-page preprint proving Harborth's crossing-number formula, for ordinary and rectilinear crossing numbers, for every complete tripartite graph K_{l,m,n} with a part of size five, six or seven; for K_{8,m,n} with m = 8,...,12 and all n; for K_{9,9,n}, K_{9,10,n}, K_{9,11,n} and K_{10,10,n} with n odd; and for K_{10,10,10} = 4200. The proof builds on the preprint doi:10.5281/zenodo.25142836 (version 1.0.4). AI-assisted mathematical preprint; not yet refereed by a human mathematician; no formal verification.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Schulze, Thomas"
+    }
+  ],
+  "keywords": [
+    "crossing number",
+    "rectilinear crossing number",
+    "Harborth conjecture",
+    "complete tripartite graphs",
+    "polynomial method in characteristic 2"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25142836",
+      "relation": "continues",
+      "scheme": "doi"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open"
+}

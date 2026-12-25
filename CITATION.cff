@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "Exact crossing numbers of complete tripartite graphs with a part of size five, six or seven, and further families with larger parts"
+message: "If you use this preprint, please cite this repository."
+type: software
+authors:
+  - family-names: Schulze
+    given-names: Thomas
+version: "1.0.0"
+date-released: "2026-12-25"
+license: CC-BY-4.0
+repository-code: "https://github.com/schulzee/harborth-k5mn-k6mn-k7mn"
+keywords:
+  - crossing number
+  - rectilinear crossing number
+  - Harborth conjecture
+  - complete tripartite graphs
+  - polynomial method in characteristic 2

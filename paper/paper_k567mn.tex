@@ -1,0 +1,2519 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks,pdftitle={Exact crossing numbers of complete tripartite graphs with a part of size five, six or seven},pdfauthor={Thomas Schulze},pdfsubject={Harborth's conjecture},pdfkeywords={},pdfcreator={}]{hyperref}
+\emergencystretch=3em
+\allowdisplaybreaks[1]
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\crnum}{cr}
+\newcommand{\rcr}{\overline{\crnum}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Ucal}{\mathcal U}
+\newcommand{\FR}{\mathcal F_R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\Bbase}{\textup{[B]}}
+\newcommand{\val}{\operatorname{ord}}
+\newcommand{\Pole}{\operatorname{Pole}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dd}{\partial}
+\setcounter{tocdepth}{1}
+\title{Exact crossing numbers of complete tripartite graphs\\
+with a part of size five, six or seven\\
+and further families with larger parts}
+\author{Thomas Schulze\thanks{AI-assisted mathematical preprint, not yet refereed by a human mathematician. See ``Provenance and scope'' in Section~\ref{sec:intro}.}}
+\date{Version 1.0.0, December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Harborth's formula for the ordinary and rectilinear crossing numbers
+of every complete tripartite graph with a part of size five, six or seven.
+We also obtain five families with a part of size eight, four families with
+an odd variable part, and the value $4200$ for $K_{10,10,10}$.
+We use the reduction to alternating polynomials of \cite{B}, version 1.0.4.
+A pole in its leading term gives a polynomial on a bipartite grid.
+We derive identities for restrictions of this polynomial to individual
+rows and columns. For the order-two grids with eight and ten columns, we
+control the missing local equations by interpolation of binary arrays.
+The argument is algebraic and uses no computation as a premise.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Let $K_{l,m,n}$ have independent parts of positive sizes $l,m,n$ and
+all edges between different parts. Write $\crnum$ for the ordinary
+crossing number in the plane and $\rcr$ for the minimum with straight
+edges. Put
+\[
+ z(t)=\lfloor t/2\rfloor\lfloor(t-1)/2\rfloor,\qquad
+ H(l,m,n)=\sum_{\rm cyc}\bigl(z(l)z(m)+z(l)\lfloor mn/2\rfloor\bigr).
+\]
+Harborth's conjecture \cite{Har} is that $\crnum(K_{l,m,n})=H(l,m,n)$.
+The straight-line construction gives $\rcr\le H$ \cite[Theorem 1.1]{Upper}.
+Thus one lower bound suffices for both minima.
+
+\begin{theorem}\label{thm:main}
+Up to permutations of the parts,
+$\crnum(K_{l,m,n})=\rcr(K_{l,m,n})=H(l,m,n)$ in the following ranges.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+$l$ & $m$ & $n$\\
+\midrule
+$5,6,7$ & any positive integer & any positive integer\\
+$8$ & $8,9,10,11,12$ & any positive integer\\
+$9$ & $9,10,11$ & any positive odd integer\\
+$10$ & $10$ & any positive odd integer\\
+$10$ & $10$ & $10$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the values for $K_{9,9,10}$, $K_{9,10,10}$ and $K_{10,10,10}$
+are $3136$, $3640$ and $4200$, respectively.
+\end{theorem}
+
+We use the public preprint \cite{B} in version 1.0.4. Its Theorems 1.2
+and 1.3 and Proposition A.1 give every case with a part of size at most
+four. There is overlap with its results for a part of size five,
+including the all-odd family. The first two numerical examples above
+are specializations of the odd families after a permutation.
+The conjecture for arbitrary part sizes remains open. In order of total
+number of vertices, the first case left by these results is $K_{9,9,12}$.
+Indeed, if the sorted sizes are at least nine and sum to at most thirty,
+the only possibilities are $(9,9,t)$ for $9\le t\le12$, $(9,10,t)$
+for $10\le t\le11$, and $(10,10,10)$. With smallest size eight and
+second size at least thirteen the sum is at least thirty-four.
+
+\paragraph{From a drawing to a grid.}
+In the reduction of \Bbase, a drawing with too few crossings would
+give a nonzero alternating tensor for a graph with two odd parts and one
+even part. Its value at a pair of edges must vanish if they share a
+vertex or cross. The edge coordinates come from three families of lines
+over a field of characteristic two. They do not describe the locations
+of the edges in the plane. Move the lines of one odd part towards a
+single line. The edges between the other two parts form a fixed grid.
+Two orders of vanishing, one on edges at the moving lines and one on
+the grid, bound the possible denominator of the first nonzero grid
+term. We call its largest pole order $L$.
+
+Two differences divide a polynomial obtained by inverting the nodes of
+one list. After division the remaining polynomial $J$ still vanishes
+at crossings. The interaction with the moving lines gives additional
+linear tests of $J$ along paths in the grid. We retain a different
+rectangle of powers for each index from zero through $L$. The information
+in the larger rectangles is important even when only one leading
+coefficient is at issue.
+
+\paragraph{The two grid theorems.}
+For order two we prove vanishing on nine or eleven rows with eight
+columns (Theorem~\ref{thm:eight}) and on nine rows with ten columns
+(Theorem~\ref{thm:ten}). The proofs allow abstract binary pairings.
+A change of origin puts a leading coefficient in a small polynomial
+space. We compare the path entries it sees in different rows or columns.
+On the support of this coefficient they have a simple additive form,
+with at most five exceptional targets in the cases where we need
+exceptions. A polynomial vanishing at those targets removes their
+contribution to a weighted sum. Derivatives then recover individual
+tests on each remaining line. The ten-column proof must allow both a
+row and a column argument.
+
+There are two other tasks. First, we exclude order one. Second, we rule
+out obstructions with seven rows or six columns by repeated division.
+For seven rows this argument also uses incidence and the terminal
+equations. For order three,
+among the grids needed here, incidence suffices except on eleven rows and eight columns. There a
+relation between the column pairings leaves a small number of missing
+moments, which we recover by taking one row node to infinity.
+Finally we apply the parity rules of \Bbase. A lower bound on a smaller
+graph by itself does not supply the tensor hypothesis of those rules.
+
+\paragraph{Provenance and scope.}
+As explained in \cite[\S1]{B}, the method draws on Tutte's algebraic
+crossing theory \cite{Tutte}, the polynomial method of OpenAI for
+complete and complete bipartite graphs \cite{OpenAI}, and the edge pairing and local
+tournament tests of Schaefer and \v{S}tefankovi\v{c} \cite{Parity}. The
+Zarankiewicz formula $\crnum(K_{m,n})=z(m)z(n)$ is proved for all $m,n$ in
+\cite{OpenAI}. We do not use it as an input. We also use no lower bound
+of $309$ for $K_{9,10}$ and no theorem of Woodall. The bound for $K_{1,M-1,t}$ in \Bbase\
+implies $\crnum(K_{M,t})\ge z(M)z(t)-O_M(t)$ for fixed $M\ge4$.
+In a good minimum drawing of $K_{M,t}$, regard one vertex of the $M$-part
+as a singleton. Add the $M-1$ missing edges beside the two-edge paths through one fixed vertex of the
+$t$-part. Use parallel copies in disjoint narrow strips along its star
+and connect them in the disk of that vertex. Each star edge meets at
+most $Mt$ other edges and has at most $M-1$ copies. Inside the disk
+one can join the ports by chords, perturbed to general position, at
+cost $O_M(1)$. At the outer ends the copies enter beside their originals.
+This costs $O_M(t)$ in all. The coefficient of $z(t)$ in $H(1,M-1,t)$
+is $z(M-1)+\lfloor(M-1)/2\rfloor=z(M)$.
+
+Our results concern ordinary and rectilinear crossings in good drawings.
+They make no assertion about the independent odd crossing number.
+There was substantial AI assistance in finding, writing and checking the
+proofs. The work used models from OpenAI, Anthropic and Google. Review to date has been automated AI review only. No human
+mathematician has refereed this paper. There is no formal verification.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.29\linewidth}p{.66\linewidth}@{}}
+\toprule
+Notation & Meaning\\
+\midrule
+$B(l,m,n)$, $I(o,e,o')$ & Lower bound on good drawings, and the kernel
+condition with the even part in the middle\\
+$m,n,h$ in the algebra & Half-size parameters for $2m+1$ rows,
+$2n$ columns and $2h+1$ centers\\
+$R$, $pi$, $\phi_w$ & Ordered edge pairing, edge from row $p$ to column $i$,
+and pairing against a path ending at $w$\\
+$\nu_s,\nu_g,\Delta,L$ & Free spoke and grid orders, their difference and
+the largest pole order\\
+$\Ucal$, $D_L$ & Leading free grid tensor and its highest-pole polynomial\\
+$u,s;v,Y$ & Column and row variables of the first and second slots\\
+$b_i,C_p$ & Weights on the column and row lists after inversion\\
+$\FR,\HH,\VV$ & Lift of the first boundary, its row and column parts\\
+$J$, $K_i,L_a$ & Quotient by the two differences, its column and row traces\\
+$H,B,G,D$ & Coefficients of $J$ at $s^{m+1},s^m,u^{n+1},u^n$,
+respectively, when written without a graph triple\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Proof dependencies.}
+The rows name the main inputs. The definitions, the interpolation rules
+and the elementary facts of each section are not repeated. Throughout, equation numbers refer to
+this paper unless accompanied by \Bbase.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.41\linewidth}p{.54\linewidth}@{}}
+\toprule
+Result & Inputs\\
+\midrule
+Grid extraction, Lemma~\ref{lem:extract} &
+\Bbase, Lemma 2.1 and Propositions 5.1--5.3, and
+Lemma~\ref{lem:detector}\\
+Trace identities, Lemma~\ref{lem:traces} &
+Path tests, crossing zeros and Lemma~\ref{lem:detector}\\
+Boundary cases, Proposition~\ref{prop:small} &
+Lemmas~\ref{lem:inc}--\ref{lem:extract}, \ref{lem:traces}--\ref{lem:rowdown}
+and \Bbase, Proposition 5.2(a)\\
+Cubic exclusion, Proposition~\ref{prop:cubic} &
+Top incidence, \Bbase, Proposition 5.2(a), and
+Lemmas~\ref{lem:detector}--\ref{lem:extract}, \ref{lem:traces} and \ref{lem:nodes}\\
+Eight columns, Theorem~\ref{thm:eight} &
+Lemmas~\ref{lem:detector}, \ref{lem:traces}, \ref{lem:inject} and \ref{lem:local},
+the translation in \S\ref{sec:translate} and the two interpolation rules in \S\ref{sec:across}\\
+Ten columns, Theorem~\ref{thm:ten} &
+Lemma~\ref{lem:detector}, the trace and descent lemmas, the translation in
+\S\ref{sec:translate}, Lemmas~\ref{lem:local}--\ref{lem:quadratic},
+and the moment rule in \S\ref{sec:boost}\\
+Corollary~\ref{cor:catalog} &
+Lemma~\ref{lem:inc}, grid extraction, the exclusions above, \Bbase,
+Propositions 5.1 and 5.3, and the small grids of \Bbase\\
+Theorem~\ref{thm:main} &
+Corollary~\ref{cor:catalog}, \Bbase, Theorems 1.1--1.3 and Proposition A.1,
+and the two drawing comparisons\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begingroup
+\small
+\renewcommand{\addvspace}[1]{\vskip 2pt}
+\tableofcontents
+\endgroup
+
+\section{Drawings and the reduction}\label{sec:base}
+A drawing has distinct vertices and simple arcs for edges. Each arc
+avoids unrelated vertices. Use general position, with finitely many
+transverse crossings and no common point of three edge interiors. Count
+each crossing, including one between incident edges. A \emph{good}
+drawing also has no crossings between incident edges and at most one
+between two independent edges.
+
+\paragraph{Normalization.}
+The ordinary minimum is attained on good drawings. Here are details
+to fix the local conventions used for the pairing. At a vertex take a
+small disk missing all crossings and unrelated edges. By compactness
+we may exclude the part of each incident arc after a chosen short
+initial piece. Replace the pieces up to last contact with the circle by
+radii. At a transverse crossing use a disk with four alternating ports.
+On the four arms take last contacts, towards the ports, with a smaller
+round circle about the crossing. These contacts still alternate, since
+otherwise two disjoint chords would complete disjoint arcs between
+alternating ports in the outer disk, contrary to plane separation.
+Insert the two crossing chords. On still smaller disks the drawing is
+now polygonal. The finitely many connecting arcs have disjoint compact
+images with distinct ports. Keep short straight exits and choose disjoint
+open corridors about the intervening pieces, away from the disks except
+for overlaps with the exits. A finite chain of overlapping balls in each
+corridor gives a polygonal connection by segments. Erase loops in its
+finite subdivision. This preserves the count and supplies the local
+disks and strips we use.
+
+At a crossing of two incident edges exchange their initial portions
+from their shared vertex to the crossing. At two crossings of independent
+edges exchange the portions between them, reversing traversal as necessary.
+In each small crossing disk the new connections pair consecutive ports,
+so they can be made disjoint. Outside these disks each old portion is
+used once. Intersections with third edges cost no more than before, and
+an old intersection between the two edges can instead become a
+self-intersection. Erase loops between visits to each such point and
+smooth in its disk. This only removes crossings. Each operation strictly
+decreases the integer count, so the process terminates. This proves
+the assertion, since the set of attainable counts is nonempty.
+
+Write $B(l,m,n)$ for the bound $w(D)\ge H(l,m,n)$ on every good drawing
+of $K_{l,m,n}$, where $w$ counts crossings. With normalization and the
+straight-line upper bound \cite[Theorem 1.1]{Upper} we have
+\[
+ B(l,m,n)\quad\Longrightarrow\quad
+ H(l,m,n)\le\crnum(K_{l,m,n})\le\rcr(K_{l,m,n})\le H(l,m,n).
+\]
+We use the general-position version of the upper bound. In the alternating
+three-line construction the positive rays are $120^\circ$ apart, with
+$\lceil t/2\rceil$ vertices of a part of size $t$ at distances in $(0,1)$
+on its positive ray and the rest at distances at least three on the
+opposite ray. In signed coordinates the line between $x,y$ on two axes
+meets the third at $-xy/(x+y)$, or is parallel to it. For two positive
+coordinates this lies in $(-1,0)$, for two negative ones in $[3/2,\infty)$,
+and for opposite signs in $(-3/2,0)$. Thus every edge versus unrelated
+vertex determinant is nonzero.
+
+We recall the count. Write $a_t=\lceil t/2\rceil$ and $b_t=\lfloor t/2\rfloor$.
+Four endpoints yield at most one crossing pair, the diagonals of a convex
+quadrilateral. With two endpoints from each of two parts, both pairs must
+lie on single rays. Otherwise the line of one part separates the interiors
+of the two edges. The contribution from parts of sizes $l,m$ is at most
+$z(l)z(m)$ since $\binom{a_t}{2}+\binom{b_t}{2}=z(t)$.
+
+With two endpoints from the part of size $l$ and one from each other
+part, the singletons must be on the same side of the repeated line.
+Their signs must therefore be opposite. Their joining line meets the
+repeated line at a coordinate in $(-3/2,0)$, outside their segment.
+If the repeated pair were on opposite rays, this intercept would be
+strictly between them. The nearer singleton would then be interior
+to the triangle of the other three vertices. Thus the repeated pair
+must lie on one ray, giving at most
+$z(l)(a_m b_n+b_m a_n)=z(l)\lfloor mn/2\rfloor$ crossings.
+This exhausts the distributions of four endpoints of two disjoint edges.
+Sum cyclically, counting pairs also at multiple points.
+
+Small perturbations preserve the signs
+of the edge-versus-vertex determinants and hence all crossing pairs. Concurrence of three disjoint edge lines
+is a polynomial condition which is not identically satisfied, as the six
+endpoints could lie on the sides of a triangle. The product of the finitely
+many such nonzero polynomials cannot vanish on an open box, by successive
+univariate interpolation. Thus some good segment drawing has at most
+$H(l,m,n)$ crossings. We use only this inequality.
+
+\subsection{Condition I and the four rules}
+For the algebra we use $m,n,h$ in place of the parameters $a,d,h$ of
+\cite[\S4]{B}. Let $o=2m+1$, $e=2n$, $o'=2h+1$, where $m,h\ge0$ and
+$n\ge1$. Work over the rational function field over $\FF_2$ in all the
+labels below, algebraically independent. Give the parts $o,o',e$ the lines
+$Y_0=A_p$, $X_0=B_k$, $Y_0=C_iX_0$, respectively. The point of an
+edge is the intersection of its two lines. Put $N=m+n+h$ and
+\[
+ P_0=\langle X_0^rY_0^t: 0\le r\le h+n,\ 0\le t\le m+n,\
+ n\le r+t\le N\rangle.
+\]
+Identify $f\wedge g$ with $f\otimes g+g\otimes f$. The images of
+distinct unordered basis pairs are independent. An \emph{obstruction}
+is a nonzero $F\in\bigwedge^2 P_0$ vanishing on the points of every
+adjacent and every crossing pair of edges in a good drawing.
+Condition $I(o,e,o')$ asserts that no good drawing has an obstruction.
+Interchange $X_0,Y_0$ and the odd lists, and invert the slope labels.
+This invertible semilinear transformation interchanges the separate
+caps and the corresponding edge points, so $I(o,e,o')$ is equivalent to
+$I(o',e,o)$. We use this only before the degeneration.
+
+We quote \cite[Theorem 1.1]{B}. For arbitrary positive odd $o,o',o''$
+and positive even $e,e_1,e_2,e_3$, the following are sufficient conditions.
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+Rule & Hypotheses & Conclusion\\
+\midrule
+(a)& $I(o,e,o')$ & $B(o,e,o')$\\
+(b)& $I(o,e_2,e_1-1)$ and $I(o,e_1,e_2-1)$ & $B(o,e_1,e_2)$\\
+(c)& $o''\ge3$ and $I(o,o''-1,o')$ & $B(o,o',o'')$\\
+(d)& $B$ for deletion of one vertex from each possible part
+& $B(e_1,e_2,e_3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In (d) there are three types of single deletion. A crossing survives
+$e_1+e_2+e_3-4$ deletions. Equal types retain their multiplicities.
+We also use $I(1,2n,2h+1)$ for $n\ge1,h\ge0$,
+$I(3,2n,2h+1)$ for $n,h\ge1$, and $I(2m+1,4,2h+1)$ for $m\ge2,h\ge1$
+from \cite[Proposition 4.2, Theorem 4.3, Corollary 6.1 and Theorem 6.2]{B}.
+The direct size-two result \cite[Proposition A.1]{B} supplies a crossing
+bound only.
+
+\subsection{The ordered pairing}
+Choose a gap in the rotation at each vertex. On edges set $R(e,e)=1$,
+let $R(e,f)$ for distinct incident edges record whether $e$ precedes
+$f$ clockwise from the gap, and use the crossing bit on disjoint edges.
+Extend bilinearly to edge chains in characteristic two. The boundary
+$\dd e$ is the sum of the endpoints. A cycle has zero boundary.
+By \cite[Lemma 2.1]{B},
+\begin{equation}\label{eq:pair}
+ R(A,B)+R(B,A)=\dd A\cdot\dd B,\qquad
+ R(C,C')=0\quad(\dd C=\dd C'=0).
+\end{equation}
+An abstract pairing is any binary matrix with diagonal ones,
+complementary entries on distinct incident edges, symmetric entries
+on disjoint edges, and \eqref{eq:pair}. The entries at a vertex need
+not define a linear order. A restriction to a grid remains a pairing.
+Any grid gaps extend to the original drawing by taking subgaps.
+
+\section{The orders and the terminal equations}\label{sec:orders}
+Throughout the paper a degree cap is an upper bound. A negative cap
+allows only zero. Empty sums are zero and empty products are one.
+All power tests have nonnegative integer exponents. When extracting
+coefficients with an independent parameter we take monomial tests of
+coefficient one first. We then extend by linearity, allowing coefficients
+to depend on all the nodes.
+
+For a nonempty list of $k$ distinct nodes $x_i$, let
+$w_i=\prod_{j\ne i}(x_i+x_j)^{-1}$. Then $\sum_i w_i f(x_i)$ is the
+coefficient of degree $k-1$ in the remainder modulo $\prod_i(x+x_i)$,
+by interpolation. For powers below $k-1$ this is zero, and at $k-1,k$
+it is $1,\sum_i x_i$, respectively. This includes $k=1$.
+
+\subsection{The free orders}
+Suppose $m,n\ge2$, $h\ge1$ and an obstruction exists. The change in
+\cite[\S4]{B} is $x=X_0/Y_0$, $y=1/Y_0$, with multiplication by
+$y^N$. It sends the exponent pair $(r,t)$ to $(r,N-r-t)$ and gives
+caps $n+h,m+h$ with total degree in $[h,N]$. It rescales each edge
+evaluation by a nonzero scalar. Set
+\[
+ \hat s_p=A_p^{-1},\qquad \hat t_i=C_i^{-1},\qquad
+ B_k^{-1}=1+\epsilon z_k .
+\]
+The new lists $S,T,Z$ of these row, column and center labels
+$\hat s_p,\hat t_i,z_k$, and $\epsilon$, are independent. The substitution
+is reversible over $\FF_2(\epsilon)$, so the field embeds in
+$\FF_2(S,T,Z)((\epsilon))$. The grid consists of the points
+$(\hat t_i,\hat s_p)$. At a center of slope $w=1+\epsilon z_k$ the
+spoke points are $(r,wr)$ with $r\in T\cup(S/w)$.
+
+For $0\le j\le m+n$ put $\ell_j=\max(0,j-n)$, $M_j=\min(j,m)$ and
+$b_j^*=M_j-\ell_j$. Take $-h\le c\le b_j^*$ and write $k=h+c$ for the basis index, distinct
+from a center label. With
+$W=y/x$ and $c^\pm=\max(\pm c,0)$ the rescaled basis is
+\[
+ E_{jc}=x^{h+j}W^{\ell_j}(1+W)^k\epsilon^{-\min(k,h)},\qquad
+ G_{jc}=x^{j-\ell_j-c}y^{\ell_j}(x+y)^c.
+\]
+The top $y$ exponents run from $\ell_j$ to $h+M_j$ with nonzero
+coefficients, so the change is triangular and invertible. Divide spoke
+values by $x^h$ and multiply grid values by $\epsilon^h/(x+y)^h$.
+The respective values of $E_{jc}$ are
+$\epsilon^{c^+}r^jw^{\ell_j}z^k$ and $\epsilon^{c^-}G_{jc}$.
+
+For each nonzero ordered coefficient of the tensor in this basis let
+$\tau$ be its valuation and $a_{jc,j'c'}$ its initial coefficient.
+Set
+\[
+ \nu_s=\min(\tau+c^++(c')^+),\quad
+ \nu_g=\min(\tau+c^-+(c')^-),\quad \Delta=\nu_s-\nu_g.
+\]
+These are orders before evaluation. The leading free spoke monomials
+$r^jz^k$ are distinct. In grid degree $j$ the functions
+$G_{jc}/x^j=W^{\ell_j}(1+W)^c$ have distinct orders at $W=1$.
+Thus the free leading grid tensor
+\[
+ \Ucal(x,y;X,Y)=\sum_{\tau+c^-+(c')^-=\nu_g}
+ a_{jc,j'c'}G_{jc}(x,y)G_{j'c'}(X,Y)
+\]
+is nonzero. It is symmetric and retains all grid adjacency, diagonal and
+crossing zeros. Put $L=\max(0,\max(-c))$ on this support.
+By \cite[Propositions 5.1 and 5.3]{B},
+\begin{equation}\label{eq:gap}
+ \Delta\ge1,\qquad c+c'\ge\Delta,\qquad
+ 1\le L\le\min(h,\min(m,n)-\Delta).
+\end{equation}
+In particular we need only three orders when $\min(m,n)\le4$.
+
+\subsection{The input from the moving lines}
+Let $\hat b_i,\hat C_p,\lambda_r$ be the weights on $T,S,T\cup S$,
+respectively. Put $pi$ for the edge at row $p$ and column $i$.
+Let $T_0$ be a linear lift of zero-sum terminal vectors to grid chains
+with that boundary. One may sum fixed paths from a common root, weighted
+by the entries, since the extra term at the root cancels.
+For the obstruction just specified, define
+\[
+ D_L(r;X,Y)=\sum_{c=-L} a_{jc,j'c'}r^j
+                G_{j'c'}(X,Y)/(X+Y)^{L+1}
+\]
+on the same support. This is a polynomial of caps
+$(m+n,n-1-L,m-1-L)$ by $c'\ge L+1$. It is nonzero by independence of
+the powers and second basis. It records the coefficient of $(x+y)^{-L}$
+at $x=r$ after division by $r^L(X+Y)^{L+1}$.
+
+We quote both parts of \cite[Proposition 5.2]{B} in this notation.
+For $t\in T,s\in S$,
+\begin{equation}\label{eq:inc}
+ D_L(s;t,s)=D_L(t;t,s)=0.
+\end{equation}
+For $\deg\alpha\le m+n-1$ and $Q$ of caps $(n-1+L,m+L)$,
+\begin{equation}\label{eq:terminal}
+ \sum_{i,p}\hat b_i\hat C_p Q(\hat t_i,\hat s_p)
+ R\bigl(T_0((\lambda_r\alpha(r)D_L(r;\hat t_i,\hat s_p))_r),pi\bigr)=0.
+\end{equation}
+The terminal sum is zero by degree and the second slot uses the product
+$D_L Q$ of caps $(2n-2,2m-1)$, so a different lift gives the same answer.
+For $0\le c_0\le L$ keep only terms with $c\le-c_0$ in the first
+slot of $\Ucal$. Sample at two grid edges, multiplying the slots by
+\begin{equation}\label{eq:trunc}
+ \hat b_i\hat C_p P_1(x,y)(x+y)^{c_0-1}x^{-c_0},
+ \qquad \hat b_j\hat C_q P_2(X,Y)(X+Y)^{-c_0-1}
+\end{equation}
+with respective test caps $(n-1,m)$ and $(n-1+c_0,m+c_0)$.
+The contraction of this array against $R$ is zero. Each retained second
+slot is a cycle since the denominators cancel and the two degrees before
+the weights are at most $2n-2,2m-1$. Thus one may lift the first
+boundary before pairing.
+
+\begin{lemma}[Top incidence]\label{lem:inc}
+Under these obstruction hypotheses let $L=\min(m,n)-1$.
+If $m=n$ or $n=m+1$ this is impossible. If $m>n$ then
+$D_L=P_T(r)(r+Y)F(r,Y)$ with both degrees of $F$ at most $m-n-1$.
+If $n\ge m+2$ then $D_L=P_S(r)(r+X)E(r,X)$ with caps
+$(n-m-2,n-m-1)$. Here $P_A(r)=\prod_{t\in A}(r+t)$.
+\end{lemma}
+\begin{proof}
+When $m\ge n$, $D_L$ is independent of $X$. Interpolate the second
+zero in \eqref{eq:inc} over the rows to extract $P_T(r)$.
+The quotient has caps $(m-n,m-n)$ and vanishes on the diagonal at
+$2m+1>2(m-n)$ rows. Divide by $r+Y$. For $m=n$ this forces zero.
+When $n>m$, $D_L$ is independent of $Y$. Interpolate the first zero
+over the columns to extract $P_S(r)$. The quotient has caps
+$(n-m-1,n-m)$ and its diagonal has degree at most $2(n-m)-1<2n$.
+The second zero gives divisibility by $r+X$, forcing zero for $n=m+1$.
+Both zero cases contradict $D_L\ne0$.
+\end{proof}
+
+\section{The grid equations}\label{sec:grid}
+Fix $m,n\ge2$, $1\le L<\min(m,n)$, and an abstract pairing on
+$K_{2m+1,2n}$. Use independent column nodes $u_i$ and row nodes $s_p$
+over $\FF_2$, with weights $b_i,C_p$. Write $K_0=\FF_2((u_i)_i,(s_p)_p)$
+for the rational function field. A superscript $t$ exchanges the two slots
+of a polynomial $W(u,s;v,Y)$. Sample it with weights
+$b_i C_p b_j C_q$ at $(u_i,s_p;u_j,s_q)$. Let $R[W]$ denote contraction
+of this array against $R(pi,qj)$.
+Choose paths $P_w$ from one root to the vertices and let
+$\phi_w(f)=R(P_w,f)$. Use nodes also as vertex names. Put
+\begin{align*}
+ R_{\rm col,i}(A)&=\sum_{p\ne q}C_p C_q R(pi,qi)A(s_p,s_q),\\
+ R_{\rm row,p}(B)&=\sum_{i\ne j}b_i b_j R(pi,pj)B(u_i,u_j),\\
+ \HH(A)&=\sum_{p,j,q} C_p b_j C_q\phi_{s_p}(qj) A(s_p,u_j,s_q),\\
+ \VV(B)&=\sum_{i,j,q} b_i b_j C_q\phi_{u_i}(qj) B(u_i,u_j,s_q),\\
+ \FR(W)&=\HH\left(\sum_i b_i W(u_i,s;v,Y)\right)
+        +\VV\left(\sum_p C_p W(u,s_p;v,Y)\right).
+\end{align*}
+We call the $\HH$ and $\VV$ terms the horizontal and vertical parts,
+respectively. In $\HH$ the sum over the first column takes a column
+moment, and in $\VV$ the sum over the first row takes a row moment.
+Thus $\FR$ pairs a lift of the first boundary with the second chain.
+Equivalently the coefficient in the sum over $i,p,j,q$, besides the
+four weights, is $\phi_{u_i}(qj)+\phi_{s_p}(qj)$.
+For arrays already weighted we denote the same operation by $\Phi$.
+A slot with degrees at most $(2n-2,2m-1)$ is cyclic, by the interpolation
+moments along the two axes. If each monomial has a cyclic slot then
+\begin{equation}\label{eq:cyclic}
+ R[W]=\FR(W)+\FR(W^t).
+\end{equation}
+Indeed, if the second slot is cyclic the lift of the first differs from
+the first by a cycle and the transposed boundary is zero. With the first
+cyclic, transpose by \eqref{eq:pair}. This also proves independence
+from the choice of root and paths for each such functional.
+For a monomial $u^fs^e v^gY^h$ consider the four sums
+$(f+g,e+h,f+h,e+g)$, where $h$ in a monomial is an exponent.
+It suffices that these sums be strictly below
+$(4n-2,4m,2m+2n-1,2m+2n-1)$ componentwise. A violation of one cyclic
+cap in each slot would reach one of the four thresholds.
+
+\subsection{The pole space}
+Use sums of a monomial and its exchange with $(f,e)\ne(g,h)$.
+This is equivalent to symmetry and vanishing on $(u,s;u,s)$, since
+fixed monomials there are distinct squares. We call such a polynomial
+alternating. Impose the following support restrictions in both slots
+and jointly.
+\begin{equation}\label{eq:support}
+\begin{aligned}
+ f&\le\min(n+L-1,2n-2,m+n-3),\\
+ e&\le\min(m+L-1,2m-2,m+n-3),\qquad 1-n\le e-f\le m-1,\\
+ f+g&\le2n-2,\qquad e+h\le2m-2,\qquad f+h,e+g\le m+n-3 .
+\end{aligned}
+\end{equation}
+Define $\Pole_L(R)$ to be the simultaneous kernel over $K_0$ in this
+space of the following equations on $J$.
+\begin{itemize}
+\item $C(R)$ requires $J(u_i,s_p;u_j,s_q)=0$ whenever
+$p\ne q$, $i\ne j$ and $R(pi,qj)=1$.
+\item For every tier $0\le c\le L$ require
+\begin{equation}\label{eq:tests}
+\begin{aligned}
+ \FR\big((u+v)(s+Y)J u^rv^t s^aY^b\big)&=0,\\
+ 0\le (r,t,a,b)&\le (n-1-c,n-1+c,m-c,m+c).
+\end{aligned}
+\end{equation}
+\end{itemize}
+Bounds on tuples are componentwise. The four sums for the tested
+polynomial are at most $(4n-3,4m-1,2m+2n-2,2m+2n-2)$, so the choice
+of paths is immaterial. All tiers act on the same polynomial.
+
+\subsection{A local test for symmetric polynomials}\label{sec:detector}
+On a list of $N\ge1$ independent nodes $x_i$ with weights $w_i$ use
+the derivation $\partial_j x_i=w_i x_i^j$ on the rational function
+field, fixing all other independent generators. This convention also
+applies with extra independent parameters. For $0\le j\le N$,
+\begin{equation}\label{eq:weightder}
+ \partial_j w_i=(j\bmod2)\,w_i^2x_i^{j-1}+[j=N]w_i ,
+\end{equation}
+with the first term omitted at zero. Indeed for $P(X)=\prod_i(X+x_i)$
+we have $\partial_j P=X^j+[j=N]P$ by interpolation at the nodes and
+the leading coefficient. Differentiate in $X$ and use $P''=0$ in
+$w_i=1/P'(x_i)$. Every derivation kills all squares, including those
+with node-dependent coefficients.
+
+Write $R_T(A)=\sum_{i\ne j} w_iw_j T_{ij}A(x_i,x_j)$ for a binary
+tournament $T$ (complementary off-diagonal entries). In this subsection
+the variables are $x,y$. For $N=2d$ or $2d+1$, $d\ge1$,
+\begin{equation}\label{eq:ordered}
+ \partial_{2l+1}\partial_{2k} R_T(x U^2)
+       = R_T(x^k y^l U)^2,\qquad 0\le k\le d,\quad 0\le l<d .
+\end{equation}
+In the first derivative the endpoint terms from the two weights cancel.
+The result per ordered pair has factor $w_i^2 x_i^{2k} w_j$. The second
+derivative acts only on $w_j$, and each bit equals its square.
+The weight calculation works also for $i=j$. For symmetric $U$ of total
+degree at most $2d-2$, complementation gives
+\begin{equation}\label{eq:diag}
+ R_T((x+y)U^2)=\sum_i x_i w_i^2 U(x_i,x_i)^2.
+\end{equation}
+The left side equals the off-diagonal double moment of $xU^2$.
+The complete moment is zero by total degree $4d-3<2(N-1)$.
+If the right side vanishes, ordinary derivatives in each $x_i$ isolate
+the squared factors and interpolation gives $U(x,x)=0$.
+
+\begin{lemma}[Symmetric detector]\label{lem:detector}
+Let $0\le t\le2d-2$ and $\lceil t/2\rceil\le M\le t$, with $N=2d$
+or $2d+1$. In the space of polynomials of total degree at most $t$
+and separate degrees at most $M$, suppose $U$ is symmetric and
+$R_T((x+y)UQ)=0$ for every $Q$ in that space. Then $U=0$.
+In particular this applies on a square of separate caps $M\le d-1$
+by taking $t=2M$.
+\end{lemma}
+\begin{proof}
+Take $Q=U$ and apply \eqref{eq:diag}. Thus $U=(x+y)U_1$, which
+already forces zero for $M=0$. For $M\ge1$, the quotient is symmetric,
+with separate caps $M'=M-1$ and total cap $t'=\min(t-1,2M')$.
+The allowed test $xU_1$ gives $R_T(xU^2)=0$. By \eqref{eq:ordered},
+$R_T((x+y)U_1 Q)=0$ on the square of caps $d-1$. For any $Q$ of
+caps $t',M'$ write $Q(x,x)=\sum_j a_j x^j$ and put
+$Q_0=\sum_j a_j x^{\lceil j/2\rceil}y^{\lfloor j/2\rfloor}$.
+It lies in that square since $t'\le2d-3$, and has caps $t',M'$.
+Now $Q+Q_0=(x+y)Q_1$ with $Q_1$ an allowed original test.
+The missing value is therefore $R_T((x+y)UQ_1)=0$.
+Since $M'\le t'\le2M'$, induction proves the result.
+\end{proof}
+
+\subsection{Extraction in either direction}
+\begin{lemma}\label{lem:extract}
+An obstruction as in \S\ref{sec:orders} gives a nonzero member of
+$\Pole_L(R)$ after extension by the center labels, by inversion of
+either the columns or the rows. In particular the kernel over $K_0$
+is nonzero. The two inversions need not give the same member.
+\end{lemma}
+\begin{proof}
+Use a fresh parameter $\delta$. In the column case set
+$\hat t_i=1/(\delta u_i)$ and $\hat s_p=s_p$. In the row case set
+$\hat t_i=u_i$ and $\hat s_p=1/(\delta s_p)$. Both substitutions
+are embeddings by rational inversion. Put $A=1+\delta us$,
+$A'=1+\delta vY$. The normalized polynomials in the two cases are
+\begin{align*}
+ V_\delta&=\delta^\mu u^n v^n A^L(A')^L
+  \Ucal(1/(\delta u),s;1/(\delta v),Y),\\
+ V_\delta&=\delta^\mu s^m Y^m A^L(A')^L
+  \Ucal(u,1/(\delta s);v,1/(\delta Y)).
+\end{align*}
+The normalization $\mu$ is chosen separately in each case.
+
+For column inversion, use $w=y/x$ and $d_j=j-M_j$ to change the
+basis of the full tensor to
+\[
+ \widetilde G_{jc}=x^jw^{M_j-c}(1+w)^c
+ =\sum_{r=0}^{b_j^*-c}\binom{b_j^*-c}{r}G_{j,c+r}.
+\]
+The identity follows by expanding $w^{b_j^*-c}=(1+(1+w))^{b_j^*-c}$.
+Both the unit triangular change and its inverse only raise the signed
+index, preserving $c,c'\ge-L$ and $c+c'\ge\Delta$.
+For row inversion retain the original basis. The first-slot factors are
+\[
+\begin{array}{ll}
+\text{columns} & \delta^{-d_j-c}u^{n-d_j-c}s^{M_j-c} A^{L+c},\\
+\text{rows} & \delta^{-\ell_j-c}u^{\min(j,n)-c}s^{m-\ell_j-c} A^{L+c}.
+\end{array}
+\]
+The polynomial exponents are nonnegative by the index bounds. The
+scalar exponent of $\delta$ may be negative. For each ordered pair
+add the two scalar exponents to the valuation of its coefficient in
+the chosen basis, including all node substitutions. Take $\mu$ to be
+the negative minimum over nonzero coefficients. In the initial
+monomial $u^{f_0}s^{e_0}$, the difference $e_0-f_0$ equals $j-n$ in
+the first case and $m-j$ in the second. This recovers $j$, then $c$.
+Thus no minimizing pairs cancel. The polynomial is regular and
+$V=[\delta^0]V_\delta\ne0$. No particular coefficient is required
+to attain its degree cap.
+
+In either case $f_0\le n-c$, $e_0\le m-c$. Hence $V$ has separate
+caps $n+L,m+L$ per slot and four sum caps $2n-1,2m-1,m+n-1,m+n-1$.
+It retains all adjacency, diagonal and crossing zeros by substitution
+and reduction. At a shared sampled row interpolate both column variables
+on $2n$ nodes, then the common row of degree at most $2m-1$.
+At a shared sampled column interpolate both row variables on $2m+1$
+nodes, then the common column of degree at most $2n-1$.
+This uses $L<\min(m,n)$. The factors are coprime, so
+\[
+ V=(u+v)(s+Y)J,\qquad J\ne0 .
+\]
+The quotient is symmetric. Both factors are nonzero on disjoint
+crossings, giving $C(R)$. Highest and lowest parts for any integer
+monomial weight multiply in the polynomial domain. Subtract $(1,1,2,2)$
+from the four sum caps and one from each separate cap. For $e-f$
+the range in $V$ is contained in $[-n,m]$ and the product of differences
+has extremes $-1,1$. Nonnegativity and slot exchange now give
+\eqref{eq:support}.
+
+\paragraph{Restoration of the omitted terms.}
+Take a tuple in \eqref{eq:tests}, writing $c_0$ for its tier and $c$
+for a basis index. In \eqref{eq:trunc} use
+\[
+\begin{array}{lll}
+ &P_1&P_2\\
+\text{columns}&x^{n-1-r}y^a&X^{n-1+c_0-t}Y^b\\
+\text{rows}&x^{r+c_0}y^{m-a-c_0}&X^tY^{m+c_0-b}.
+\end{array}
+\]
+The test bounds give the required caps. Truncate in the original
+basis. Since every retained second slot is cyclic, the contraction
+is unchanged on lifting the first boundary. Now restore the omitted
+terms \emph{in the lifted equation}. For $c\ge1-c_0$ their first
+factors before weights are, respectively,
+\begin{align*}
+ &x^{j-\ell_j-c+n-1-r-c_0}y^{\ell_j+a}(x+y)^{c+c_0-1},\\
+ &x^{j-\ell_j-c+r}y^{\ell_j+m-a-c_0}(x+y)^{c+c_0-1}.
+\end{align*}
+All exponents are nonnegative and both lines have caps $2n-2,2m-1$
+since $j-\ell_j\le n$, $\ell_j+c\le m$, $r\le n-1-c_0$ and $a\le m-c_0$.
+Thus these terms have zero first boundary. The weighted full array
+$W_*$ satisfies $\Phi(W_*)=0$.
+
+Put $\Pi$ equal to the product of the new nodes on the inverted list.
+The changed weights are $\hat b_i=\delta^{2n-1}\Pi b_i u_i^{2n-2}$ for
+columns, $\hat C_p=\delta^{2m}\Pi C_p s_p^{2m-1}$ for rows, by direct
+inversion of the differences. Write $[W]$ for product-weight sampling on
+the new grid. Substitution gives
+\[
+ \delta^\mu W_*=\delta^\kappa\Pi^2
+ [V_\delta u^r v^t s^aY^b A^{c_0-1-L}(A')^{-c_0-1-L}],
+\]
+where $\kappa=2n+2+r+t$ for columns and $2m+2+a+b$ for rows.
+Indeed removing the first chart factor gives the scalar powers
+$2n-1-(n-1-r-c_0)-(c_0-1)=n+1+r$ and
+$2m-(m-a-c_0)-(c_0-1)=m+1+a$, respectively. In the second slot
+they are $2n-1-(n-1+c_0-t)+c_0+1=n+1+t$ and
+$2m-(m+c_0-b)+c_0+1=m+1+b$. Apply $\Phi$, cancel the nonzero
+scalar in the series field and take the constant term of the regular
+bracket. This proves \eqref{eq:tests} for the same $J$ in every tier.
+
+\paragraph{Alternation.}
+Use \eqref{eq:cyclic} on
+$(s+Y)Ju^pv^qs^kY^k$, $k<m$, $q<n$, $p=q$ or $q+1$.
+Its four sums are at most $4n-3,4m-3,2m+2n-3,2m+2n-4$.
+The two path terms cancel for $p=q$. For $p=q+1$ they sum to the
+tier-zero test with multiplier $u^qv^q s^kY^k$. Equal rows and
+$C(R)$ leave only common columns on the left. With
+$K_i=J(u_i,s;u_i,Y)$ this gives
+\[
+ \sum_i b_i^2u_i^{p+q}R_{\rm col,i}((s+Y)K_i s^kY^k)=0.
+\]
+Invert the Vandermonde matrix for $p+q=0,\ldots,2n-1$.
+Paired multipliers $s^kY^l+s^lY^k$ for $k+l\le2m-2$ also give
+zero locally by complementation, as the unrestricted double moment
+has total degree at most $4m-3<4m$ and zero diagonal.
+These multipliers and the equal powers span all symmetric tests of
+total degree at most $2m-2$, including $K_i$. By \eqref{eq:diag},
+$K_i(s,s)=0$. Interpolate in the common column of degree at most
+$2n-2$ to conclude $J(u,s;u,s)=0$.
+
+The matrix of all the equations in the alternating basis has entries
+in $K_0$. Its rank is unchanged by adjoining the center labels, by
+minors. This proves the last kernel assertion without specializing a
+chosen vector.
+\end{proof}
+
+\section{Trace identities and repeated division}\label{sec:traces}
+Use $m,n\ge2$ and $1\le L<\min(m,n)$. All arguments on the node field
+also work with additional independent parameters. The \emph{enlarged
+kernel} keeps the alternating basis, $C(R)$, \eqref{eq:tests} and all
+of \eqref{eq:support} except the bounds on $e-f,h-g$.
+Both mixed sums still have cap $m+n-3$. Write
+\[
+ H=[s^{m+1}]J,\quad B=[s^m]J,\quad G=[u^{n+1}]J,\quad D=[u^n]J,
+ \qquad \sigma=\sum_p s_p,\quad \tau=\sum_i u_i .
+\]
+Here $H$ without a triple denotes a coefficient. We call the coefficient
+of a specified power in one variable a \emph{strip}, a polynomial in the
+other variables. A trace means the polynomial
+obtained by fixing both column variables at the same node, or both row
+variables at the same node. Set
+\[
+\begin{array}{ll}
+ K_i=J(u_i,s;u_i,Y), & W_i(k,l)=R_{\rm col,i}(s^kY^l K_i),\\
+ L_a=J(u,s_a;v,s_a),& Z_a(p,q)=R_{\rm row,a}(u^p v^q L_a).
+\end{array}
+\]
+The next identities express local tests through path sums. Their hypotheses
+for a quotient matter because division need not preserve the original equations.
+
+\begin{lemma}[Trace identities]\label{lem:traces}
+For an element of the enlarged kernel,
+\begin{equation}
+ \sum_i b_i^2 u_i^{p+q} W_i(k,l)
+ = \mathcal F_R(Ju^pv^q(s^kY^l+s^lY^k)),
+ \quad p\le n,\quad q<n,\quad k\le m,\quad l<m. \label{eq:col}
+\end{equation}
+\begin{equation}
+ \sum_a C_a^2 s_a^{k+l} Z_a(p,q)
+ =\mathcal F_R(Js^kY^l(u^pv^q+u^qv^p)),
+ \quad k,l\le m,\quad p\le n,\quad q<n. \label{eq:row}
+\end{equation}
+
+Each identity also holds for a symmetric polynomial $J$ with the enlarged
+degree caps, crossing zeros $C(R)$, alternating traces on the indicated axis,
+and a polynomial $N$ on its support such that
+\[
+ N+N^t=J,\qquad \mathcal F_R((u+v)(s+Y)JN)=0.
+\]
+We call $N$ a half of $J$ with the required path equation.
+\end{lemma}
+\begin{proof}
+Initially alternation holds on both axes. Choose one monomial of each
+exchanged pair for $N$. Set $\xi_1=\max(f-(n-1),e-m)$ and $\xi_2=\max(g-(n-1),h-m)$.
+The four sum bounds give $\xi_1+\xi_2\le0$. Orient with $\xi_1\le\xi_2$
+and use tier $c=\max(0,\xi_2)\le L$. Then $\xi_1\le-c,\xi_2\le c$,
+so the selected monomial fits \eqref{eq:tests}. In particular at
+$(m,n,L)=(5,4,3)$ a second column power six uses tier three.
+
+Apply the cyclic-slot identity to $v(s+Y)JN$ with degree sums bounded by
+$4n-3,4m-3,2n+2m-4,2n+2m-4$. On the path side add the term from the transposed polynomial.
+The resulting sum is $\mathcal F_R(u(s+Y)J^2)+\mathcal F_R((u+v)(s+Y)JN)$ since $N^t=J+N$.
+The second term vanishes by the half condition. On the pairing side $C(R)$ and the row
+difference leave common columns. There, writing $N_i=N(u_i,s;u_i,Y)$, the polynomial $N_i+s
+K_i/(s+Y)$ is symmetric. Its contribution multiplied by $(s+Y)K_i$ vanishes by
+complementation, since the diagonal of $K_i$ is zero and the unrestricted moment with factor
+$s$ has total degree at most $4m-3$. This gives
+\begin{equation}
+ \sum_i b_i^2 u_i R_{\rm col,i}(s K_i^2)=\mathcal F_R(u(s+Y)J^2). \label{eq:col2}
+\end{equation}
+Apply the row and column forms of the ordered derivative pair of \eqref{eq:ordered}, using
+$k,l$ and $p,q$ respectively. On each list $w_iw_jx_i$ becomes $(w_i w_j x_i^k x_j^l)^2$
+with the corresponding powers, also for equal indices. At column exponent $2p=2n$ the two
+weight corrections cancel in the first derivative. Specifically the even derivative on
+$C_iC_j(s_i+s_j)$ gives $C_i^2C_j s_i^{2k}+C_i C_j^2 s_j^{2k}$.
+The odd derivative acts on the unsquared weight in each term. Thus the
+row difference gives the two orders. Take square roots to get \eqref{eq:col}.
+
+For \eqref{eq:row} use $Y(u+v)JN$. The four sums are bounded by
+$4n-3,4m-3,2n+2m-4,2n+2m-4$. The path terms combine into
+$\mathcal F_R(s(u+v)J^2)$ plus the zero half equation. Only common rows
+contribute to the pairing. There $N(u,s_a;v,s_a)+uL_a/(u+v)$ is symmetric,
+and the unrestricted moment in the same complementation has total degree
+at most $4n-3<2(2n-1)$. Thus
+\[
+ \sum_a C_a^2 s_a R_{\rm row,a}(uL_a^2)=\mathcal F_R(s(u+v)J^2).
+\]
+Apply the odd derivative \emph{first} on the rows to include $l=m$.
+On $C_i C_j s_i$ it gives $C_i C_j^2 s_i s_j^{2l}$, since the two endpoint
+corrections cancel. The even derivative gives the required square.
+Use the even derivative first on the columns as in \eqref{eq:col}.
+This proves \eqref{eq:row}.
+\end{proof}
+
+\subsection{Descent in the column variables}\label{sec:descent}
+
+\begin{lemma}\label{lem:inject}
+At order one the enlarged kernel is zero. At order two the map
+$J\mapsto H$ on the enlarged kernel is injective.
+\end{lemma}
+\begin{proof}
+Let $L=1$ or $2$. In the latter case assume $H=0$.
+In both cases the separate row caps are $m$ and the column caps are
+$n-1+L$. Use $J_a=J/(u+v)^a$ whenever polynomial. At stage $a$ the
+letters $K_i,W_i$ refer to $J_a$. The column caps, column sum cap and both
+mixed caps decrease by $a$ by additivity of maximal monomial weights. The separate row caps
+are $m$ and the row sum cap stays $2m-2$. Symmetry and crossing zeros persist. Put
+\[
+ F_a(p,q,c,d)=\mathcal F_R((s+Y)J_a u^pv^q s^c Y^d).
+\]
+This vanishes for $p\le n,p+q\le2n-1,c,d\le m-2$. Shift $(p,q)$ to $(p-1,q+1)$ until $p\le
+n-1-L+a$, when the first slot is cyclic. Each difference at stage zero is \eqref{eq:tests}
+at tier $n-p$ with column powers $p-1,q$. Indeed $0\le n-p\le L$,
+$q\le2n-1-p$, and $c,d\le m-2\le m-(n-p)$. At a later stage it is $F_{a-1}(p-1,q,c,d)=0$ inductively.
+
+At stage zero the traces are alternating and \eqref{eq:col} holds by
+Lemma~\ref{lem:traces}. Whenever both properties hold, divide the row difference in \eqref{eq:col} for $k,l<m$ by
+$s+Y$. Both quotient degrees are at most $m-2$. The vanishing just proved and Vandermonde
+inversion on $p+q=0,\ldots,2n-1$ give every $W_i(k,l)=0$ for $k,l<m$. Apply
+Lemma~\ref{lem:detector} to $K_i/(s+Y)$ at this stage. Interpolation in the common column
+variable of degree $\le2n-2$ now gives $(u+v)\mid J_a$. Equation \eqref{eq:col} at
+$k=m,l=m-1$ also gives $F_a(p,q,m-1,m-1)=0$ for $p\le n,q<n$.
+
+To establish \eqref{eq:col} at stage $a+1$, first apply the cyclic-slot identity to
+$(s+Y)J_{a+1}u^pv^q s^kY^k$, $k<m,p=q$ or $q+1$, $q<n$. Its four sums are at most
+$4n-4,4m-3,2n+2m-4,2n+2m-4$. The path side is zero by equality or $F_a(q,q,k,k)=0$.
+Crossings and Vandermonde inversion give the diagonal multiplier tests through $k=m-1$
+against $(s+Y)K_i$ at the new stage. Symmetric off-diagonal pairs of total degree at most
+$2m-2$ also give zero by complementation, since their diagonal is zero and the unrestricted
+moment with factor $s$ vanishes. Take multiplier $K_i$ and use \eqref{eq:diag} to prove
+alternation. Interpolating the common column variable then excludes fixed slots. For a half
+one needs only $F_a(f,g,e,h)=0$ on one orientation. Both column powers are now at most $n$.
+For $e,h\le m-2$ use transport, and for $e=h=m-1$ use the extra equation (the retained mixed
+cap $e+g\le m+n-4-a$ at stage $a+1$ gives $g\le n-3-a<n$ in this orientation). Otherwise put
+$h\ge m-1$ second and $e\le m-2$ first. The mixed cap gives $f\le n-3-a$, so the first slot
+has column degree at most $2n-2$ and row degree at most $2m-1$. This completes the
+induction. The column sum cap eventually becomes negative, as required.
+\end{proof}
+
+\subsection{Descent in the row variables}\label{sec:rowdown}
+\begin{lemma}\label{lem:rowdown}
+At order two, $m,n\ge3$, an enlarged member with $G=D=0$ is zero.
+\end{lemma}
+\begin{proof}
+Here both column powers are at most $n-1$. At stage $i$ put
+$J_i=J/(s+Y)^i$ when polynomial, take $L_a,Z_a$ for $J_i$ and write
+\[
+ E_i(p,q,k,l)=\FR((u+v)J_i u^p v^q s^kY^l).
+\]
+The individual row caps, row sum cap and mixed caps are now
+$m+1-i,2m-2-i,m+n-3-i$. Crossing zeros persist.
+First we show $E_i=0$ for $p,q\le n-2$, $k,l\le m$. For
+$k\le m-2+i$ the first slot is cyclic. Otherwise shift
+$(k,l)$ to $(k-1,l+1)$. At stage zero the differences use
+\eqref{eq:tests} with row powers $k-1,l$, tier zero when $k=m$
+and tier one when $k=m-1$ (then $l\le m+1$).
+At stage one only $k=m$ needs a shift, whose difference is
+$E_0(p,q,m-1,l)=0$. No later stage needs a shift.
+
+Now suppose \eqref{eq:row} holds at this stage, as it does initially.
+For $p,q\le n-1$ the quotient of the column difference by $u+v$
+has separate caps $n-2$, so the preceding tests apply. Invert all
+$2m+1$ moments $k+l$ to get zero local tests through $n-1$ in
+each variable. The trace is alternating, and Lemma~\ref{lem:detector}
+on its quotient by $u+v$ forces it to vanish. Interpolation in the
+common row variable gives $(s+Y)\mid J_i$. Equation~\eqref{eq:row}
+at $p=n,q=n-1$ also gives $E_i(n-1,n-1,k,l)=0$ for $k,l\le m$.
+
+For the next stage apply \eqref{eq:cyclic} to
+$(u+v)J_{i+1}u^p v^p s^kY^l$, $p\le n-1$, $k=l$ or $l+1$,
+$k,l\le m$. The four sums are at most $4n-3,4m-3,2m+2n-4,2m+2n-4$.
+The path terms sum to zero by symmetry or $E_i(p,p,l,l)=0$.
+The crossing equations leave common rows. Vandermonde inversion gives
+the diagonal multiplier tests through $p=n-1$ against $u+v$ times
+each new trace. Paired powers of sum at most $2n-2$ give zero by
+complementation and total degree at most $4n-3$. Use the trace itself
+as multiplier and apply \eqref{eq:diag} to obtain alternation.
+Interpolation excludes fixed monomials. For a half, both row powers
+are now at most $m$. We need $E_i(f,g,e,h)=0$ in one orientation.
+For $f,g\le n-2$ or $f=g=n-1$ this was proved above. Otherwise put
+$g=n-1$ second. Then $e\le m-3-i$ by the mixed bound, so the first
+slot is cyclic. Lemma~\ref{lem:traces} gives \eqref{eq:row} again.
+Iteration makes the row sum cap negative.
+\end{proof}
+
+\subsection{The boundary cases}
+\begin{proposition}\label{prop:small}
+For the obstruction of \S\ref{sec:orders}, order one is impossible.
+Order two is impossible if $m=3$ or $n=3$.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:extract}. At order one the separate row caps
+are $m$, so Lemma~\ref{lem:inject} suffices. At order two we have
+$m,n\ge3$. For $n=3$ the mixed sum caps give row caps $m$, and
+Lemma~\ref{lem:inject} again applies. For $m=3$, $n=4$ use
+Lemma~\ref{lem:inc}. It remains to handle $m=3$, $n\ge5$.
+
+Use the row inversion and keep the center labels as independent
+parameters. Here $G=0$ by the mixed cap $n$. Furthermore
+$D=[u^n]J$ is independent of $Y$ by that cap, has $v$-degree at most
+$n-2$, and is divisible by $s$ by $e-f\ge1-n$.
+We need $\deg_s D\le3$. To see this, let $E$ be the factor from
+Lemma~\ref{lem:inc} and include in $E$ the same scaling $\delta^\mu$
+as in $V_\delta$. Substituting $s=1/(\delta u)$ kills all first factors
+with signed index greater than $-2$ and gives $\delta^{-3}u^{j-3}$
+at $-2$. Using $P_S(u)=\delta^{-7}(\prod_p s_p)^{-1}
+\prod_p(1+\delta u s_p)$ with $s_p$ now the inverted nodes yields
+\[
+ (\delta u)^5 V_\delta(u,1/(\delta u);v,Y)
+ =\frac{\delta^{-8}u^2 (u+v) E(u,v)}{\prod_p s_p}
+ (1+\delta vY)^5\prod_p(1+\delta u s_p).
+\]
+Here the other slot contributes
+$Y^3(1+\delta vY)^2(v+1/(\delta Y))^3=\delta^{-3}(1+\delta vY)^5$.
+The left side is regular by its pre-substitution $s$ cap five.
+Its reduction is $(u+v)[s^4]J$. The factors with constant term one
+are units. Thus $E$ has valuation at least eight, and $[s^4]J$
+has $u$-degree at most $2+(n-5)=n-3$. This proves the desired bound.
+Write $D=sP(s,v)$ with degrees at most $2,n-2$.
+
+We give the first row division explicitly. For $p,q\le n-2$,
+\eqref{eq:row} has zero right side. Indeed, divide the column
+difference by $u+v$, leaving powers at most $n-3$. In each resulting
+$E_0$ shift the first row exponent down to one by tiers zero and one
+at $k=3,2$, respectively, with the second exponent at most four before
+the latter shift. The first slot is then cyclic, since its degrees
+are at most $1+n+n-3=2n-2$ and $4+1=5$. Hence
+$Z_a(p,q)=0$ through $n-2$ on each row by inversion of the seven
+moments. Also $Z_a(p,p)=0$ through $n-1$ by \eqref{eq:row}.
+Put $h_a=L_a/(u+v)$. This symmetric polynomial has total degree
+at most $2n-3$. Its paired monomials give zero against $L_a$ by
+complementation, zero diagonal and total degree at most $4n-5$.
+The diagonal monomials use the equal-power tests. Thus
+$R_{\rm row,a}((u+v)h_a^2)=0$, and \eqref{eq:diag} gives
+$h_a=(u+v)Q_a$ with separate caps $n-2$.
+
+In the multiplier $uQ_a$ against $L_a$ only the first power $n-1$
+can contribute. Its coefficient is $[u^n]L_a=D(s_a,v)=s_aP(s_a,v)$.
+Lift the monomials $s^k v^q$ of $P$ to \eqref{eq:row} with $p=n-1,l=0$.
+The first row moment in the path sum vanishes except possibly at $k=2$, when it
+extracts $H=[s^4]J$. We check this term before summing.
+For $k=2$ its contribution is
+$\VV(H(u,v)(u^{n-1}v^q+u^qv^{n-1}))$.
+In fact for $i\le n$, $j\le n+1$,
+\begin{equation}\label{eq:sevenmoment}
+ \VV((u+v)H(u,v)u^i v^j)=0 .
+\end{equation}
+To prove this apply \eqref{eq:terminal} with $\alpha=r^{2+i}$
+and test $Q=X^jY^5$, within the caps $n+2,n+1,5$.
+The row terminals vanish and $\lambda_t P_S(t)=\hat b_t$
+on columns. Lift from the fixed root. Under row inversion
+$\hat C_p\hat s_p^5=\delta(\prod s_p) C_p$ and
+$u^2 E(u,v)=\delta^8(\prod s_p)H(u,v)+O(\delta^9)$
+by the preceding identity. Divide by $\delta^9(\prod s_p)^2$
+and reduce to obtain \eqref{eq:sevenmoment}. The difference
+in the possible extra term divided by $u+v$ has caps $n-2$,
+so the term vanishes.
+
+The first column moment comes only from power $n-1$, giving $D$.
+The multiplier $uQ_a$ against $L_a$ gave $R_{\rm row,a}(u h_a^2)$,
+whereas the lifted coefficient is $P(s_a,v)=s_a^{-1}[u^n]L_a$.
+The sum of the lifted equations therefore reads
+\[
+ \sum_a C_a^2s_a^{-1} R_{\rm row,a}(u h_a^2)
+    =\HH(sP(s,v)^2).
+\]
+Apply the column derivatives in \eqref{eq:ordered} through $n-2$
+in both powers. The even derivative kills the single column weight
+on the right, and kills every square. On the left only squares of
+the local responses remain with coefficients $C_a^2s_a^{-1}$.
+Differentiate in each $s_a$ to separate them, since
+$(s_a^{-1})'=s_a^{-2}\ne0$. Lemma~\ref{lem:detector} on $Q_a$
+gives $L_a=0$ for every row. The common-row degree is at most four,
+so $s+Y$ divides $J$. Since $D$ is independent of $Y$, it is zero.
+Lemma~\ref{lem:rowdown} now gives the contradiction.
+\end{proof}
+
+\section{The cubic pole on eleven rows and eight columns}\label{sec:cubic}
+
+We first give the linear algebra needed after one division. Vector
+valuations below are the minimum of coordinate valuations, with zero
+assigned valuation $+\infty$.
+
+\begin{lemma}\label{lem:nodes}
+Let $s_0,\ldots,s_{N-1}$ be independent over a field $K$, $N\ge3$,
+and let $\Phi_i:V\to W$ be injective linear maps of finite dimensional
+spaces over $K$. Extend scalars to $K(s_0,\ldots,s_{N-1})$.
+If
+\[
+ \Phi_i(w_i)=\sigma_0+s_i\sigma_1,\qquad
+ \sum_i s_i^r w_i=0\quad(0\le r\le2),
+\]
+then all $w_i,\sigma_0,\sigma_1$ are zero.
+\end{lemma}
+\begin{proof}
+At $\theta=1/s_0$ each map preserves valuations, since it takes a nonzero
+initial coefficient to a nonzero coefficient. If all images are the same
+nonzero vector of order $b$, the term $s_0 w_0$ in the first moment
+has order $b-1$ and all others have order at least $b$. This is
+impossible. This constant-image argument works for any list of at least
+two nodes, using the first moment only.
+
+Suppose $\sigma_1\ne0$, and put $b=\val_\theta\sigma_1$ and
+$A=\Phi_0(w_0)$. For $i>0$ the images equal
+$A+(s_i-s_0)\sigma_1$ and have order at least
+$\min(\val_\theta A,b-1)$. The second moment gives
+$\val_\theta A\ge2+\min(\val_\theta A,b-1)$, so $\val_\theta A\ge b+1$.
+At order $b-1$ the remaining images all have the same nonzero
+coefficient $-[\theta^b]\sigma_1$. The corresponding coefficients of
+$w_i$, $i>0$, have zero first moment, since $s_0w_0$ has order at
+least $b$. This contradicts the constant-image argument on the remaining
+independent nodes.
+\end{proof}
+
+\begin{proposition}\label{prop:cubic}
+An obstruction as in \S\ref{sec:orders} with $(m,n)=(5,4)$ cannot
+have $L=3$.
+\end{proposition}
+
+\subsection{What incidence gives on the rows}
+Assume such an obstruction exists. Then $h\ge3$ and $\Delta=1$ by
+\eqref{eq:gap}. Lemma~\ref{lem:inc} gives
+$D_3=P_T(r)(r+Y)F$ with $F$ a nonzero scalar. Choose a column as root,
+indexed by zero, and use the direct edges to rows as paths.
+First use the original lists in \eqref{eq:terminal}. The vector to be
+lifted is supported on rows and there equals
+$\hat C_p\alpha(\hat s_p)(\hat s_p+Y)F$. Its degree before the weight
+is at most nine, so the root star lifts it. Take
+$Q(X,Y)=q(X)\gamma(Y)$ of caps $(6,8)$, with $\deg\alpha\le8$.
+The seven weighted powers $0$ through $6$ on the eight columns
+have rank seven and kill the constant list. Thus the inner sum
+over the two rows is independent of the target column. Thus for each
+column $j$, with $\Delta_{pq}^{j}=R(p0,q0)+R(p0,qj)$ off the diagonal,
+\[
+ \sum_{p\ne q}\hat C_p\hat C_q(\hat s_p+\hat s_q)
+       \alpha(\hat s_p)\gamma(\hat s_q)\Delta_{pq}^{j}=0.
+\]
+
+We claim $\Delta_{pq}^{j}=f_p(j)+g_q(j)$ off the diagonal, with
+binary entries. Restrict to two disjoint triples by taking $\alpha,\gamma$
+to be the products of the eight linear factors on the respective
+complements. The weights become the three-node weights. Source and
+target terms contribute zero by the first two moments, so subtract
+such terms to make the last row and column zero on this rectangle.
+Call the triples $x_1,x_2,x_3$ and $y_1,y_2,y_3$. Clearing their
+Vandermonde products gives a polynomial identity
+\[
+ \sum_{i,k=1}^2 c_{ik}(x_{3-i}+x_3)(y_{3-k}+y_3)(x_i+y_k)=0 .
+\]
+For each $i,k$ set $x_3=x_i$, $y_3=y_k$. Only its own term remains,
+with nonzero polynomial factor. Thus every $c_{ik}=0$.
+To pass to all entries, subtract source and target terms making
+the entries in row $0$ and column $0$ vanish off their shared diagonal.
+For any other row, compare it and the zero row on any two columns
+outside those two indices. They extend to disjoint triples, so the
+other row is constant there. Comparing any two rows outside zero
+on column zero and a common outside column shows that these constants
+agree. The remaining array, constant on the entries avoiding zero,
+is a source plus target array off the diagonal (put that constant
+on the nonzero sources and on target zero). This proves the claim.
+
+Pass now to the row inversion of Lemma~\ref{lem:extract}. The bits
+are unchanged, and $\phi_{s_p}(qj)=R(p0,qj)$. For binary
+$\eta_p(j)$ we have
+\[
+ \phi_{s_p}(qj)=R(p0,q0)+f_p(j)+g_q(j)+[p=q]\eta_p(j).
+\]
+If the degrees in $(s,v,Y)$ are at most $(9,6,9)$, summing in the
+variable omitted by each of the first three terms gives
+\begin{equation}\label{eq:collapseH}
+ \HH(W)=\sum_{p,j} C_p^2 b_j\eta_p(j)W(s_p,u_j,s_p).
+\end{equation}
+Let $\widetilde R_p$ be the row tournament form obtained by adding
+$\eta_p(i)+\eta_p(j)$ to the off-diagonal bit $R(pi,pj)$.
+For any $A$ vanishing on the diagonal the change of its value is
+\begin{equation}\label{eq:switch}
+ \widetilde R_p(A)+R_{\rm row,p}(A)=
+ \sum_j b_j\eta_p(j)\sum_i b_i\{A(u_i,u_j)+A(u_j,u_i)\}.
+\end{equation}
+All these forms depend only on the column field.
+
+The four sum caps of $J$ are $(6,8,6,6)$ and every separate cap is
+at most six. We need one more fact,
+\begin{equation}\label{eq:cstar}
+ [u^6]J=c_* s^3
+\end{equation}
+for a scalar $c_*$ which may vanish. Include the normalization
+$\delta^\mu$ of the row chart in $F$. Substitute $u=1/(\delta s)$
+in $V_\delta$. Only signed index $-3$ survives, since $1+\delta us=0$.
+In the first slot the row formula in Lemma~\ref{lem:extract} then gives
+$\delta^{-j}s^{5-j}$. In the second slot the removed denominator of
+$D_3$ contributes $(v+1/(\delta Y))^4$. Thus
+\[
+ (\delta s)^7 V_\delta(1/(\delta s),s;v,Y)
+ =\delta^{-6}(s+Y)s^3(1+\delta vY)^7
+      \prod_i(1+\delta s u_i)\,F.
+\]
+Here $P_T(1/(\delta s))=(\delta s)^{-8}\prod_i(1+\delta s u_i)$
+and $1/(\delta s)+1/(\delta Y)=(s+Y)/(\delta sY)$.
+The left side is regular by the pre-reduction column cap seven.
+Taking the constant term gives \eqref{eq:cstar} with
+$c_*=[\delta^6]F$, since the unit factors have constant term one.
+
+\subsection{Ten moments and the missing eleventh}
+Use \eqref{eq:row} for $p\le4$, $q\le3$, $k,l\le5$, with
+$A_{pq}=u^pv^q+u^qv^p$ and
+$M_{pq}(s,v,Y)=\sum_i b_i A_{pq}(u_i,v)J(u_i,s;v,Y)$.
+When $p,q\le3$, a surviving first column exponent of $J$ is at
+least four, since the moment threshold is seven. Hence $M_{pq}$
+has caps $(6,5,2)$ in $(s,v,Y)$ by the four sums.
+For $p=4$ the corresponding bounds are $(6,6,3)$.
+
+For moment $k+l\le8$ choose $k\le3$, $l\le5$. The first row degree
+is at most nine, so the path side of \eqref{eq:row} is just
+$\HH(s^kY^l M_{pq})$. For $k+l=9$ start with $(4,5)$.
+In the right side we may replace it by $(3,6)$, since the sum of the
+two right sides is the tier-zero test with multiplier
+$s^3Y^5 A_{pq}/(u+v)$, whose column powers are at most three.
+For $k+l=10$ and $p,q\le3$, replace $(5,5)$ first by $(4,6)$ and
+then by $(3,7)$. The two differences use $s^4Y^5$ at tier zero
+and $s^3Y^6$ at tier one times the same quotient, now of column
+caps two. At equal powers $p=q$ the right side is already zero.
+The original left side depends only on $k+l$.
+
+After the replacements the first row degree is at most nine. The
+remaining $\HH$ integrand fits \eqref{eq:collapseH}, since $6+3=9$,
+$3+6=9$ and, in the last case, $2+7=9$. On the common row,
+$M_{pq}$ is exactly the inner sum of \eqref{eq:switch} for
+$A=L_a u^p v^q$ by symmetry of $L_a$. Consequently
+\[
+ \sum_a C_a^2s_a^j\widetilde R_a(L_a u^pv^q)=0
+ \quad\begin{cases}
+  0\le j\le10 & (p,q\le3),\\
+  0\le j\le9 & (p=4,\ q\le3).
+ \end{cases}
+\]
+The first system is invertible on the eleven rows. The second has
+nullspace spanned by $(C_a)_a$ before the factors $C_a^2$.
+Hence
+\begin{equation}\label{eq:rhoc}
+ \widetilde R_a(L_a u^pv^q)=0\ (p,q\le3),\qquad
+ \widetilde R_a(L_a u^4v^q)=C_a^{-1}\rho_q\ (q\le3).
+\end{equation}
+The alternating trace is divisible by $u+v$. Its quotient is
+symmetric of total degree at most five. Test this quotient against
+$L_a$. The equal powers vanish by \eqref{eq:rhoc}, and the unequal
+pairs vanish by complementation since $6+5<14$ and $L_a$ has zero
+diagonal. Equation~\eqref{eq:diag} applied to the quotient gives
+\[
+ L_a=(u+v)^2 k_a,\qquad k_a\ \text{symmetric of total degree at most four},
+ \qquad [u^4]k_a=c_*s_a^3.
+\]
+
+\subsection{Separation by valuation}
+Let $\mathcal K_a$ be the space over $\FF_2((u_i)_i)$ of symmetric
+polynomials $k$ of total degree at most four satisfying the first
+tests of \eqref{eq:rhoc} with $L_a$ replaced by $(u+v)^2k$.
+On it let $\Lambda_a$ collect the four left sides of the second tests.
+The map $k\mapsto([u^4]k,\Lambda_a k)$ is injective.
+Indeed if both vanish then $k$ has separate caps three and the
+multiplier $uk$ has caps $(4,3)$. The given tests yield
+$\widetilde R_a(u((u+v)k)^2)=0$. By \eqref{eq:ordered} and
+Lemma~\ref{lem:detector} on the square of caps three, $k=0$.
+
+Choose a left inverse $M_a$ of $\Lambda_a$ on
+$\mathcal K_a\cap\ker[u^4]$ with image there. All these maps are
+defined over the column field. If some $\mathcal K_a$ is contained in
+$\ker[u^4]$ then $c_*=0$ and set $\Theta_a=0$ for every $a$. Otherwise
+choose $\Theta'_a\in\mathcal K_a$ with $[u^4]\Theta'_a=1$ for every $a$ and
+set $\Theta_a=\Theta'_a+M_a\Lambda_a \Theta'_a$. Put $\rho=(\rho_q)_{q=0}^3$
+and $w_a=M_a\rho$. Applying the left inverse to
+$k_a+c_*s_a^3\Theta'_a$ in the latter case, or just $k_a$ in the former,
+gives
+\begin{equation}\label{eq:rep}
+ k_a=c_*s_a^3 \Theta_a+C_a^{-1}w_a,\qquad
+ \Lambda_a w_a=\rho+c_* C_a s_a^3\Lambda_a \Theta_a.
+\end{equation}
+
+Here is a second consequence of \eqref{eq:collapseH} and \eqref{eq:switch}.
+For a symmetric polynomial $J'$ with $C(R)$, column sum cap six,
+and $s,Y$ degrees at most nine after multiplication by $s^rY^t$,
+let $L'_a$ denote its common-row trace. Then
+\begin{equation}\label{eq:allmom}
+ \sum_a C_a^2s_a^{r+t}\widetilde R_a((u+v)L'_a u^\alpha v^\beta)=0
+ \qquad(\alpha+\beta\le6).
+\end{equation}
+Indeed, apply \eqref{eq:cyclic} to
+$(u+v)J's^rY^t u^\alpha v^\beta$. The column sum is at most thirteen,
+so some column degree is at most six and that slot is cyclic.
+Both first-row moments, before and after transpose, vanish by degree.
+In either first-column moment the surviving terms have second column
+degree at most $13-7=6$. Thus \eqref{eq:collapseH} applies on both
+sides. Their sum is exactly the change \eqref{eq:switch} on the row
+trace, weighted by $C_a^2s_a^{r+t}$. Crossings and equal columns
+contribute zero. This proves \eqref{eq:allmom}.
+
+Take $J'=J$ and $r=t=0$. Also,
+\begin{equation}\label{eq:kmom}
+ \sum_a C_a s_a k_a=0 .
+\end{equation}
+In fact the common-row polynomial has row degree at most eight.
+Its remainder upon division by $(u+v)^2$ in $u$ vanishes at all
+eleven row nodes, hence identically. The quotient still has row
+degree at most eight and interpolates the $k_a$, proving \eqref{eq:kmom}.
+
+Assume some $k_a$ is nonzero. Take $\theta=1/s_0$ and let $b,c$ be
+the valuations of $c_*,\rho$, respectively. At least one is finite.
+Then $C_0=\theta^{10}(1+O(\theta))$ and
+$C_a=\theta\bar C_a(1+O(\theta))$ for $a>0$, where $\bar C_a$ are
+the weights on the ten remaining nodes. Each $w_a$ has order at least $c$.
+
+If $b\le c-2$, insert \eqref{eq:rep} into \eqref{eq:allmom}. Write
+$A_a=\widetilde R_a((u+v)^3\Theta_a u^\alpha v^\beta)$.
+The terms involving $\Theta_0$ and $w_0$ have orders at least $b+17,c+10$.
+The other $w_a$ terms have order at least $c+1>b+2$. At $b+2$,
+after division by the initial coefficient of $c_*$, we obtain
+$\sum_{a>0}\bar C_a^2s_a^3 A_a=0$. Differentiate in $s_1$.
+Since $A_a$ is over the column field this gives
+$\bar C_1^2s_1^2 A_1=0$. Thus $A_1=0$ for all $\alpha+\beta\le6$.
+Lemma~\ref{lem:detector} with $t=M=6$ gives $(u+v)^2\Theta_1=0$,
+contrary to $[u^4]\Theta_1=1$.
+
+If $b\ge c-1$, then $c$ is finite. In the second part of
+\eqref{eq:rep} at zero the correction has order at least $b+7>c$,
+so $w_0$ has exact order $c$. Now \eqref{eq:kmom} becomes
+\[
+ 0=c_* C_0s_0^4\Theta_0+c_*\sum_{a>0} C_a s_a^4\Theta_a
+     +\theta^{-1}w_0+\sum_{a>0}s_a w_a.
+\]
+Only the third term has order $c-1$, since the others have orders at
+least $b+6,b+1,c$. This too is impossible. Hence every $k_a=0$.
+
+\subsection{Division on the remaining rows}
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:cubic}]
+We have $c_*=0$ and $(s+Y)\mid J$ by interpolation on the eleven
+rows. Put $J^{(i)}=J/(s+Y)^i$ when polynomial. The column sum cap
+remains six, each column degree is at most five by \eqref{eq:cstar},
+and the row sum and individual caps are $8-i$ and $6-i$.
+Symmetry and crossing zeros persist.
+
+For $J^{(1)}$ take $r,t\le4$ in \eqref{eq:allmom} and use all
+multipliers of total cap six and separate caps five. Let $V$ be the
+symmetric subspace with these caps over the column field, and define
+$\Phi_a(G)$ on the full multiplier space by
+$Q\mapsto\widetilde R_a((u+v)GQ)$. These maps are injective on $V$
+by Lemma~\ref{lem:detector}. The nine powers $r+t=0,\ldots,8$
+on eleven nodes have kernel spanned by $(C_a)_a,(C_a s_a)_a$,
+by interpolation and dimension. Thus
+$w_a=C_a J^{(1)}(u,s_a;v,s_a)$ satisfies
+$\Phi_a(w_a)=\sigma_0+s_a\sigma_1$ for common functionals.
+Since $7+2<10$ its first three moments vanish. Apply
+Lemma~\ref{lem:nodes}, including the independent center labels in
+the ground field, to obtain $w_a=0$. Interpolation gives another
+factor $s+Y$.
+
+For every $2\le i\le8$ we may take $r,t\le5$, since $6-i+5\le9$.
+All eleven powers occur in \eqref{eq:allmom}. Vandermonde inversion
+and the same detector give zero on every common row. Its degree
+$8-i<11$ gives divisibility again, ultimately contradicting the row
+sum cap eight.
+\end{proof}
+
+\section{Preparation for the order-two grid theorems}
+For the rest of the grid argument $L=2$ and we use only
+$(m,n)=(4,4),(5,4),(4,5)$. Here are the exact bounds,
+in the order of \eqref{eq:support} and \eqref{eq:tests}. The sum caps
+are shown as a tuple and each tier gives four multiplier caps.
+\begin{center}
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Grid & $(f,e)$ & $e-f$ & sums & tier 0 & tier 1 & tier 2\\
+\midrule
+$9\times8$ & $(5,5)$ & $[-3,3]$ & $(6,6,5,5)$ & $(3,3,4,4)$ & $(2,4,3,5)$ & $(1,5,2,6)$\\
+$11\times8$ & $(5,6)$ & $[-3,4]$ & $(6,8,6,6)$ & $(3,3,5,5)$ & $(2,4,4,6)$ & $(1,5,3,7)$\\
+$9\times10$ & $(6,5)$ & $[-4,3]$ & $(8,6,6,6)$ & $(4,4,4,4)$ & $(3,5,3,5)$ & $(2,6,2,6)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Translation of the nodes}\label{sec:translate}
+We will use a change of origin on one or both lists.
+
+Start with a hypothetical nonzero original pole. Replace all column nodes in its
+coefficients by $u_i+z$ and $u,v$ by $u+z,v+z$, for an indeterminate $z$. Clear denominators
+using one nonzero scalar polynomial in $z$. The result is nonzero by invertibility. Its
+coefficients in $z$ all belong to the enlarged kernel at the original nodes. Indeed
+evaluations at crossing pairs undergo the same translation of nodes, weights and differences
+are unchanged, and translated powers span the same multiplier boxes. The other caps are
+downward closed and the slot exchange cancels equal slots. For row translation
+replace $s_p,s,Y$ by $s_p+w,s+w,Y+w$. The weights $C_p$ and the difference
+$s+Y$ stay fixed, and the translated row powers still span each row box.
+Thus the coefficients in $w$ again belong to the enlarged kernel.
+
+If a strip of degree at most $d$ in the translated variable $x$ was divisible by $x^c$, the
+translated strip is divisible by $(x+z)^c$. This holds after clearing denominators by monic
+division. With $b$ the degree in $z$ of the whole family, the quotient has $z$ degree at
+most $b-c$, and $x$ degree at most $d-c$. Thus at the leading coefficient the strip has $x$
+degree at most $d-c$. Negative bounds mean zero. This step concerns exact polynomials.
+
+We will always specify the original hypotheses when translating. Translation may decrease just
+one exponent in a difference such as $e-f$.
+
+\section{Binary arrays on one and two lists}\label{sec:arrays}
+The path tests for the leading coefficients will have a common form.
+In this section $x_i$ are $N$ independent nodes with weights $w_i$.
+A binary array $M(i,j)$ is defined off the diagonal and may have vector
+values. Call $i$ the source and $j$ the target. We may omit a target
+where indicated, but always keep its source. A \emph{gauge} is the restriction
+of an array $a_i+b_j$. For $\deg Q\le d$ define $T_M(Q)$ by the lists
+\begin{equation}\label{eq:local}
+ j\longmapsto\sum_{i\ne j}w_i x_i^{\delta+r}(x_i+x_j)Q(x_i) M(i,j),
+       \qquad 0\le r<R_0 ,
+\end{equation}
+each taken modulo evaluations of affine polynomials on the retained targets,
+with a separate interpolant for each coordinate and $r$. We need precisely
+the following parameters.
+\[
+\begin{array}{cccccl}
+\toprule
+ N&d&R_0&\delta&\text{omissions}&\text{application}\\
+\midrule
+ 8&1&1&2&0,1&\text{eight columns}\\
+ 9&1&2&0,2&0&\text{nine rows, affine}\\
+ 9&2&2&0&0,1&\text{nine rows, quadratic}\\
+\bottomrule
+\end{array}
+\]
+Adding a gauge does not change the map. A source term gives an affine list,
+and a target term multiplies a zero source moment since
+$\delta+R_0+d<N-1$. Without omissions we can take the $N-2$ weighted
+moments starting at power zero as coordinates for this quotient. Their
+independence and the dimension of the affine kernel follow by interpolation.
+
+\begin{lemma}[Local arrays]\label{lem:local}
+If $T_M$ has a nonzero kernel then, modulo a gauge, the restriction of $M$
+to the retained targets has support on at most $d$ sources or on one target. For the nine-node affine
+case the source conclusion always holds. In a representation by at most
+$R_0$ sources every nonconstant source is a root of every kernel polynomial.
+For eight nodes a nonconstant scalar target alone gives a map of rank one.
+\end{lemma}
+\begin{proof}
+Join two sources if their difference $\Delta_{ik}(j)=M(i,j)+M(k,j)$ is nonconstant on
+retained targets outside the two labels. On an independent set of at least three sources,
+subtract a gauge to make the entries zero on the set. Indeed the pair constants on each
+triple sum to zero by testing one common outside target. This gives consistent source
+corrections, after which each target is constant there.
+
+Suppose there are $d+1$ disjoint edges. Collapse each pair to
+$z_e,z_e+\epsilon$, with independent centers and independent remaining nodes.
+Use the system equating the lists multiplied by $\epsilon$ to fresh affine
+interpolants. Every full column minor vanishes before the limit by the
+kernel hypothesis, since scaling the polynomial columns preserves these
+identities. Each weight has at most one small denominator. The scaled
+entries are regular and the minors still vanish on reduction. Since at most one target is
+omitted, at least $N-1-(d+1)\ge5$ distinct target values remain, so interpolants alone give
+no kernel. Thus a nonzero polynomial $Q$ of degree at most $d$ solves
+the limiting system. This is a statement about minors, without any
+specialization of the original vector. Cancelling the one small difference
+in each colliding weight gives the limiting lists
+\begin{equation}\label{eq:collapse}
+ \sum_e c_e z_e^r Q(z_e)(z_e+\bar x_j)\Delta_e(j),\qquad
+ c_e=z_e^\delta\prod_{i\notin e}(z_e+\bar x_i)^{-1}.
+\end{equation}
+Bars denote limiting values and a pair contributes zero on its own labels.
+The class of each list $(z_e+\bar x_j)\Delta_e(j)$ is nonzero. An affine
+interpolant would vanish at its own retained center, forcing constant
+difference even on separate labels identified at another center.
+For $R_0=d+1$ the powers separate all the lists and force $Q$ to have
+$d+1$ roots, impossible. Otherwise $R_0=d$ and the Vandermonde matrix on
+the centers has nullity one, with no zero coordinate in a generator.
+Applying this fact coordinatewise in the quotient shows that all the
+lists are proportional modulo affine lists by nonzero scalars.
+Indeed the vector of classes times $c_eQ(z_e)$ is nonzero by interpolation.
+
+Compare two centers $a,b$, writing $a,b$ also for their values. At either center the other
+difference is constant on its retained labels by proportionality. Subtract these constants
+from the two differences, which changes the lists by interpolants. The rescaled difference
+of the lists vanishes at both centers. It is affine, so it is zero.
+
+Consequently the two lists have the same nonempty support outside the centers, confined to
+one node value by the distinct ratios $((x+a)/(x+b))$ in any nonzero coordinate. Explicitly,
+for two candidate values $x,x'$ the relevant determinant is
+\begin{equation}
+                (x+a)(x'+b)+(x+b)(x'+a)=(a+b)(x+x'). \label{eq:det}
+\end{equation} For each edge the subtracted constant is the unique majority value on its
+original outside labels, since at most two labels can be exceptional among at least five.
+Compare with \emph{every} other center. The exceptional labels must lie outside all centers,
+so there is just one label $j_*$ common to all the edges.
+
+Any source pair disjoint from at least $d$ of the chosen edges has constant difference away
+from its own labels and $j_*$, by the same comparison if the pair is an edge. A pair meeting
+two edges can be compared via an additional source outside all the edges. Each of the two
+new pairs meets only one of the chosen edges. Use two different additional sources and a
+common allowed target to identify the constants, thus covering both initially omitted
+entries. There are at least three additional sources, and after excluding the two labels,
+the two additional sources, $j_*$ and one omission there are still at least two common
+targets. After removing $j_*$ all sources are independent, giving the single-target
+conclusion.
+
+If there is no such matching, the unmatched sources of a maximum matching give an
+independent set of size at least $N-2d$. Subtract their gauge. Each remaining nonconstant
+source is adjacent to all but at most one of these sources. The omission of two different
+individual labels cannot separately make its list constant. There are at least five
+unmatched sources, hence at least four available partners for each remaining nonconstant
+source. If $d+1$ such sources remain, choose their partners greedily. At most $d\le2$
+previous choices exclude partners at any step. This would produce the forbidden
+matching, so at most $d$ nonconstant sources remain. A source gauge removes
+the constant ones.
+
+In a source representation separate up to $R_0$ sources by the
+$r$ powers. The argument for one list in \eqref{eq:collapse} applies at
+the original node. If its target was omitted, two equal bits in a nonconstant
+coordinate force the same affine choice identically. This proves the root
+assertion. For one nonconstant scalar target on eight nodes, collide two
+sources outside that target with different bits. At $Q=1$ the scaled entry
+has nonzero limit by the single-pair calculation. A point mass is not affine,
+so the map has rank one.
+\end{proof}
+
+\subsection{Interpolation across a second list}\label{sec:across}
+
+Let the $y_a$ form a second list of nodes independent of one another and of the $x$ nodes.
+Use scalar binary arrays $M_a$ with maps $T_a$ as in \S\ref{sec:arrays}. We need solutions
+with $Q\ne0$ of
+\begin{equation}
+         T_a(Q(x,y_a))=L(y_a),\qquad \deg_y Q,\deg L\le b . \label{eq:across}
+\end{equation}
+Coefficients of $Q,L$ can depend on all nodes.
+
+A representation on the support of $Q$ means that a \emph{fixed} binary
+array $M_*$ makes each difference $M_a+M_*$ agree with a gauge wherever
+$Q(x_i,y_a)\ne0$ off the diagonal, except at the specified targets.
+The gauge may depend on $a$. Two elementary rules will be useful.
+\begin{enumerate}
+
+\item There cannot be $b+1$ disjoint sets of indices, each with injective stacked
+\emph{differences} of its maps. Indeed identify the $y$ nodes within each set at a separate
+independent value, in the linear system with fresh unknowns $Q,L$. Subtraction forces both
+polynomials zero at all $b+1$ values, hence zero. The full minor contradicts the original
+kernel. We use \eqref{eq:across}, which contains no $y$ weights, before making this
+specialization.
+
+\item Suppose $W(y_a)=w_a U(y_a)$ on at least $2b+2$ indices, where $W$ is vector valued,
+$U\ne0$ is scalar, both have degree at most $b$ and the vectors $w_a$ are fixed over the $x$
+field. Then all but at most $b$ vectors agree, and $W=w_*U$ identically for the common
+vector. Otherwise choose $b+1$ disjoint unequal pairs. In general from $r\ge 2k$ entries
+with no class larger than $r-k$ one may select $2k$ with no class larger than $k$ (cap the
+multiplicities at $k$ first). Pair opposite positions after sorting by classes. Project the
+vectors by a scalar functional with independent coefficients and use the resulting equations
+on two scalar polynomials. In the determinant the monomial assigning both members of pair
+$i$ power $i$, $0\le i\le b$, has coefficient the product of the projected differences. This
+proves nonsingularity and contradicts $U\ne0$. Interpolate on the common class. We also use
+the same determinant on two unknown scalar polynomials with a fixed nonzero row functional
+per index, pairing nonproportional functionals. Each factor is then the determinant of the
+paired rows.
+
+\end{enumerate}
+We call a pair injective if the difference of its maps is injective.
+
+\subsection{Nine nodes and ten slices}\label{sec:affine}
+Take $x=s$, $y=u$, $N=9$ and $b=2$, with ten nodes in the second list.
+When $M_j(p,q)=\phi_{s_p}(qj)$ the desired representation reads
+\begin{equation}
+ \phi_{s_p}(qj)=d_{pq}+c_{pj}+b'_{qj}\quad(p\ne q) \label{eq:gaugeh}
+\end{equation}
+on the support, with any exceptions in $q$.
+\begin{lemma}\label{lem:affine}
+In the affine case on ten $y$ nodes, with $b=2$, there is a representation with no
+exceptions. Moreover, for every $a$ with $Q(x,y_a)$ nonzero, the difference array can be
+taken modulo gauges to be supported on at most one source, a root of that polynomial.
+\end{lemma}
+\begin{proof}
+Take the unmatched set $S$ for a maximum matching of injective pairs (pairs with injective
+difference). Its size is at least $10-2b$ by rule 1, hence at least $b+1$. By
+Lemma~\ref{lem:local} differences on $S$ are supported on one source each. In fact they use
+the same source $i$ unless they all vanish modulo gauges. Two nonconstant sources at
+different nodes give an injective sum by separation and the affine root bound. In the
+all-zero case choose a reference on $S$ and interpolate to obtain $L=T_{\rm ref}Q$.
+
+Otherwise subtract a reference array on $S$, and write $W=L-T_{\rm ref}Q$. On $S$ we have
+\begin{equation}
+                 W(y_a)=w_a Q(x_i,y_a) \label{eq:corr}
+\end{equation}
+for vectors over the $x$ field obtained from the single-source lists. If $Q(x_i,y)$ is zero,
+$W=0$ by interpolation. Otherwise $|S|\ge6$, so rule 2 gives a common vector and
+$W=w_*Q(x_i,y)$ identically. Hence $L=T_*Q$ for a fixed binary array, either the reference
+or one of the arrays on $S$. Apply Lemma~\ref{lem:local} to each difference on the
+corresponding nonzero slice of $Q$. This proves both claims.
+\end{proof}
+
+\subsubsection*{Quadratic polynomials}
+\begin{lemma}\label{lem:quadratic}
+For the quadratic case of \eqref{eq:across} on nine nodes and ten slices,
+with $b=2$, there is a representation with at most five exceptional targets.
+\end{lemma}
+\begin{proof}
+Take a maximum matching of injective pairs of size $k\le2$ and let $S$ be its unmatched set,
+$|S|\ge6$. Modulo gauges every pair on $S$ differs on at most two sources or one target by
+Lemma~\ref{lem:local}. For arrays supported on a small set of sources, each source list is
+understood modulo constants on its available entries. Such a representation on a specified
+union of sources with at least two outside sources is unique in this sense. Indeed, if a
+gauge vanishes on two outside sources its target function is constant, using the common
+outside entries to compare the constants and each of the two sources to cover the other's
+diagonal. We use this also after omission of one target.
+
+The unmatched indices admit no injective pair, since such a pair could be added to the
+matching. There are $10-2k$ of them. The maps have entries in the $x$ field. Thus every use
+of interpolation in $y$ below is in the quotient of lists for one fixed choice of retained
+targets. In particular deleting a target means restricting the lists and their interpolants.
+It never deletes a summand indexed by that source.
+
+First suppose a pair $A,B$ on $S$ differs on one target $j$ modulo gauges, and the
+difference cannot be represented on two sources. The smaller bit class on that target among
+the eight other labels has at least three elements. After removing $j$, each array on $S$
+differs from $A$ modulo gauges on at most one source. To verify this, if either difference
+from $A,B$ is supported on $j$, there is nothing to prove. Otherwise choose for each
+difference a representation on at most two sources or a single target different from $j$.
+Two such other target representations are impossible. A gauge supported on at most three
+targets must be constant down each of them (compare sources at a common outside target). A
+source representation and a representation on a different target would likewise force the
+bits at $j$ to be constant outside at most two sources, by restricting to the other sources
+and deleting that other target. For two source representations their union has at most four
+sources. The difference at $j$ must be constant outside the union by the same gauge
+argument. Hence their union has at least three sources and their intersection has size at
+most one. Off $j$ their source lists agree modulo constants on the union, proving the claim.
+
+Project \eqref{eq:across} to the quotient after omission of $j$, subtract
+$A$, and write $W=(W_0,W_1)$ for the resulting difference polynomial,
+indexed by the two powers in \eqref{eq:local}. At an index $a\in S$
+with exceptional source $i$ its value is $(V,x_iV)$, where
+$V=w_a Q(x_i,y_a)$ with $w_a$ over the $x$ field. An index without
+an exceptional source gives zero.
+
+Call the direction $i$ compatible at $a$ if $W_1(y_a)=x_iW_0(y_a)$.
+If no direction occurs at least three times, assign a compatible direction
+to each index. At zeros every one of the nine directions is compatible, so
+we can choose there with no direction used more than twice. Pair six indices with different
+directions within each pair. For each coordinate the determinant in
+rule 2 has factors $x_i+x_{i'}\ne0$. Hence $W=0$. If one direction $i$
+occurs at least three times, interpolation gives $W_1=x_i W_0$ identically.
+A response from any other source must then be zero, since it satisfies
+both proportionalities. Thus $W_0(y_a)=w_aQ(x_i,y_a)$ throughout $S$,
+taking $w_a=0$ for the other sources. If $Q(x_i,y)$ vanishes identically,
+$W=0$. Otherwise apply rule 2. For a nonzero common vector add to $A$
+the corresponding source list realized at an index in $S$. For a zero
+vector or $W=0$ keep $A$.
+
+This gives a fixed array with $L=T_*Q$ after projection. Extend it
+arbitrarily on target $j$. Each difference on $S$ now uses at most two
+sources off $j$. For two distinct sources the powers separate them since the columns
+$(1,x_i)^t,(1,x_{i'})^t$ are independent. Lemma~\ref{lem:local} gives
+the required roots on each nonzero slice. For the outside indices, of which there are at
+most $2k$, use that lemma with one omitted target. Each costs at most one
+more target, for a total of at most $1+2k\le5$.
+
+It remains to treat the case in which every pair on $S$ has a representation on at most two
+sources. Relative to a fixed reference on $S$, record the lists of the nonconstant sources
+of each difference. They form words with at most two nonzero positions, pairwise at distance
+at most two. Specifically a letter at $i$ is the class, modulo constants, of its list on the
+targets other than $i$. In the union of two words and a representation of their difference
+there are at most six positions, hence at least three outside sources. Uniqueness identifies
+the list differences position by position. Exactly the positions with different letters
+remain nonconstant. The resulting distance is therefore at most two.
+
+\begin{itemize}
+
+\item All words use two fixed positions or fewer. Separate those positions by $r=0,1$. For
+each, the relevant vector polynomial equals a fixed list times $Q(x_i,y_a)$ at each index of
+$S$, with the list allowed to vary with the index. Use rule 2 on $S$ for each position
+separately, or interpolate zero if the evaluation is identically zero. Taking a
+representative list at each position gives a binary array with $L=T_*Q$ by reversibility of
+separation.
+\item All words are within distance one of a fixed word. Subtract this center array. The
+one-direction argument for $W$ above applies on all targets, including its optional
+correction by a single source.
+\item There are four types, the zero word and words on the three pairs of a fixed triple of
+positions, with the same letter at each shared position. A type present at least three times
+gives $L=T_*Q$ by interpolation. If none is present three times, $|S|\le8$, so $k=1$ or $2$.
+Any three different types have injective stacked differences since the roots forced on the
+three positions annihilate a quadratic. The contradiction to rule 1 is given below.
+
+\end{itemize}
+
+To see that the alternatives suffice, note that any two supports of size two
+meet, since disjoint pairs have distance four. Distinct
+intersecting pairs have the same letter at their common position.
+Singletons must meet all pairs. With no pair the zero center works.
+
+For the star case with two different pairs through a position $i$, every pair has the same
+letter at $i$ by comparison with a different pair. A singleton must be at $i$. The word with
+that common letter at $i$ and zeros elsewhere is within distance one of every word,
+including the zero word. For a triangle there is no position common to all three pairs, so
+no singleton is possible. Each vertex has one fixed letter, and the only nonzero types are
+the three edge words. To see the dichotomy, start with pairs $\{i,j\}$ and $\{i,l\}$. A pair
+missing $i$ must be $\{j,l\}$, in which case every pair is in this triangle. If all pairs
+have the same support, any singleton must meet that support, giving the first alternative.
+
+In the triangle branch any three types give pair differences whose combined supports contain
+all three positions. A common kernel polynomial would have all three distinct nodes as
+roots. This gives injectivity on quadratics. When $k=2$ the six unmatched indices contain
+three distinct types if none occurs three times. Those three indices and the two matched
+pairs give three disjoint injective sets. When $k=1$ the eight unmatched indices contain two
+copies of each type, so two disjoint triples and the matched pair suffice. For $k=0$ ten
+entries cannot fit four types of multiplicity at most two. These are precisely the
+contradictions to rule 1 with $b=2$. In each surviving branch the chosen array differs from
+each array on $S$ on at most two sources modulo gauges. On every nonzero polynomial slice
+there, separation gives the claimed roots. A zero slice imposes no support condition. An
+outside nonzero slice is handled with all sources present and costs at most one target by
+\S\ref{sec:arrays}.
+\end{proof}
+
+\section{Eight columns}\label{sec:eight}
+\begin{theorem}\label{thm:eight}
+For $(m,n)=(4,4),(5,4)$ the order-two pole space is zero for every
+abstract pairing.
+\end{theorem}
+
+Suppose there is a nonzero member of the original space. Translate the rows
+and take the leading coefficient as in \S\ref{sec:translate}. In the original
+space $s^2\mid G$ and $s\mid D$ by the difference bounds. Hence after
+translation and extraction $\deg_s G\le m-1$ and $\deg_s D\le m$.
+The bounds $e-f,h-g\le m-1$ persist under lowering row powers.
+It follows that the nonzero enlarged member, again called $J$, satisfies
+\begin{equation}
+ \begin{aligned}H&=u^2 P(u,v,Y),\qquad
+ (\deg_u P,\deg_v P,\deg_Y P)\le(n-3,n-4,m-3),\\ &
+ \deg_u B\le n,\quad\deg_v B\le n-3,\quad\deg_Y B\le m-2. \end{aligned}\label{eq:ecaps}
+\end{equation}
+All the indicated monomials of $P$ fit the other caps. By Lemma~\ref{lem:inject} $P\ne0$.
+Taking $a=m-2$ in \eqref{eq:tests} at tier two gives
+\begin{equation}
+ \mathcal V((u+v)H u^r v^tY^b)=0,
+ \quad 0\le r\le n-4,\quad 0\le t\le n+1,\quad 0\le b\le m+2. \label{eq:emom}
+\end{equation}
+
+The first column degree is at most $2n-2$, and the first row moment
+extracts exactly $H$. Here $n=4$ and $P=P(u,Y)$ is affine in $u$.
+In this section write $d=m-3\in\{1,2\}$ for the bound on its $Y$ degree.
+The source degree in \eqref{eq:local} is always one.
+
+\subsection{Agreement away from five targets}\label{sec:image}
+We apply the eight-node case of Lemma~\ref{lem:local} to
+$M_a(i,j)=\phi_{u_i}(aj)$. We first record why two nonzero maps of rank
+one with common image and distinct kernels can both be represented modulo
+gauges on the same single target. All eight targets are retained here.
+By the local lemma each uses a single target or a single source.
+The single-source image at $i$ is spanned by $(u_i+u_j)a_j$ modulo
+affine lists, with binary $a_j$.
+
+For the point-mass comparison, two different point masses cannot be proportional modulo
+affine lists. An affine difference supported on two positions would vanish on the other six.
+If $(u_i+u_j)a_j$ represents a nonzero multiple of the mass at $k\ne i$, subtraction of a
+multiple of $u_i+u_j$ leaves a list supported at $k$. This subtraction is exactly a source
+gauge. For $k=i$ choose two equal bits off $i$. Their two values fix the affine function to
+be that same bit times $u_i+u_j$, whose value at $i$ is zero. A nonzero mass at $i$ is
+impossible. Two nonconstant single-source maps at the same node $i$ have the same kernel,
+the multiples of $u+u_i$, by the root assertion of Lemma~\ref{lem:local}. This is excluded
+here. With two different source nodes the same subtraction at the opposite node makes
+both representatives vanish at both nodes. The ratio computation of Lemma~\ref{lem:local}
+applies without a collision. For a collection, fix two members with different kernels. Any
+third member pairs with at least one of them, and the common image determines the same point
+mass throughout.
+
+For row $a$ put $T_a=T_{M_a}$. Equation~\eqref{eq:emom} says precisely
+\begin{equation}\label{eq:eacross}
+ T_a(P(u,s_a))=L(s_a),\qquad \deg L\le d .
+\end{equation}
+
+In detail, on eight columns the six functionals with powers $0$ through $5$ are independent
+since the weights are nonzero and a polynomial of degree at most five cannot vanish at all
+eight nodes. They kill affine lists, a space of dimension two, which is exactly their joint
+kernel. On the rows the powers $0$ through $m+2$ give $m+3$ independent functionals.
+Multiplication by a polynomial of degree at most $m-3$ still gives degree at most $2m-1$,
+below the first nonzero row moment. These evaluations have dimension $m-2=(2m+1)-(m+3)$.
+Applying this to each quotient coordinate gives the single vector polynomial in
+\eqref{eq:eacross}.
+
+Thus \eqref{eq:across} applies with $b=d$. We claim there is a set
+$T$ of at most $2d+1\le5$ targets and binary arrays with
+\begin{equation}
+ \phi_{u_i}(aj)=d_{ij}+c_{ia}+b'_{aj}
+ \quad\text{when }i\ne j,\quad j\notin T,\quad P(u_i,s_a)\ne0. \label{eq:gaugev}
+\end{equation}
+
+Take the unmatched set $S$ of a maximum matching of injective pairs. Rule 1 of
+\S\ref{sec:across} bounds the matching size by $d$, so $|S|\ge2m+1-2d=7$. Subtract a
+reference map on $S$. The differences have rank at most one, as do their pairwise sums.
+Either they share a nonzero kernel vector, or all nonzero differences have the same image
+and at least two kernels occur. Indeed two rank-one maps with different images and different
+kernels have injective sum. With two kernels present every nonzero member differs in kernel
+from at least one of them.
+
+In the common-image case the point-mass argument represents all differences on $S$ modulo
+gauges on one target $j_*$. Thus $L-T_{\rm ref}P$ takes values in its point-mass line
+throughout $S$ and hence identically by interpolation. For every row outside $S$ where
+$P(u,s_a)$ is nonzero, omit $j_*$ in \eqref{eq:local}. Equation \eqref{eq:eacross} puts this
+polynomial in the kernel of the difference map after omission. Lemma~\ref{lem:local} gives a
+gauge after deleting at most one more target per such row, or a single source where the
+polynomial vanishes. There are at most $2d$ outside rows. This gives \eqref{eq:gaugev} with
+the reference array as $d_{ij}$.
+
+Here the projection simply restricts target lists and then takes their affine quotient. A
+mass at $j_*$ restricts to zero. On a slice with $P(u,s_a)\equiv0$ there is no required
+equality in \eqref{eq:gaugev}. On any other slice a remaining single-source term has source
+$i$ with $P(u_i,s_a)=0$, so its entire contribution lies outside the requested support. The
+two gauge lists for each row give $c_{ia},b'_{aj}$ in \eqref{eq:gaugev}. Only a
+single-target term can cost an additional exception. The total is bounded by $1+2d$.
+
+In the common-kernel case the differences on $S$ have the form
+$w_a\lambda$ with $\lambda$ a fixed nonzero linear functional on affine
+polynomials. If they all vanish, any such functional works. Put
+$Q(Y)=\lambda(P(u,Y))$. The polynomial $L-T_{\rm ref}P$ has values
+$w_a Q(s_a)$ there. For $Q=0$ it vanishes identically. Otherwise
+rule 2 of \S\ref{sec:across} applies since $|S|\ge7\ge2d+2$.
+Thus $L=T_*P$ for one of the row maps in either case.
+
+Use that row as reference for all rows. For every $a$ with $P(u,s_a)\ne0$
+apply Lemma~\ref{lem:local} to the difference. Collect only single-target
+exceptions which admit no single-source representation.
+
+For each remaining exceptional row the kernel is a line in the two-dimensional space of
+affine coefficients, defined over the column field. If two lines coincide, a nonzero vector
+in their intersection is a kernel vector for the stacked array. By Lemma~\ref{lem:local} for
+vector entries, it has a single target, since the source alternative would hold for each
+component. The point-mass comparison shows that the target is unique. Thus a fixed kernel
+line costs at most one target. In the unequal-line determinant below, the two entries in the
+block of power $r$ are instead $s_a^r(\alpha_a,\beta_a)$ for a defining functional of the
+line. The coefficient of the monomial giving both members $a_r,b_r$ power $r$ for each $0\le
+r\le d$ is the product of the nonzero determinants
+$\alpha_{a_r}\beta_{b_r}+\beta_{a_r}\alpha_{b_r}$. This uses only independence of the row
+nodes from the defining functionals. The coefficients of $P$ themselves may depend on every
+node.
+
+If the two coefficients of $P$ in $u$ are linearly dependent as polynomials in $Y$, all
+exceptions use the same kernel line. Otherwise each fixed line contains the value at no more than
+$d$ rows by the root bound. If there were $2d+2$ exceptional rows, pair them into $d+1$
+pairs with unequal kernel lines as in rule 2. Their equations on the two coefficients of $P$
+have nonzero determinant by the same monomial argument, now with each factor a two-by-two
+determinant of two annihilating functionals over the column field. This is impossible. Thus
+in every case \eqref{eq:gaugev} holds with at most $2d+1\le5$ targets.
+
+\subsection{The final square on eight columns}
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:eight}]
+
+Arrange agreement also at $i=j$ by tournament switches. Take a row base, since appending a
+common base path adds just an array independent of $i$. For column $i$ add
+$\eta_i(a)+\eta_i(b)$ on pairs $ai,bi$. This is the symmetrized product of boundary at $i$
+and the functional reading $\eta_i(a)$ on $ai$ and zero elsewhere. It preserves the pairing
+axioms and crossings. For monomials with a cyclic slot the change to $\mathcal F_R$ is the
+first boundary at $i$ times that functional on the second chain. Indeed a cyclic first slot
+gives zero path lift, and for a cyclic second slot the transposed perturbation vanishes. In
+the sum over all edges this change uses the boundary at the same column as the second edge.
+It therefore vanishes on the tested polynomial with factor $u+v$. Thus \eqref{eq:tests} is
+unchanged. For the path from the row root to $u_i$ the boundary reads one at $i$ and zero at
+other columns. The change in $\phi_{u_i}(aj)$ is therefore $[i=j]\eta_i(a)$ plus the
+functional at $j$ evaluated on that path, independent of $a$ and absorbed into $d_{ij}$. In
+particular $d_{ii}$ is unrestricted in \eqref{eq:gaugev} and absorbs that constant also when
+$i=j$. Choose the bits to correct the diagonal and use the switched pairing henceforth.
+
+Write $D_{iaj}$ for the difference from the right side of \eqref{eq:gaugev}. For $p\le n-3,l\le m+2$, put
+\[
+ N_j(p,l)=\sum_{i,a} b_i C_a u_i^p s_a^l H(u_i,u_j,s_a)D_{iaj}.
+\]
+These values vanish off $T$. In \eqref{eq:emom} and in $\mathcal V(Hu^pv^qY^l)$ for $q\le
+n+2$ one may replace $\phi$ by $D$. Each gauge term misses one variable and the three
+degrees are at most $2n-2,2n-2,2m-1$. Hence \eqref{eq:emom} gives
+\[
+ \sum_{j\in T} b_j u_j^t(N_j(p+1,l)+u_jN_j(p,l))=0
+ \qquad(p\le n-4,\quad t\le n+1).
+\]
+Vandermonde inversion gives $N_j(p,l)=u_j^p N_j(0,l)$ throughout.
+
+We claim $W_i(k,l)=0$ for $i\notin T$, $k,l<m$. In \eqref{eq:col} take the $2n$ sums of
+powers. Divide the row difference by $s+Y$ and transport as in \S\ref{sec:descent} until
+$p\le n-3,q\le n+2$. Each difference is still \eqref{eq:tests}. The first column moment is
+now zero. For $k>l$ only $k=m-1$ can contribute, giving the row moment $HY^l$ and hence the
+right side
+\[
+ \sum_{j\in T} b_j u_j^{p+q} N_j(0,l).
+\]
+Use symmetry of the right side for $k<l$, and zero for equal powers. Inverting the $2n$
+moments proves the claim.
+
+For $i\notin T$ write $h_i=K_i/(s+Y)$. Its total degree is at most $2m-3$. Against $K_i$ the
+multiplier $h_i$ gives zero. Symmetric pairs cancel by complementation, the zero diagonal of
+$K_i$ and total degree, and equal powers vanish by the claim. Equation \eqref{eq:diag}
+yields $h_i=(s+Y)P_i$ with $P_i$ symmetric of separate degrees $\le m-1$. In the multiplier
+$sP_i$ against $K_i$ only first power $m$ can contribute. Its coefficient is $H(u_i,u_i,Y)$.
+Thus, writing $H_l=[Y^l]H$,
+\begin{equation}
+ R_{\rm col,i}(s h_i^2)=\sum_l H_l(u_i,u_i) W_i(m,l). \label{eq:esplit}
+\end{equation}
+
+Use $A_T(v)=\prod_{j\in T}(v+u_j)$ for nonempty $T$ and $A_T(v)=v$ otherwise. Apply
+\eqref{eq:col} at $k=m$ to each monomial of $A_T(v)P(u,Y)$ with powers $p,q,l$. Here $p\le
+n-3$, $q\le n+1$ and $l\le m-3$. For the extra $q$ range replace $(p,q)$ by $(p+1,q-1)$ at
+$q=n+1,n$ until in \eqref{eq:col}. The differences after division by $s+Y$ use tiers one and
+zero respectively, with first row exponent at most $m-1$. On the original powers only the
+row moment at $s^m$ contributes. Consequently
+\begin{equation}
+ \sum_{i\notin T} b_i^2\frac{A_T(u_i)}{u_i^2}R_{\rm col,i}(s h_i^2)
+ =\mathcal V\big(A_T(v)P(B+\sigma H)\big)=0. \label{eq:eweight}
+\end{equation}
+The equality uses \eqref{eq:esplit} off $T$ and $A_T=0$ on $T$. On the support of the final
+integrand the three arrays in \eqref{eq:gaugev} give all the path entries, including the
+corrected diagonal. Its degrees are at most $2n-3,2n-2,2m-5$, so each missing-variable
+moment vanishes.
+
+Apply \eqref{eq:ordered} for $k,l<m$, then differentiate separately in each $u_i$ outside
+$T$. Only its own nonsquare weight contributes. Indeed $A_T'(u_i)\ne0$ since $A_T$ has
+simple roots and $u_i$ is independent of its coefficients. Lemma~\ref{lem:detector} gives
+$P_i=0$. Thus $P(u_i,Y)=0$ outside $T$. We have at least $2n-5$ roots for a polynomial of
+degree at most $2n-7$ in the common column variable. Since $P$ is independent of $v$, we
+have $P=0$, a contradiction.
+\end{proof}
+
+\section{Ten columns and two choices of axis}\label{sec:ten}
+\begin{theorem}\label{thm:ten}
+For $(m,n)=(4,5)$ the order-two pole space is zero for every abstract pairing.
+\end{theorem}
+
+Assume a nonzero original pole. We translate the columns before the rows.
+The order makes $G$ affine in $s$. If the resulting auxiliary equations
+admit an affine solution of the specified kind, we take a square on the
+columns. Otherwise we need a square on the rows. The coefficient just
+below the leading translation degree will allow us to deal with a cubic
+term in $D$.
+
+\subsection{The leading coefficients}
+Here $(m,n)=(4,5)$ throughout. Write
+$H=[s^5]J$, $B=[s^4]J$, $G=[u^6]J$, $D=[u^5]J$ as before.
+
+Thus $H,B$ use variables $u,v,Y$ and $G,D$ use $s,v,Y$. Their caps in $v,Y$, even on the
+enlarged space, are respectively $(1,1),(2,2),(2,0),(3,1)$.
+
+For any member of the enlarged kernel put
+$U_{atb}(P)=\mathcal H((s+Y)P s^av^tY^b)$. Then
+\begin{equation}
+\begin{array}{ll}
+ U_{atb}(G)=0 & a\le1,\quad t,b\le6,\\
+ U_{atb}(D)=0 & a\le1,\quad t,b\le5 .
+\end{array}\label{eq:mom}
+\end{equation}
+Indeed the first row moment of $(s+Y)Js^a$ vanishes at $a=0,1$.
+The first column moment of $(u+v)Ju^r$ at $r=2,3$ is
+$G,D+(\tau+v)G$, respectively. Apply tier two at $r=2$, then tier one
+at $r=3$. The $G$ equations through $t=6$ remove both extra terms.
+
+Apply \S\ref{sec:translate} with the column translation first. Denote the leading member by
+$J^c$, and the member after the subsequent row translation and extraction by $J$. Both are
+nonzero. Initially $u^2\mid H,u\mid B$ by the difference bounds. Thus in $J^c$ the $u$
+degrees of $H,B$ are at most $4,5$, and $s^2\mid G,s\mid D$. Thus $G,D$ have $s$ degrees at
+most $3,4$. In the final member
+\begin{equation}
+ \deg_u H,\deg_u B\le4,\qquad \deg_s G\le1,\qquad
+ D=s^3 F(v)+D_{\le2}(s,v,Y),\qquad \deg F\le2 . \label{eq:twice}
+\end{equation}
+To see the last assertion, the coefficient of $s^4$ in $D^c=[u^5]J^c$ is $E(v)$ of degree at
+most two. A term in $B$ with $Y$ power one had original $u$ degree at most five by the mixed
+cap and loses one by divisibility. This applies coefficientwise in $Y$ since only the
+columns were translated. The degree bound in $v$ for $E$ follows from $e+g\le6$. In the row
+translation, write the $[u^5]$ strip before extraction as $(s+w)Q$, where $w$ is the
+translation parameter and $\deg_s Q\le3$. Its $s^4$ coefficient is the shifted $E$ with the
+clearing factor. If the family has $w$ degree $b$ (take a coefficient at a negative index as
+zero), the coefficient of $w^{b-1}$ there is exactly $F$, since $\deg_w Q\le b-1$. This
+proves the assertion on $D$, including the absence of a $Y$ term in $F$. In particular
+$D$ has no $s^4$ term, so $[u^5]B=0$ and $\deg_u B\le4$. We use a superscript
+$c$ for strips of the first member only.
+
+Call the first line of \eqref{eq:mom} on a polynomial $P(s,v)$ the \emph{auxiliary system}.
+We have the following alternatives.
+
+\par\smallskip\noindent\textbf{Case I.} There exists a nonzero solution $P=s^\delta Q(s,v)$
+with $\delta=0$ or $2$, $\deg_s Q\le1,\deg_v Q\le2$. If $G\ne0$, choose $P=G$.
+\par\smallskip\noindent\textbf{Case II.} Otherwise $G=G^c=0$. If $F\ne0$ there exists a solution
+\begin{equation}
+             P=s^2 F(v)+P_{\le1}(s,v),\qquad \deg_v P\le2. \label{eq:altq}
+\end{equation}
+
+Indeed $G$ is affine in $s$ and $G^c$ is divisible by $s^2$ with
+$s$ degree at most three. Each would qualify for Case I if nonzero.
+To prove the last assertion write $d$ for the degree of the column translation family. For
+$d\ge1$, in the coefficient of $z^{d-1}$ its $[u^6]$ strip is divisible by $s^2$ and has $s$
+degree at most four. Indeed in the translated $H=(u+z)^2 Q_H$ the $u^6$ term can occur only
+through $Q_H$ of $z$ degree at most $d-2$. In the translated $B=(u+z)Q_B$, $\deg_u Q_B\le5$ and
+$\deg_z Q_B\le d-1$. Thus the coefficient
+$[z^{d-1}u^6]B$ is exactly $[z^du^5]B=E(v)$. Consequently the strip has top term $s^4 E(v)$
+and solves the auxiliary system by \eqref{eq:mom}. If $d=0$ then the factor $u+z$ forces the
+translated $B$ to be zero, so $E=0$ without a penultimate coefficient.
+
+Apply the row translation to this strip, using the \emph{same clearing factor} as for $J^c$
+(enlarge it for both if necessary, which multiplies all leading coefficients in $w$ by one
+common nonzero scalar). All coefficients still solve the auxiliary system by the
+multiplier boxes. Factor out $(s+w)^2$ and write the quotient as $s^2 E_w(v)+s
+M_w(v)+N_w(v)$. The coefficient $E_w$ is exactly the shifted and cleared $E$ above. When
+$F\ne0$ it has degree $b-1$ in $w$ and leading coefficient $F$. If either other coefficient
+has larger $w$ degree, the leading member after multiplication by $(s+w)^2$ is a nonzero
+affine solution, impossible in II. Otherwise the leading member is \eqref{eq:altq}. We have
+used the coefficient below the leading one even though it need not be in the original
+support.
+
+The auxiliary system for $s^\delta Q(s,v)$ is \eqref{eq:across} on
+nine $x=s$ nodes and ten $y=u$ nodes, with $b=2$, $M_j(p,q)=\phi_{s_p}(qj)$
+and the factor $x_i^\delta$ in \eqref{eq:local}. Indeed the seven $Y$
+moments identify the affine quotient and the seven $v$ moments on ten
+nodes leave exactly evaluations of quadratics. Thus Lemmas~\ref{lem:affine}
+and~\ref{lem:quadratic} apply in their respective cases.
+
+\subsection{Low powers in the trace identities}\label{sec:low}
+
+Always $W_i(k,l)=0$ for $k,l\le2$. Divide the multiplier in \eqref{eq:col} by $s+Y$ as in
+\S\ref{sec:descent} and shift down to first column power at most two. The quotient powers in
+$s,Y$ are at most one, so the first slot is cyclic even with $H$ present. Invert the ten
+moments. Also $W_i(k,k)=0$ through $k=3$ by \eqref{eq:col}. If $G=0$, then $Z_a(p,q)=0$ for
+$p,q\le3$. Divide the difference in \eqref{eq:row} by $u+v$, giving powers at most two. For
+$k>2$ shift $(k,l)$ to $(k-1,l+1)$ down to first row power two. At $k=4,3$ use tiers zero
+and one respectively (in the latter case $l\le5$). The first slot is then cyclic. Invert the
+nine moments. The diagonal tests $Z_a(p,p)=0$ through four follow without $G=0$.
+
+In fact we have
+\begin{equation}
+ K_i=(s+Y)^2 P_i,\qquad L_a=(u+v)^2 Q_a . \label{eq:trsq}
+\end{equation}
+For instance $K_i/(s+Y)$ is symmetric with total degree at most five. As multiplier against
+$K_i$ its paired terms give zero by complementation. The unrestricted moment vanishes by
+total degree and the diagonal is zero. Equal powers vanish by the diagonal tests. Thus
+\eqref{eq:diag} gives \eqref{eq:trsq} for $K_i$. For $L_a$ the corresponding total degree is
+at most seven, so the other diagonal tests suffice. This also proves \eqref{eq:trsq} for
+later applications with alternating traces and the respective identity. We use symmetry of
+$W_i(k,l)$ for $k+l\le7$, and of $Z_a(p,q)$ for $p+q\le9$, by the same complementation
+argument.
+
+\subsection{A rule for additional moments}\label{sec:boost}
+
+Let $x,y$ now denote the two polynomial variables on the \emph{same} list of $N$ nodes, with
+weights $w_i$. Let $z$ denote the variable on the other list. The weighted sum of an
+integrand $T$ in this paragraph is $\sum_{i,j,a}w_iw_j b'_a M_{ija} T(x_i,x_j,z_a)$ with
+$b'_a$ the weights on the other list and any \emph{fixed} binary bits $M_{ija}$. For a fixed
+$c\in\{0,1\}$ and a fixed polynomial $Q(x,z)$ over the node field, assume that the sum
+vanishes for each of the three values $h=0,1,2$ with integrand
+\begin{equation}
+                (x+y) Q(x,z)^2 y^{2h} z^c,\qquad 0\le h\le2. \label{eq:boost}
+\end{equation}
+Differentiate first on the $z$ list of length $M\ge1$. To obtain a squared weight times
+$z^{2j}$, use the even derivative of index $2j$ when $c=1$, or the odd derivative of index
+$2j+1$ when $c=0$. Use indices at most $M$. This follows from the weight rule in
+\eqref{eq:weightder}. The extra term at the endpoint is the original sum, which is zero. For
+$c=1$ the even derivative of the weight itself has just that possible endpoint correction.
+
+On the $x,y$ list take the even-then-odd pair as for \eqref{eq:col}, with $0\le k\le d,0\le
+l\le d-1$ where $N=2d$ or $2d+1$ and $d\ge1$. Both indices are allowed. The two terms from
+$x+y$ and square roots now give the zero sum with integrand
+\[
+             (x^ky^l+x^ly^k) Q(x,z)y^h z^j.
+\]
+In particular $(x+y)x^a y^b Q(x,z)z^j$ gives zero for $0\le a\le d-1,0\le b\le d$. Indeed
+take $b=l+h$ with $l\le d-1,h\le1$. Add the two displayed expressions at
+$(k,l,h)=(a,l,h+1),(a+1,l,h)$ to obtain it. All uses differentiate only identities over the
+rational function field, not equations at a fixed finite sample.
+
+\section{Ten columns, Case I}\label{sec:case1}
+\subsection{The exceptional columns}
+
+Use the final member \eqref{eq:twice} and choose the witness $P=s^\delta Q$ of I, taking $G$
+itself when nonzero. Apply Lemma~\ref{lem:affine} on the horizontal axes. Write
+\[
+ \psi_{pjq}=\phi_{s_p}(qj)+d_{pq}+c_{pj}+b'_{qj}.
+\]
+Let $T$ be the set of column labels $j$ where $Q(s,u_j)$ vanishes as a polynomial of $s$, so
+$z=|T|\le2$. Outside $T$ the bits $\psi$ off the row diagonal are supported on at most one
+source $p$ per column, necessarily with $Q(s_p,u_j)=0$.
+
+The factor $s_p^\delta$ never vanishes. The added terms $d_{pq},c_{pj},b'_{qj}$
+omit $v,Y,s$, respectively. Thus in $\HH$ we can use $\psi$ for $\phi$
+on integrands of degrees at most $(7,8,7)$ in $s,v,Y$, by the missing-variable
+moments. All integrands here vanish at $s=Y$. Those with a factor $G$
+in this range give zero, since when $G\ne0$ we took $P=G$ and $\psi$
+vanishes on its off-diagonal support.
+
+Set $A(v)=\prod_{j\in T}(v+u_j)$ if $T$ is nonempty, and $A(v)=v$ otherwise. We claim
+\begin{equation}
+ \mathcal H\!\left(A(v)D\,v^g(s^kY^l+s^lY^k)\right)=0
+ \qquad g\le2,\quad k\le4,\quad l\le2. \label{eq:disc}
+\end{equation}
+Here and below discrepancies mean the entries $\psi_{pjq}=1$ with $p\ne q$. If none occur outside $T$,
+the claim is immediate. If all nonzero discrepancies outside $T$ use a single source, divide
+the row difference by $s+Y$. Indeed, if $k>l$, division gives
+\[
+ (s^kY^l+s^lY^k)/(s+Y)=\sum_{r=0}^{k-l-1}s^{k-1-r}Y^{l+r}.
+\]
+Exchange $k,l$ if needed and use zero for equal powers. Both exponents in each term are at
+most three. For a fixed discrepant source $p_*$, replace the first power by
+$s_{p_*}^{k-1-r}$ in the sum on $\psi$. After this replacement the remaining integrand has
+the factor $(s+Y)D$, with additional $Y$ power at most three and additional $v$ power at
+most $2+\deg A\le4$. Its three degrees still allow gauge subtraction. Thus the $a=0$
+equations of \eqref{eq:mom} apply to each term.
+
+If the sources are not fixed, there are at least four columns outside $T$
+with no discrepancy. To see this, divide both coefficients of $Q$ in $s$
+by the $z$ common factors $v+u_j$ at $j\in T$. Then set $r=2-z$ and write the residual
+polynomial after division as $Q_0(v)+sQ_1(v)$, of degree at most $r$ in $v$. A discrepancy
+at $(p,j)$ forces $Q_0(u_j)+s_pQ_1(u_j)=0$. Each $j$ occurs once at most. Unless there is a
+single fixed source, a source occurs at most $r$ times, since $r+1$ zeros force a polynomial
+identity. Thus from $2r+2$ incidences we could pair unlike sources. Giving the two nodes of
+pair $i$ power $i$ for $0\le i\le r$ gives determinant coefficient
+$\prod_i(s_{p_i}+s_{p'_i})\ne0$ as in \S\ref{sec:across}. This contradicts nonzero $Q$.
+Removing the $z$ exceptional columns and at most $2r+1$ further columns leaves at least
+$10-z-(2r+1)=5+z$ clean columns.
+
+For each fixed $b\le5$ consider the list
+\[
+          j\longmapsto\sum_{p,q} C_p C_q\psi_{pjq}(s_p+s_q)
+                         D(s_p,u_j,s_q)s_q^b.
+\]
+The six weighted powers $0,\ldots,5$ on ten nodes have rank six. The evaluations of cubics
+form their entire kernel by the degree test $3+5<9$ and dimension four. The displayed list
+has these zero moments by \eqref{eq:mom}, including after gauge subtraction since $1+\deg_s
+D\le4$, $5+\deg_v D\le8$ and $1+b+\deg_Y D\le7$. Four distinct clean roots force that cubic
+to vanish. Now the source-power replacement may be made separately for each $j\notin T$
+because the list itself vanishes there for every required $b$. The factor $A$ kills the
+other columns, so this proves \eqref{eq:disc}.
+
+\subsection{The weighted column square}
+
+Write $h_i=(s+Y)P_i$ using \eqref{eq:trsq}. With subscript $l$
+denoting $[Y^l]$ we have
+\begin{equation}
+ R_{\rm col,i}(s h_i^2)=
+ \sum_l H_l(u_i,u_i)\big(W_i(4,l)+W_i(3,l+1)\big)
+ +\sum_l B_l(u_i,u_i) W_i(3,l). \label{eq:split}
+\end{equation}
+
+To check the split, $sP_i K_i=s h_i^2$, and $P_i$ is symmetric of total degree at most four
+and separate degrees at most three. A monomial $s^rY^l$ in $P_i$ gives $W_i(r+1,l)$. If both
+indices are at most two the response is zero. The cases $r=3,2$ give the first and third
+terms of \eqref{eq:split} since the coefficients of $s^5,s^4$ in $(s^2+Y^2)P_i$ come only
+from $s^2P_i$. The remaining possibility $l=3$ requires $r\le1$. Its coefficient is
+$H_r(u_i,u_i)$ by symmetry, and $W_i(r+1,3)=W_i(3,r+1)$ gives the middle term. These cases
+are disjoint.
+
+Multiply by $b_i^2 A(u_i)$ and sum. For the terms of $A(v) H_l,A(v) B_l$ lift the actual
+monomial powers of $u,v$ to $p,q$ in \eqref{eq:col}. Both are at most four by
+\eqref{eq:twice}. For the vertical part only the powers $4,3$ in the first row slot
+contribute. They give
+\[
+ \mathcal V\big(A(v)(H(B+\sigma H)+YH^2+BH)\big)
+        =\mathcal V\big(A(v)(\sigma+Y)H^2\big).
+\]
+
+More explicitly the moments $\sum_p C_p s_p^k J(u,s_p;v,Y)$ at $k<3,3,4$ are respectively
+$0,H,B+\sigma H$ since the first nonzero power is eight. Thus $W_i(4,l)$ contributes
+$(B+\sigma H)Y^l$, $W_i(3,l+1)$ contributes $HY^{l+1}$, and $W_i(3,l)$ contributes $HY^l$.
+Summing the coefficients gives the displayed cancellation of the two copies of $BH$. In each
+pair the transposed first power is at most two. Also $\deg_v H\le1$, $\deg_v B\le2$ and
+$\deg A\le2$, so lifting with $A(v)$ uses second powers at most four, inside \eqref{eq:col}.
+
+For the horizontal part the first column moments of $u^p J$ at $p<3,3,4$ are respectively
+$0,G,D+\tau G$. All terms with $G$ vanish by the support of $G$. The row difference kills
+the diagonal and the degrees in $s,v,Y$ are at most $5,6,4$. All terms with $D$ vanish by
+\eqref{eq:disc}. We have proved
+\begin{equation}
+ \sum_i b_i^2 A(u_i) R_{\rm col,i}(s h_i^2)
+     =\mathcal V\big(A(v)(\sigma+Y)H^2\big). \label{eq:weight}
+\end{equation}
+Apply the two row derivatives of \eqref{eq:ordered} with $k,l\le3$.
+On the right the first derivative takes $C_q(\sigma+s_q)$ to
+$C_q^2s_q^{2k}$ since $\partial_{2k}\sigma=\sum_p C_ps_p^{2k}=0$.
+The second kills this square. All derivatives kill $H^2,b_i^2$.
+After both row derivatives the remaining equation has left side
+\[
+ \sum_i b_i^2 A(u_i)\,R_{\rm col,i}(s^kY^l h_i)^2=0.
+\]
+For $i\notin T$ the coefficients of $A$ do not involve $u_i$, so the ordinary derivative in
+$u_i$ leaves only $b_i^2 A'(u_i)$ times the corresponding square. If $T$ is empty or has one
+member the derivative of $A$ is one. For two members it is the sum of the two distinct
+roots. Thus every required test vanishes on $h_i=(s+Y)P_i$. The detector applies since the
+separate degrees of $P_i$ are at most three.
+
+The common-column specializations of $H,B$ have degrees at most five and six in the column
+node. They vanish on at least eight nodes and thus identically. All $K_i$ now have separate
+degrees at most three. Apply the low $W$ tests to $K_i/(s+Y)$ with the detector at degree
+two. Thus \emph{all} $K_i=0$ and by the column sum cap $u+v$ divides $J$.
+
+\subsection{After the first column division}
+
+Write $H=(u+v)Q'(u,Y)$. Its quotient has no $v$ and degrees at most three and one. In
+\eqref{eq:col} take $k=3,l\le2,p\le3,q\le4$. The left side vanishes. The only possible
+horizontal contribution is at $p=3$, against $G$, and vanishes by \eqref{eq:gaugeh} on that
+support and the degree bounds. Thus
+\begin{equation}
+          \mathcal V((u+v) Q'(u,Y)u^p v^q Y^l)=0
+                   \qquad p\le3,\quad q\le4,\quad l\le2 . \label{eq:qp}
+\end{equation}
+Use as multiplier $Q'(u,Y)v^{2h}Y$ for $0\le h\le2$. Apply \S\ref{sec:boost} with
+$x=u,y=v,z=Y,c=1$ and $d=5,M=9$. We obtain \eqref{eq:qp} for $p\le4,q\le5,l\le4$.
+
+Put $J'=J/(u+v)$. We detail why \eqref{eq:col} applies. Write $F_0$
+as in \S\ref{sec:descent}. By \eqref{eq:col} on $J$ at $k=3,l\le2$
+we have $F_0(p,q,2,l)=0$ for $p\le5,q<5$, as follows.
+At $k=3$ and $l=0,1,2$ the quotient of the row difference by $s+Y$ is respectively
+$s^2+sY+Y^2$, $s^2Y+sY^2$, $s^2Y^2$. Every term other than $s^2Y^l$ has first power at most
+one. Transport of these terms uses $p-1,q$ in tier $5-p$ at $p=5,4,3$. Indeed $p+q\le9$,
+hence $q\le4,5,6$ at the respective steps, and the row powers fit even the last tier. At
+$p\le2$ the first slot is cyclic for those terms. For $c=2,p\le2$ the first row moment of
+$(s+Y)Js^2$ is $H$ and the column moment is zero, so \eqref{eq:qp} handles the larger
+second-power range. At $k=4,l=3$ the quotient is just $s^3Y^3$, giving $F_0(p,q,3,3)=0$ for
+$p\le5,q<5$.
+
+To see the half condition directly, $(u+v)(s+Y)J'=(s+Y)J$. A chosen orientation therefore
+needs exactly $F_0(f,g,e,h)=0$. If both row powers are at most two, orient with $g<5$ and
+use the preceding transport and $c=2$ calculation. If both are three use the extra equation.
+Otherwise orient the high row power second. Then $f+h\le5$ forces $f\le2$. For $e=2$ the row
+sum gives $h\le4$, and $g\le5$ is allowed by \eqref{eq:qp}. For $e\le1$ the cyclic bound
+suffices. For alternation the diagonal-power tests come from $p=q$ or $p=q+1$ in the
+cyclic-slot identity on $(s+Y)J' u^pv^qs^lY^l$, $q<5,l\le3$. The second choice invokes
+$F_0(q,q,l,l)$, including the extra equation at $l=3$. Complementation and \eqref{eq:diag}
+then apply as in \S\ref{sec:descent}. This gives alternation and excludes fixed monomials by
+interpolation, proving \eqref{eq:col} on the quotient.
+
+For $J'$ the low powers $k,l\le2$ in \eqref{eq:col} give zero responses. Shift to $p\le3$ as
+in \S\ref{sec:descent}. Each difference uses $F_0$ with $c,d\le1$, and the final first slot
+is cyclic. Invert all ten moments. We have the square factors as in \eqref{eq:trsq}. Use
+\eqref{eq:split} with the primed coefficients. Weight by $b_i^2 u_i$ and lift with $vQ'$ and
+$v[s^4]J'$. Both first column powers are at most three, so the first column moment vanishes
+since $\deg_u J'\le5$. Both second powers are at most two. Exactly as in \eqref{eq:weight},
+the result is
+\[
+  \sum_i b_i^2 u_i R_{\rm col,i}(s (h'_i)^2)
+             =\mathcal V\big(v(\sigma+Y)(Q')^2\big).
+\]
+Here $[s^5]J'=Q'$ because $H=(u+v)Q'$. The first column degree in the lifted sum is at most $5+3=8<9$.
+For the other boundary the moments of $J'$ at powers three and four
+are $Q'$ and $[s^4]J'+\sigma Q'$. The two products of $Q'$ with
+$[s^4]J'$ cancel in \eqref{eq:split}, leaving the displayed square. The two row derivatives
+again leave a sum of
+squares with coefficients $b_i^2u_i$, so differentiation in each $u_i$ isolates every
+response. Lemma~\ref{lem:detector} gives $K^\prime_i=0$ on every column. The coefficient of
+$s^5$ in $K'_i$ is $Q'(u_i,Y)$. Its ten zeros exceed the degree bound three. Hence the
+translated member $J$ has $H=0$, which is impossible for a nonzero member by \S\ref{sec:descent}.
+
+\section{Ten columns, Case II}\label{sec:case2}
+\subsection{The weighted row square}
+
+Here $G=0$. In \eqref{eq:trsq} put $k_a=(u+v)Q_a$. Then
+\begin{equation}
+ R_{\rm row,a}(u k_a^2)=\sum_g [v^g]D(s_a,v,s_a)\, Z_a(4,g). \label{eq:rsplit}
+\end{equation}
+
+In detail $G=0$ gives separate degrees at most five on $L_a$. Since $L_a=(u^2+v^2)Q_a$, the
+coefficient of $u^5$ is $[u^3]Q_a=D(s_a,v,s_a)$. The multiplier $uQ_a$ gives $uQ_a L_a=u
+k_a^2$. Its second degree is at most three, so every term of first degree below four is
+killed by the low $Z$ tests. This leaves exactly \eqref{eq:rsplit}.
+
+If $F=0$ in \eqref{eq:twice}, take $A(Y)=Y$. Otherwise choose \eqref{eq:altq} and apply
+Lemma~\ref{lem:quadratic} to its auxiliary system. There is a representation
+\eqref{eq:gaugeh} on the support of $P(s_p,u_j)$ off the diagonal outside a set $T$ of at
+most five \emph{row} targets $q$. Take $A(Y)=\prod_{q\in T}(Y+s_q)$ if the set is nonempty,
+and $Y$ otherwise.
+
+Multiply \eqref{eq:rsplit} by $C_a^2 A(s_a)$ and sum. Lift the monomials $s^e v^g Y^h$ of
+$D$ multiplied by $Y^b$ of $A$ to $k=e,l=h+b$ in \eqref{eq:row} at $p=4,q=g\le3$. We have
+$k\le3,l\le6,k+l\le8$ by \eqref{eq:twice}. The extension to $l=5,6$ follows by increasing
+$k$ by one and decreasing $l$ by one until $l=4$. Each difference on the right is
+\eqref{eq:tests} with row powers $k,l-1$, and column multiplier $(u^4 v^g+u^g v^4)/(u+v)$,
+of separate degrees at most three. Tier one suffices since at each shift $k\le3,l-1\le5$.
+The left side depends only on the sum. Thus
+\begin{equation}
+\begin{split}
+ \sum_a C_a^2 A(s_a)R_{\rm row,a}(u k_a^2)
+     &=\mathcal H(A(Y)D^2)+X,\\
+ X&=\mathcal V\big(H A(Y)(u^4 F(v)+v^4 F(u))\big).
+\end{split}\label{eq:rweight}
+\end{equation}
+For the horizontal contribution $\sum_i b_i u_i^4 J(u_i,s;v,Y)=D$ since $G=0$ and the first
+nonzero column moment is nine. The term with first power $g\le3$ vanishes. Summation over
+the lifted coefficients of $D$ therefore gives $A(Y)D^2$. In the vertical contribution
+$\sum_p C_p s_p^k J(u,s_p;v,Y)$ vanishes for $k\le2$ and is $H$ for $k=3$. The only
+coefficients of $D$ with $e=3$ belong to $s^3F(v)$, giving both terms of $X$.
+
+If $F\ne0$ we have
+\begin{equation}
+ \begin{split}
+ X&=\mathcal H((s+Y)D\,s^2 F(v)A(Y))\\
+  &=\mathcal H((s+Y)D\,P(s,v)A(Y))=0 .
+ \end{split} \label{eq:xzero}
+\end{equation}
+For the first equality take in \eqref{eq:tests} the tier-one multiplier
+$s^2 A(Y)(u^4 F(v)+v^4 F(u))/(u+v)$.
+For a monomial $v^g$ in $F$, $0\le g\le2$, the column quotient is
+\[
+ \frac{u^4v^g+u^gv^4}{u+v}
+   =\sum_{r=0}^{3-g}u^{3-r}v^{g+r}.
+\]
+Thus both column powers are at most three. The row powers from $s^2A(Y)$ are at most two and
+five. In the first column moment of the test, the quotient's first power three is the only
+one that can contribute, since it multiplies $(u+v)J$ with $G=0$. In the first row moment,
+$(s+Y)Js^2$ gives $H$, and the other difference cancels the quotient denominator. Since the
+two contributions sum to zero in characteristic two, they are equal. The second equality of
+\eqref{eq:xzero} uses the $D$ equations of \eqref{eq:mom} with $a\le1,t\le2,b\le5$, since
+$P+s^2F$ has $s$ degree at most one. Finally $A$ kills the exceptional targets, $s+Y$ kills
+the diagonal and $P$ restricts to the support for \eqref{eq:gaugeh}. The terms
+$d_{pq},c_{pj},b'_{qj}$ omit $v,Y,s$ in that order. The bounds $(6,5,7)$ in $(s,v,Y)$ put
+every omitted-variable moment below its threshold. If $F=0$, $X=0$ directly.
+
+Apply the column form of \eqref{eq:ordered} through powers three on both slots. After
+\eqref{eq:xzero} the right side of \eqref{eq:rweight} is $\mathcal H(A(Y)D^2)$. The only
+column weight there is $b_j$. Its even derivative at index at most six is zero and the
+remaining column dependence is squared. Applying the two derivatives on the left gives
+\[
+ \sum_a C_a^2 A(s_a) R_{\rm row,a}(u^p v^q k_a)^2=0,\qquad p,q\le3.
+\]
+Outside $T$ the derivative in $s_a$ sees only $A(s_a)$ in that term. For nonempty $T$, $A$
+is a product of distinct linear factors, so its derivative is a nonzero polynomial and
+cannot vanish at the independent node $s_a$. For $T$ empty the derivative is one.
+Lemma~\ref{lem:detector} applies to $Q_a$ of separate degrees at most three. Consequently
+$L_a=0$ and $D(s_a,v,s_a)=0$ for all $a\notin T$ (use $T=\varnothing$ if $F=0$). Since
+$D=s^3 F(v)+D_{\le2}$ and $\deg_Y D\le1$, setting $Y=s$ gives degree at most three even in
+the second summand. The $9-|T|\ge4$ zeros therefore suffice.
+
+In particular $L_a$ has separate degrees at most four for every $a$, so the low $Z$ tests
+and the detector on $L_a/(u+v)$ give $L_a=0$ on the remaining rows as well. Hence $s+Y$
+divides $J$ by the row sum cap. We have
+\[
+ D=(s+Y)Q(s,v),\qquad \deg_s Q\le2,\quad \deg_v Q\le3,\quad [s^2]Q=F(v).
+\]
+Indeed $D$ has $Y$ degree at most one. The case $F\ne0$ is still possible at this point,
+since the term $s^2Y$ can cancel $s^3$ on the diagonal.
+
+\subsection{Recovery of the missing moments}\label{sec:recover}
+
+Put $P=0$ if $F=0$ and otherwise use \eqref{eq:altq}. Then $W=Q+P$ has $s$ degree at most
+one and $v$ degree at most three. At $p=4,q\le3,k\le2,l\le4$ in \eqref{eq:row}, only the
+column moment at power four survives, as $G=0$. Since $L_a=0$ this gives
+\[
+ \mathcal H((s+Y)Q s^k v^qY^l)=0.
+\]
+Subtract the auxiliary system for $P$. Thus
+\begin{equation}
+ \mathcal H((s+Y)W s^k v^qY^l)=0,\qquad k\le1,\ q\le3,\ l\le4. \label{eq:missing}
+\end{equation}
+Use \S\ref{sec:boost} twice with $x=s,y=Y,z=v$ and $d=4,M=10$.
+For the first use of \eqref{eq:boost}, the monomials of $W Y^{2h}$ fit $(k,q,l)\le(1,3,4)$,
+and the resulting integrand is $(s+Y)W^2Y^{2h}$. The $c=0$ rule reaches $j=4$ by index nine,
+extending \eqref{eq:missing} to $q=4$. For the next use the multiplier $v W Y^{2h}$ fits
+$(1,4,4)$ because of that first extension. Now $c=1$ uses index $2j=10$ at $j=5$. The extra
+weight term at ten gives exactly the input zero sum. The remaining term gives the required
+square, so the endpoint does not require an eleventh derivative. The auxiliary equations for
+$P$ already extend through $q=6$, which permits addition back at all these powers.
+
+\subsection{The second row division}\label{sec:second}
+
+Write $J_1=J/(s+Y)$ and use
+\[
+ E_i(p,q,k,l)=\mathcal F_R((u+v)J_i u^p v^q s^kY^l),\qquad J_0=J .
+\]
+Here subscripts on $J$ count row divisions only. We first show $E_0=0$
+at $p,q\le3,k,l\le4$ and at $(p,q)=(4,4)$ in the same row range.
+At $p\le2$ and $k\le2$ the first slot is cyclic.
+For $p\le2$ a shift from $k$ to $k-1$ uses the multiplier $u^pv^qs^{k-1}Y^l$ in
+\eqref{eq:tests}, with the target power then increased by one. At $k=4$ use tier zero and at
+$k=3$ tier one, with $l\le5$ before the latter step. The shifted terms therefore vanish. At
+$p=3$ use \eqref{eq:row} at $4,q$ with zero left side since $L_a=0$. The same quotient as in
+\eqref{eq:xzero}, now with $g=q\le3$, has leading term $u^3v^q$ and every other term is in
+the preceding range. At $5,4$ the quotient is $u^4v^4$, which proves the extra case. Finally
+if $p=3,k\le1$, the first row moment vanishes because $5+1<8$. The first column moment of
+$(u+v)J u^3$ is exactly $D$, so the extended tests of $Q$ in \S\ref{sec:recover} give
+$E_0(3,q,k,l)=0$ also for $q\le5,k\le1,l\le4$.
+
+For \eqref{eq:row} on $J_1$ use the cyclic-slot identity on
+\[
+              (u+v)J_1 u^p v^p s^k Y^l,\qquad
+              p\le4,\quad k=l\text{ or }l+1,\quad k,l\le4.
+\]
+The four sums are at most $17,13,14,14$. Put
+$L^{(1)}_a=J_1(u,s_a;v,s_a)$. Crossing zeros leave only common rows
+on the pairing side. The two path terms cancel if $k=l$.
+The choices $k=l$ and $k=l+1$ give all nine exponents $k+l=0,\ldots,8$. In the second case
+$l\le3$, so the transpose sum uses a known $E_0(p,p,l,l)$, including the extra test for
+$p=4$. After Vandermonde inversion the local tests against $(u+v)L^{(1)}_a$ for equal powers
+$p,p$ of $u,v$ hold through $p=4$. For unequal powers of sum at most eight, complementation
+gives a complete double moment of degree at most $1+8+8=17<18$. Thus the symmetric trace
+itself is an allowed multiplier and \eqref{eq:diag} kills its diagonal. Interpolation
+excludes fixed slots.
+For a half the equation is just $E_0(f,g,e,h)=0$ since $(s+Y)J_1=J$.
+Both row powers are at most four. For $f,g\le3$ or $f=g=4$ use the
+first equations above. Otherwise orient with $g\ge4,f\le3$, possible
+because the column sum is at most eight. The bound $e+g\le5$ gives $e\le1$ when $g\ge4$. If
+$f\le2$, the first degrees are at most $1+5+2=8$ and $5+1=6$ in the test on $J$, hence that
+first slot is cyclic. If $f=3$, the extension through $q=5$ is precisely what allows the
+possible value $g=5$. This proves \eqref{eq:row} for $J_1$.
+
+We still have the low $Z$ tests through three. After division of the column difference the
+powers are at most two. The test is $E_1$ on these powers. The first slot is cyclic for
+$k\le3$. For $k=4$ the single shift uses $E_0(p,q,3,l)=0$ on those powers. Invert the nine
+moments. This gives \eqref{eq:trsq} on the new traces and hence \eqref{eq:rsplit} with $D$
+replaced by $Q$. Weight by $C_a^2s_a$ and lift with $YQ$ in \eqref{eq:row}.
+Here $[u^5]J_1=Q(s,v)$ has no $Y$. Lifting a term $s^e v^g$ of $Q$ with $Y$ therefore uses
+$k=e\le2,l=1$ and $p=4,q=g\le3$. The first row degree is at most $4+2<8$, so the vertical
+part vanishes. The first column moment gives $Q$ at power four and zero at the lower power.
+This produces exactly $\mathcal H(YQ^2)$. Column differentiation through powers three on
+both slots kills this sum, since the sole column weight has zero even derivative and the
+rest is squared in the column nodes. The multiplier on the other side is $s_a$, whose
+derivative is one at every row. Differentiating in each row node and applying
+Lemma~\ref{lem:detector} gives $L^{(1)}_a=0$ everywhere. Thus there is no exceptional set in
+this division. The zero traces force their $u^5$ coefficients to vanish, and the $s$ cap two
+gives $Q=0$ by interpolation. Thus $D=(s+Y)Q=0$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:ten}]
+Case I contradicted Lemma~\ref{lem:inject}. In Case II we have
+$G=D=0$ on the nonzero translated member $J$. This contradicts
+Lemma~\ref{lem:rowdown}, whose induction starts on $J$ itself.
+\end{proof}
+
+\section{From the grid theorems to crossing numbers}\label{sec:finish}
+
+\begin{corollary}\label{cor:catalog}
+For every positive odd $o$, Condition I holds in each entry of the
+following list.
+\[
+\begin{array}{ll}
+ I(5,e,o),\ I(7,e,o) & e\ge4\text{ even},\\
+ I(o',6,o) & o'\text{ positive odd},\\
+ I(9,8,o),\ I(11,8,o),\ I(9,10,o).&
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+For an odd part one or three use the small cases of \S\ref{sec:base}
+and odd interchange, treating a one first. For four columns use the
+four-column results there. In all remaining cases write the sizes in
+order $2m+1,2n,2h+1$ with $m,n\ge2,h\ge1$.
+By \eqref{eq:gap} and Proposition~\ref{prop:small} we would need
+$2\le L\le\min(h,\min(m,n)-1)$, which is impossible on five rows.
+On seven rows or six columns the only candidate is two, excluded by
+the same proposition. In the last line the pairs $(m,n)$ are
+$(4,4),(5,4),(4,5)$, so only orders two and three remain.
+For order three, Lemma~\ref{lem:inc} excludes the first and third
+pairs and Proposition~\ref{prop:cubic} excludes the second.
+For order two and either possible order gap, Lemma~\ref{lem:extract}
+contradicts Theorem~\ref{thm:eight} for the first two pairs or
+Theorem~\ref{thm:ten} for the third. These contradictions hold for
+each good drawing, with no restriction on the number of crossings.
+\end{proof}
+
+The following table gives the passage to the claimed families.
+In this table only, write $[r,e]$ for the whole statement
+$I(r,e,o)$ for every positive odd $o$. The letters $o,o'$ denote
+odd sizes and $e,e'$ even sizes. Each row can use the smaller
+families already proved. Rules (a)--(d) are those of \S\ref{sec:base}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.28\linewidth}p{.47\linewidth}p{.17\linewidth}@{}}
+\toprule
+Sizes & Grid statements or previous bounds & Rules\\
+\midrule
+$5,m,n$ & $[5,e]$ and \Bbase, Theorem 1.3 & (a), (b)\\
+$6,m,n$ & $[o,6]$, $[5,e]$, part five & (a), (b), (d)\\
+$7,m,n$ & $[7,e]$ & (a), (b), (c)\\
+$8,8,n$ & $[7,8]$, part seven & (b), (d)\\
+$8,r,n$, $r=9,11$ & $[r,8]$, $[7,e]$ & (a), (b)\\
+$8,r+1,n$, $r=9,11$ & $[r,8]$, $[7,r+1]$, preceding bounds & (b), (d)\\
+$9,9,o$ & $[9,8]$ & (c)\\
+$9,10,o$ & $[9,10]$ & (a)\\
+$9,11,o$ & $[9,10]$ & (c)\\
+$10,10,o$ & $[9,10]$ twice & (b)\\
+$10,10,10$ & $B(9,10,10)$ three times & (d)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+It suffices to establish $B$ by the comparisons of \S\ref{sec:base}.
+We use Corollary~\ref{cor:catalog} and interchange odd parts freely.
+Any part of size at most four is covered by \cite[Theorems 1.2--1.3
+and Proposition A.1]{B}.
+
+\paragraph{Parts five through seven.}
+With one part five and the others at least five, two odd sizes are
+covered by \cite[Theorem 1.3]{B}. For $o,e$ use (a) with $I(5,e,o)$.
+For $e,e'$ use (b) with $I(5,e',e-1)$ and $I(5,e,e'-1)$.
+
+With one part six we may suppose the other sizes at least six.
+For $o,o'$ use (a) with $I(o,6,o')$. For $o,e$ use (b) with
+$I(5,e,o)$ and $I(o,6,e-1)$. For two even sizes, deletion from
+six gives a five. Each other deletion gives a five or the case with
+one odd size just proved. Apply (d).
+
+With one part seven we may suppose the other sizes at least seven.
+Use (a) with $I(7,e,o)$ for mixed parity and (b) with
+$I(7,e',e-1)$ and $I(7,e,e'-1)$ for two even sizes.
+For two odd sizes delete from $o$ in (c) and use $I(7,o-1,o')$.
+
+\paragraph{Part eight.}
+Assume $n\ge8$. For $(8,8,o)$ use (b) with $I(7,8,o)$ twice.
+For $(8,8,e)$ apply (d). Two deletion types have a seven and the
+third has odd last size $e-1$, already covered even when $e=8$.
+
+For $r=9$ or $11$, $(8,r,o)$ follows by (a) from $I(r,8,o)$.
+For $(8,r,e)$ use (b) with $I(7,e,r)$ and $I(r,8,e-1)$.
+For $(8,r+1,o)$ use (b) with $I(7,r+1,o)$ and $I(r,8,o)$.
+For $(8,r+1,e)$ apply (d) to the deletions
+$(7,r+1,e)$, $(8,r,e)$ and $(8,r+1,e-1)$. The last uses the
+part-seven case at $e=8$, and otherwise the preceding odd case.
+
+\paragraph{Parts nine and ten.}
+For $(9,9,o)$ use (c) with deletion from a nine and $I(9,8,o)$.
+For $(9,10,o)$ use (a) with $I(9,10,o)$. For $(9,11,o)$ delete
+from eleven in (c) and use the same input. For $(10,10,o)$ both
+deletions in (b) use $I(9,10,o)$. At $o=9$ the second and fourth
+of these arguments give $(9,9,10)$ and $(9,10,10)$. Now apply (d)
+to $(10,10,10)$ with all deletions of the latter type.
+For clarity the numerical evaluations, with $z(9)=16$, $z(10)=20$,
+are
+\begin{align*}
+ H(9,9,10)&=16^2+2\cdot16\cdot20+2\cdot16\cdot45+20\cdot40=3136,\\
+ H(9,10,10)&=20^2+2\cdot16\cdot20+16\cdot50+2\cdot20\cdot45=3640,\\
+ H(10,10,10)&=3\cdot20^2+3\cdot20\cdot50=4200.
+\end{align*}
+In particular $26\cdot4200=30\cdot3640$, as required by (d).
+\end{proof}
+
+The next triple $K_{9,9,12}$ illustrates the limitation. Its direct
+test would be $I(9,12,9)$. Here $(m,n)=(4,6)$ and
+\eqref{eq:gap} still permits orders two and three.
+Neither of the order-two grid theorems covers twelve columns,
+and the top-incidence lemma alone no longer forces the cubic
+polynomial to vanish. For instance $P_S(r)(r+X)$ satisfies the two
+incidence zeros and the degree bounds in this case.
+
+\begin{thebibliography}{G}
+\raggedright
+\bibitem[B]{B}
+T.~Schulze, \emph{Harborth's Conjecture for $K_{3,m,n}$, $K_{4,m,n}$,
+All-Odd $K_{5,2a+1,2b+1}$, and Five-Row Infinite Families via
+Characteristic-$2$ Exterior Squares}, preprint, version 1.0.4.
+All versions, \href{https://doi.org/10.5281/zenodo.25142836}
+{\texttt{doi:10.5281/zenodo.25142836}}.
+
+\bibitem[G]{Upper}
+E.~Gethner, L.~Hogben, B.~Lidick\'y, F.~Pfender, A.~Ruiz and M.~Young,
+\emph{On crossing numbers of complete tripartite and balanced
+complete multipartite graphs}, J. Graph Theory \textbf{84} (2017),
+552--565.
+
+\bibitem[H]{Har}
+H.~Harborth, \emph{\"Uber die Kreuzungszahl vollst\"andiger,
+$n$-geteilter Graphen}, Math. Nachr. \textbf{48} (1971), 179--188.
+
+\bibitem[O]{OpenAI}
+OpenAI, \emph{The crossing number of complete bipartite graphs} and
+\emph{The crossing number of complete graphs}, OpenAI Math Release preprints,
+September 23, 2026, \href{https://github.com/openai/math}{\texttt{github.com/openai/math}}.
+
+\bibitem[S]{Parity}
+M.~Schaefer and D.~\v{S}tefankovi\v{c}, \emph{Crossing Numbers of Complete
+Graphs: the independent odd crossing number}, preprint, arXiv:2611.21516v1, 2026.
+
+\bibitem[T]{Tutte}
+W.~T. Tutte, \emph{Toward a theory of crossing numbers},
+J. Combin. Theory \textbf{8} (1970), 45--53.
+\end{thebibliography}
+
+\end{document}
