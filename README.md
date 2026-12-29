@@ -40,7 +40,8 @@ In particular $\mathrm{cr}(K_{9,9,10})=3136$, $\mathrm{cr}(K_{9,10,10})=3640$ an
 ## Scope
 
 - The results are for the ordinary crossing number and the rectilinear crossing number, for good drawings. They say nothing about the independent odd crossing number.
-- Harborth's conjecture for all $K_{l,m,n}$ remains open. In order of the number of vertices, the first graph that this paper does not cover is $K_{9,9,12}$.
+- In order of the number of vertices, the first graph that this paper does not cover is $K_{9,9,12}$.
+- **Update (2026-12-29):** Harborth's formula is now proved for all $K_{l,m,n}$, with a Lean 4 proof, in [harborth-klmn](https://github.com/schulzee/harborth-klmn) ([doi:10.5281/zenodo.25761030](https://doi.org/10.5281/zenodo.25761030)). The PDF in this repository was written before that result.
 
 ## Files
 
